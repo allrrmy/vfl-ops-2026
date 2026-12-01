@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Операционный дайджест · Вход</title>
+<style>
+  :root{--blue:#2E4C8C;--cream:#FFF3E1;--red:#FA2D1A;--bg:#FCF7EF;--card:#FFFFFF;--line:#E7E1D7;--text:#283246;--muted:#687080}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  .box{width:100%;max-width:410px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:20px;padding:28px 26px;box-shadow:0 16px 40px -24px rgba(39,57,86,.35)}
+  .badge{display:inline-flex;align-items:center;gap:8px;padding:5px 11px;border-radius:99px;background:#EAF0FA;color:var(--blue);font-size:12px;font-weight:700;margin-bottom:14px}
+  h1{margin:0 0 6px;font-size:22px;color:var(--blue);letter-spacing:-.02em}
+  p{margin:0 0 18px;color:var(--muted);font-size:13.5px}
+  label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+  input[type=password],input[type=text]{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:15px;outline:none}
+  input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(46,76,140,.14)}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 18px;font-size:13px;color:var(--muted)}
+  .row label{display:flex;align-items:center;gap:7px;margin:0;font-weight:500;cursor:pointer}
+  button{width:100%;padding:12px 16px;border:0;border-radius:12px;background:var(--blue);color:var(--cream);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+  button:hover{filter:brightness(1.06)}
+  button:disabled{opacity:.6;cursor:wait}
+  .err{margin:12px 0 0;color:#C83228;font-size:13px;font-weight:600;min-height:20px}
+  .foot{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<form class="box" id="f">
+  <div class="badge">🔒 Защищённый доступ</div>
+  <h1>Операционный дайджест</h1>
+  <p>Данные зашифрованы (AES-256-GCM). Введите командный пароль для расшифровки в браузере.</p>
+  <label for="pw">Пароль</label>
+  <input id="pw" type="password" autocomplete="current-password" placeholder="Введите пароль" required autofocus>
+  <div class="row">
+    <label><input type="checkbox" id="rem"> Запомнить в этом браузере</label>
+    <label><input type="checkbox" id="show"> Показать</label>
+  </div>
+  <button id="btn" type="submit">Открыть дайджест</button>
+  <div class="err" id="err" role="alert"></div>
+  <div class="foot"><span>Обновлено: 2026-12-01</span><span>Только для команды</span></div>
+</form>
+<script>
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function gunzip(bytes) {
+  const ds = new DecompressionStream('gzip');
+  const stream = new Blob([bytes]).stream().pipeThrough(ds);
+  return new Response(stream).text();
+}
+async function openDigest(password, save) {
+  const btn = document.getElementById('btn'), err = document.getElementById('err');
+  btn.disabled = true; btn.textContent = 'Расшифровка…'; err.textContent = '';
+  try {
+    if (!crypto?.subtle) throw new Error('Откройте страницу по HTTPS в актуальном Chrome/Safari.');
+    const res = await fetch('./payload.json?v=1796140916490', { cache: 'no-store' });
+    if (!res.ok) throw new Error('Не удалось загрузить файл данных.');
+    const p = await res.json();
+    const mat = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: b64(p.salt), iterations: p.iterations, hash: 'SHA-256' },
+      mat, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
+    );
+    const dec = await crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: b64(p.iv), additionalData: new TextEncoder().encode('VFL-OPS-DIGEST-v1') },
+      key, b64(p.data)
+    );
+    const html = await gunzip(new Uint8Array(dec));
+    if (save) localStorage.setItem('vfl_ops_pw', password);
+    else sessionStorage.setItem('vfl_ops_pw', password);
+    document.open();
+    document.write(html);
+    document.close();
+  } catch (e) {
+    localStorage.removeItem('vfl_ops_pw');
+    sessionStorage.removeItem('vfl_ops_pw');
+    err.textContent = e.name === 'OperationError' ? 'Неверный пароль.' : (e.message || 'Ошибка расшифровки.');
+    btn.disabled = false; btn.textContent = 'Открыть дайджест';
+  }
+}
+document.getElementById('show').onchange = e => {
+  document.getElementById('pw').type = e.target.checked ? 'text' : 'password';
+};
+document.getElementById('f').onsubmit = e => {
+  e.preventDefault();
+  openDigest(document.getElementById('pw').value, document.getElementById('rem').checked);
+};
+const saved = localStorage.getItem('vfl_ops_pw') || sessionStorage.getItem('vfl_ops_pw');
+if (saved) openDigest(saved, !!localStorage.getItem('vfl_ops_pw'));
+</script>
+</body>
+</html>
