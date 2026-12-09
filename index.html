@@ -38,7 +38,7 @@
   </div>
   <button id="btn" type="submit">Открыть дайджест</button>
   <div class="err" id="err" role="alert"></div>
-  <div class="foot"><span>Обновлено: 2026-12-02</span><span>Только для команды</span></div>
+  <div class="foot"><span>Обновлено: 2026-12-09</span><span>Только для команды</span></div>
 </form>
 <script>
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
@@ -52,7 +52,7 @@ async function openDigest(password, save) {
   btn.disabled = true; btn.textContent = 'Расшифровка…'; err.textContent = '';
   try {
     if (!crypto?.subtle) throw new Error('Откройте страницу по HTTPS в актуальном Chrome/Safari.');
-    const res = await fetch('./payload.json?v=1796215469957', { cache: 'no-store' });
+    const res = await fetch('./payload.json?v=1796824322750', { cache: 'no-store' });
     if (!res.ok) throw new Error('Не удалось загрузить файл данных.');
     const p = await res.json();
     const mat = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
