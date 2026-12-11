@@ -52,7 +52,7 @@ async function openDigest(password, save) {
   btn.disabled = true; btn.textContent = 'Расшифровка…'; err.textContent = '';
   try {
     if (!crypto?.subtle) throw new Error('Откройте страницу по HTTPS в актуальном Chrome/Safari.');
-    const res = await fetch('./payload.json?v=1796976839181', { cache: 'no-store' });
+    const res = await fetch('./payload.json?v=1796977172548', { cache: 'no-store' });
     if (!res.ok) throw new Error('Не удалось загрузить файл данных.');
     const p = await res.json();
     const mat = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
