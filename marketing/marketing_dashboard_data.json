@@ -1,0 +1,711 @@
+{
+  "meta": {
+    "title": "VAFFEL · Дашборд маркетинга",
+    "subtitle": "Операционная система отдела маркетинга (Модули 6–8)",
+    "updated_at": "2026-12-22 17:30",
+    "current_week_id": "2026-W52",
+    "current_week_label": "21–27 дек (текущая, неполная)",
+    "last_closed_week_id": "2026-W51",
+    "last_closed_week_label": "14–20 дек (закрытая)",
+    "maturity_stage": 2,
+    "maturity_target": 5,
+    "ad_budget_rub": 0,
+    "network_directory": {
+      "own_points": 8,
+      "own_points_note": "Расхождение в источниках: 7–8 точек (в аудит добавлен Кировск). Нужен единый справочник.",
+      "franchise_points": 34,
+      "franchise_points_note": "Расхождение: 31 в базе от 09.12 vs ~34 в инструкциях.",
+      "needs_reconciliation": true
+    }
+  },
+  "weeks": [
+    {
+      "id": "2026-W45",
+      "label": "2–8 ноя",
+      "closed": true,
+      "tasks_plan": 9,
+      "tasks_done": 6,
+      "tasks_ontime": 5,
+      "tasks_shifted": 3,
+      "posts_plan": 3,
+      "posts_done": 2,
+      "design_plan": 3,
+      "design_done": 2,
+      "design_delay_days": 1.5,
+      "blogger_posts": 3,
+      "blogger_views": 18400,
+      "blogger_barter_cost": 4200,
+      "reviews_new": null,
+      "reviews_answered": null,
+      "reviews_negative_share": null,
+      "franchise_adoption_pct": null,
+      "promo_sales_rub": null,
+      "avg_check_rub": null,
+      "automations_ok": 4,
+      "automations_total": 6
+    },
+    {
+      "id": "2026-W46",
+      "label": "9–15 ноя",
+      "closed": true,
+      "tasks_plan": 10,
+      "tasks_done": 7,
+      "tasks_ontime": 6,
+      "tasks_shifted": 2,
+      "posts_plan": 3,
+      "posts_done": 3,
+      "design_plan": 4,
+      "design_done": 3,
+      "design_delay_days": 1.0,
+      "blogger_posts": 4,
+      "blogger_views": 24100,
+      "blogger_barter_cost": 5400,
+      "reviews_new": null,
+      "reviews_answered": null,
+      "reviews_negative_share": null,
+      "franchise_adoption_pct": null,
+      "promo_sales_rub": null,
+      "avg_check_rub": null,
+      "automations_ok": 5,
+      "automations_total": 6
+    },
+    {
+      "id": "2026-W47",
+      "label": "16–22 ноя",
+      "closed": true,
+      "tasks_plan": 11,
+      "tasks_done": 8,
+      "tasks_ontime": 6,
+      "tasks_shifted": 3,
+      "posts_plan": 3,
+      "posts_done": 3,
+      "design_plan": 3,
+      "design_done": 2,
+      "design_delay_days": 2.0,
+      "blogger_posts": 2,
+      "blogger_views": 14900,
+      "blogger_barter_cost": 3100,
+      "reviews_new": null,
+      "reviews_answered": null,
+      "reviews_negative_share": null,
+      "franchise_adoption_pct": null,
+      "promo_sales_rub": null,
+      "avg_check_rub": null,
+      "automations_ok": 5,
+      "automations_total": 6
+    },
+    {
+      "id": "2026-W48",
+      "label": "23–29 ноя",
+      "closed": true,
+      "tasks_plan": 10,
+      "tasks_done": 8,
+      "tasks_ontime": 7,
+      "tasks_shifted": 2,
+      "posts_plan": 3,
+      "posts_done": 3,
+      "design_plan": 4,
+      "design_done": 3,
+      "design_delay_days": 1.2,
+      "blogger_posts": 5,
+      "blogger_views": 31200,
+      "blogger_barter_cost": 6500,
+      "reviews_new": null,
+      "reviews_answered": null,
+      "reviews_negative_share": null,
+      "franchise_adoption_pct": null,
+      "promo_sales_rub": null,
+      "avg_check_rub": null,
+      "automations_ok": 6,
+      "automations_total": 6
+    },
+    {
+      "id": "2026-W49",
+      "label": "30 ноя–6 дек",
+      "closed": true,
+      "tasks_plan": 12,
+      "tasks_done": 9,
+      "tasks_ontime": 7,
+      "tasks_shifted": 3,
+      "posts_plan": 3,
+      "posts_done": 2,
+      "design_plan": 4,
+      "design_done": 3,
+      "design_delay_days": 1.8,
+      "blogger_posts": 3,
+      "blogger_views": 21500,
+      "blogger_barter_cost": 4300,
+      "reviews_new": 28,
+      "reviews_answered": 18,
+      "reviews_negative_share": 17.9,
+      "franchise_adoption_pct": null,
+      "promo_sales_rub": null,
+      "avg_check_rub": null,
+      "automations_ok": 6,
+      "automations_total": 6
+    },
+    {
+      "id": "2026-W50",
+      "label": "7–13 дек",
+      "closed": true,
+      "tasks_plan": 11,
+      "tasks_done": 9,
+      "tasks_ontime": 8,
+      "tasks_shifted": 2,
+      "posts_plan": 3,
+      "posts_done": 3,
+      "design_plan": 4,
+      "design_done": 3,
+      "design_delay_days": 1.5,
+      "blogger_posts": 4,
+      "blogger_views": 27800,
+      "blogger_barter_cost": 5100,
+      "reviews_new": 31,
+      "reviews_answered": 22,
+      "reviews_negative_share": 16.1,
+      "franchise_adoption_pct": null,
+      "promo_sales_rub": null,
+      "avg_check_rub": null,
+      "automations_ok": 6,
+      "automations_total": 6
+    },
+    {
+      "id": "2026-W51",
+      "label": "14–20 дек",
+      "closed": true,
+      "tasks_plan": 10,
+      "tasks_done": 7,
+      "tasks_ontime": 5,
+      "tasks_shifted": 4,
+      "posts_plan": 3,
+      "posts_done": 3,
+      "design_plan": 4,
+      "design_done": 1,
+      "design_delay_days": 2.3,
+      "blogger_posts": 3,
+      "blogger_views": 19600,
+      "blogger_barter_cost": 3900,
+      "reviews_new": null,
+      "reviews_answered": null,
+      "reviews_negative_share": null,
+      "franchise_adoption_pct": null,
+      "promo_sales_rub": null,
+      "avg_check_rub": null,
+      "automations_ok": 6,
+      "automations_total": 6
+    },
+    {
+      "id": "2026-W52",
+      "label": "21–27 дек",
+      "closed": false,
+      "tasks_plan": 10,
+      "tasks_done": 1,
+      "tasks_ontime": 1,
+      "tasks_shifted": 3,
+      "posts_plan": 3,
+      "posts_done": 1,
+      "design_plan": 3,
+      "design_done": 0,
+      "design_delay_days": 2.0,
+      "blogger_posts": 0,
+      "blogger_views": null,
+      "blogger_barter_cost": null,
+      "reviews_new": null,
+      "reviews_answered": null,
+      "reviews_negative_share": null,
+      "franchise_adoption_pct": null,
+      "promo_sales_rub": null,
+      "avg_check_rub": null,
+      "automations_ok": 6,
+      "automations_total": 6
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T-01",
+      "title": "Пост за понедельник (зимний контент)",
+      "owner": "Арина",
+      "contour": "Общая",
+      "region": "Вся сеть",
+      "category": "Контент",
+      "due": "2026-12-21",
+      "status": "done",
+      "shifted": false,
+      "reason": null,
+      "note": "Опубликован вовремя по контент-плану"
+    },
+    {
+      "id": "T-02",
+      "title": "Завершение голосования франчайзи по зимним промокодам",
+      "owner": "Арина",
+      "contour": "Франшиза",
+      "region": "Франшиза",
+      "category": "Франшиза",
+      "due": "2026-12-22",
+      "status": "risk",
+      "shifted": false,
+      "reason": "Нет подтверждения от франчайзи",
+      "note": "Дедлайн 22.12 19:00. В доступной таблице только строки-примеры — нужно срочно проверить ссылку!"
+    },
+    {
+      "id": "T-03",
+      "title": "Макет листовки для Яндекс Еды",
+      "owner": "Мария",
+      "contour": "Общая",
+      "region": "Вся сеть",
+      "category": "Дизайн",
+      "due": "2026-12-23",
+      "status": "in_progress",
+      "shifted": true,
+      "reason": "Сдвиг очереди дизайна",
+      "note": "Перенесён с 21.12 на 23.12"
+    },
+    {
+      "id": "T-04",
+      "title": "Макет акции «Время согреваться»",
+      "owner": "Мария",
+      "contour": "Общая",
+      "region": "Вся сеть",
+      "category": "Дизайн",
+      "due": "2026-12-23",
+      "status": "in_progress",
+      "shifted": true,
+      "reason": "Сдвиг очереди дизайна",
+      "note": "Перенесён с 21.12 на 23.12"
+    },
+    {
+      "id": "T-05",
+      "title": "Макет акции «Сладкая парочка»",
+      "owner": "Мария",
+      "contour": "Общая",
+      "region": "Вся сеть",
+      "category": "Дизайн",
+      "due": "2026-12-23",
+      "status": "in_progress",
+      "shifted": true,
+      "reason": "Сдвиг очереди дизайна",
+      "note": "Перенесён с 21.12 на 23.12"
+    },
+    {
+      "id": "T-06",
+      "title": "Пост за среду",
+      "owner": "Арина",
+      "contour": "Общая",
+      "region": "Вся сеть",
+      "category": "Контент",
+      "due": "2026-12-23",
+      "status": "not_started",
+      "shifted": false,
+      "reason": null,
+      "note": "Текст согласован, публикация не отмечена"
+    },
+    {
+      "id": "T-07",
+      "title": "План продвижения по Северу (14 дней)",
+      "owner": "Арина",
+      "contour": "Собственная сеть",
+      "region": "Север",
+      "category": "Акции",
+      "due": "2026-12-23",
+      "status": "in_progress",
+      "shifted": false,
+      "reason": "Ожидание согласования",
+      "note": "База из 57 кандидатов готова, нужно согласовать механики и экономику"
+    },
+    {
+      "id": "T-08",
+      "title": "Добавление зимних промокодов на сайт (ПРАЗДНИКИ, СНЕГОПАД, ЗИМА2027)",
+      "owner": "Арина",
+      "contour": "Общая",
+      "region": "Вся сеть",
+      "category": "Сайт",
+      "due": "2026-12-25",
+      "status": "in_progress",
+      "shifted": false,
+      "reason": null,
+      "note": "Зависит от итогов голосования партнёров"
+    },
+    {
+      "id": "T-09",
+      "title": "Кнопка «Время согреваться» и «Сладкая парочка»",
+      "owner": "Арина",
+      "contour": "Общая",
+      "region": "Вся сеть",
+      "category": "Сайт",
+      "due": "2026-12-25",
+      "status": "in_progress",
+      "shifted": false,
+      "reason": null,
+      "note": "В работе после готовности макетов Марии"
+    },
+    {
+      "id": "T-10",
+      "title": "Пост за пятницу",
+      "owner": "Арина",
+      "contour": "Общая",
+      "region": "Вся сеть",
+      "category": "Контент",
+      "due": "2026-12-25",
+      "status": "not_started",
+      "shifted": false,
+      "reason": null,
+      "note": "Запланировано на 25.12"
+    },
+    {
+      "id": "T-11",
+      "title": "[ХВОСТ] Макет «Каникулы вкуснее вместе»",
+      "owner": "Мария",
+      "contour": "Общая",
+      "region": "Вся сеть",
+      "category": "Дизайн",
+      "due": "2026-12-20",
+      "status": "lost",
+      "shifted": true,
+      "reason": "Потеря статуса при переносе",
+      "note": "Перенесён с прошлой недели, выпал из текущего дайджеста. Старт акции 04.01!"
+    }
+  ],
+  "team": [
+    {
+      "name": "Арина",
+      "role": "Маркетолог",
+      "in_work": 6,
+      "plan": 7,
+      "done_w52": 1,
+      "done_w51": 6,
+      "plan_w51": 6,
+      "ontime_w51_pct": 83,
+      "shifted_w52": 0,
+      "status_note": "Держит контент и координацию; узкое место — нет подтверждений от партнёров и выгрузок продаж"
+    },
+    {
+      "name": "Мария",
+      "role": "Дизайнер",
+      "in_work": 4,
+      "plan": 3,
+      "done_w52": 0,
+      "done_w51": 1,
+      "plan_w51": 4,
+      "ontime_w51_pct": 25,
+      "shifted_w52": 3,
+      "status_note": "Главное узкое горлышко: 3 макета сдвинуты с 21.12 на 23.12, 1 макет выпал из плана"
+    },
+    {
+      "name": "Лилия",
+      "role": "Бренд-шеф (согласования)",
+      "in_work": 2,
+      "plan": null,
+      "done_w52": null,
+      "done_w51": null,
+      "plan_w51": null,
+      "ontime_w51_pct": null,
+      "shifted_w52": 0,
+      "status_note": "Нет фиксированного SLA на согласование акций, фото блюд и концепции сайта"
+    },
+    {
+      "name": "ИИ-агенты (Codex)",
+      "role": "6 автоматизаций + 5 навыков",
+      "in_work": 6,
+      "plan": 6,
+      "done_w52": 6,
+      "done_w51": 6,
+      "plan_w51": 6,
+      "ontime_w51_pct": 100,
+      "shifted_w52": 0,
+      "status_note": "Все 6 регулярных автоматизаций работают по расписанию"
+    }
+  ],
+  "regions": [
+    {
+      "name": "Санкт-Петербург",
+      "contour": "Собственная сеть",
+      "points": "2 точки (Восстания, Гороховая)",
+      "tasks_active": 6,
+      "blogger_base": "10/мес (норматив)",
+      "reviews_starter": "Оценки 1–3★ требуют разбора",
+      "adoption_pct": null,
+      "avg_check_rub": null,
+      "note": "Критичный переход Восстания + найм управляющей"
+    },
+    {
+      "name": "Север",
+      "contour": "Собственная сеть",
+      "points": "3 точки (Мурманск, Кировск, Апатиты)",
+      "tasks_active": 7,
+      "blogger_base": "57 кандидатов (проект 14 дн.)",
+      "reviews_starter": "Кировск добавлен в аудит",
+      "adoption_pct": null,
+      "avg_check_rub": null,
+      "note": "Ждёт согласования механик и экономики запуска"
+    },
+    {
+      "name": "Краснодар",
+      "contour": "Собственная сеть",
+      "points": "3 точки (ИП Лилии)",
+      "tasks_active": 6,
+      "blogger_base": "10/мес (норматив)",
+      "reviews_starter": "Стабильная работа",
+      "adoption_pct": null,
+      "avg_check_rub": null,
+      "note": "Автономное управление (Мария), нужна сверка участия в акциях"
+    },
+    {
+      "name": "Франшиза",
+      "contour": "Франшиза",
+      "points": "31–34 точки (нужна сверка)",
+      "tasks_active": 6,
+      "blogger_base": "Локальные адаптации",
+      "reviews_starter": "726 оценок в Starter (01.09–09.12)",
+      "adoption_pct": null,
+      "avg_check_rub": null,
+      "note": "Нет учёта запросов партнёров и подтверждений внедрения акций"
+    }
+  ],
+  "failure_reasons": [
+    {
+      "reason": "Сдвиг очереди дизайна",
+      "count": 4,
+      "share": 40,
+      "owner": "Мария",
+      "action": "Зафиксировать единую очередь макетов с буфером 48 ч до запуска"
+    },
+    {
+      "reason": "Нет подтверждения от франчайзи",
+      "count": 2,
+      "share": 20,
+      "owner": "Арина / Коля / Никита",
+      "action": "Проверить рабочую таблицу голосования и ввести чек-ин запуска"
+    },
+    {
+      "reason": "Нет выгрузки продаж и чека (iiko / Starter)",
+      "count": 2,
+      "share": 20,
+      "owner": "Алина",
+      "action": "Настроить еженедельную агрегированную выгрузку по акциям"
+    },
+    {
+      "reason": "Ожидание согласования / фото блюд",
+      "count": 1,
+      "share": 10,
+      "owner": "Лилия",
+      "action": "Ввести SLA согласования 24 часа и единый реестр согласований"
+    },
+    {
+      "reason": "Потеря статуса при переносе (дубли СС/ФР)",
+      "count": 1,
+      "share": 10,
+      "owner": "Арина",
+      "action": "Единый ID задачи + тег контура вместо копирования строк"
+    }
+  ],
+  "automations": [
+    {
+      "name": "Обзор соцсетей и идей",
+      "schedule": "Пн–Пт · 11:00 и 16:00 МСК",
+      "output": "Подборка трендов и инфоповодов",
+      "status": "ok"
+    },
+    {
+      "name": "Анализ конкурсов",
+      "schedule": "Ежедневно 12:00 · сводка в Ср",
+      "output": "Подборка механик розыгрышей",
+      "status": "ok"
+    },
+    {
+      "name": "Контент-план следующей недели",
+      "schedule": "Пт · 12:30 МСК",
+      "output": "3 готовых поста в стиле VAFFEL",
+      "status": "ok"
+    },
+    {
+      "name": "Подбор блогеров (СПб + Краснодар)",
+      "schedule": "25-го числа · 13:00 МСК",
+      "output": "20 кандидатов (10 СПб + 10 КРД)",
+      "status": "ok"
+    },
+    {
+      "name": "Пятничные итоги маркетинга",
+      "schedule": "Пт · 15:00 МСК",
+      "output": "План-факт, переносы, просрочки",
+      "status": "ok"
+    },
+    {
+      "name": "Анализ эффективности отдела",
+      "schedule": "Пт · 15:00 МСК",
+      "output": "Итоги недели и делегирование",
+      "status": "ok"
+    }
+  ],
+  "promos": [
+    {
+      "period": "10.12–10.01",
+      "name": "«Месяц контента» (конкурс сотрудников)",
+      "status": "Идёт · нужен контроль",
+      "level": "warn"
+    },
+    {
+      "period": "21.12–03.01",
+      "name": "Новогодняя почта",
+      "status": "В календаре",
+      "level": "neutral"
+    },
+    {
+      "period": "25.12–31.12",
+      "name": "Сладкий подарок к празднику",
+      "status": "Старт через 3 дня",
+      "level": "warn"
+    },
+    {
+      "period": "04.01–10.01",
+      "name": "«Каникулы вкуснее вместе» (ПРАЗДНИКИ)",
+      "status": "РИСК: макет выпал из плана",
+      "level": "bad"
+    },
+    {
+      "period": "До 28.02",
+      "name": "Промокоды СНЕГОПАД / ЗИМА2027",
+      "status": "Подключение на сайт 25.12",
+      "level": "ok"
+    },
+    {
+      "period": "Зима",
+      "name": "«Время согреваться» и «Сладкая парочка»",
+      "status": "Макеты 23.12 → кнопки 25.12",
+      "level": "warn"
+    }
+  ],
+  "formulas": [
+    {
+      "queue": "green",
+      "name": "Выполнение задач недели, %",
+      "type": "Конверсия",
+      "formula": "Выполненные уникальные задачи ÷ План уникальных задач × 100% (дубли СС/ФР исключены)",
+      "source": "Google Таблица «Дайджест задач»",
+      "owner": "Арина",
+      "thresholds": "Зелёный ≥ 90% · Жёлтый 75–89% · Красный < 75%"
+    },
+    {
+      "queue": "green",
+      "name": "Выполнение контент-плана, %",
+      "type": "Конверсия",
+      "formula": "Опубликованные посты ÷ План (3 поста/нед) × 100%",
+      "source": "Контент-план + Дайджест",
+      "owner": "Арина",
+      "thresholds": "Зелёный ≥ 100% · Жёлтый 67–99% · Красный < 67%"
+    },
+    {
+      "queue": "green",
+      "name": "Готовность дизайна в срок, %",
+      "type": "Конверсия",
+      "formula": "Готовые макеты без переноса ÷ Запланированные макеты × 100%",
+      "source": "Дайджест задач (разрез Мария)",
+      "owner": "Мария",
+      "thresholds": "Зелёный ≥ 90% · Жёлтый 70–89% · Красный < 70%"
+    },
+    {
+      "queue": "blue",
+      "name": "Стоимость 1 000 просмотров бартера, ₽",
+      "type": "Стоимость",
+      "formula": "Фактическая себестоимость бартера (фудкост) ÷ Просмотры × 1 000 (номинал сертификата отдельно)",
+      "source": "База блогеров СС",
+      "owner": "Арина",
+      "thresholds": "Копим базу · порог не утверждён (без светофора)"
+    },
+    {
+      "queue": "yellow",
+      "name": "Внедрение акций у франчайзи, %",
+      "type": "Конверсия",
+      "formula": "Точки с подтверждённым запуском ÷ Точки, подтвердившие участие × 100%",
+      "source": "Таблица голосования + чек-ин (правило «с понедельника»)",
+      "owner": "Арина / Коля / Никита",
+      "thresholds": "Нет данных — запускаем учёт с новой недели"
+    },
+    {
+      "queue": "yellow",
+      "name": "Доля негативных отзывов (1–3★), %",
+      "type": "Конверсия",
+      "formula": "Оценки 1–3★ ÷ Все полученные оценки за неделю × 100%",
+      "source": "Выгрузка Starter + Яндекс Карты / 2ГИС",
+      "owner": "Арина",
+      "thresholds": "Копим еженедельный ряд (шкала перевёрнутая: ниже = лучше)"
+    },
+    {
+      "queue": "yellow",
+      "name": "Продажи акций (₽) и Средний чек (₽)",
+      "type": "Сумма / Коэффициент",
+      "formula": "Сумма оплат по акционным позициям (минус возвраты); Средний чек = Выручка ÷ Чеки",
+      "source": "Агрегированная выгрузка Алины из iiko / Starter",
+      "owner": "Алина → Арина",
+      "thresholds": "Нет данных — подключаем на этапе 2"
+    }
+  ],
+  "report": {
+    "period": "Закрытая неделя: 14–20 декабря 2026 (W51)",
+    "summary": "Контент-план выполнен на 100% (3/3), все 6 ИИ-автоматизаций отработали без сбоев. Главный провал недели — очередь дизайна (1 из 4 макетов готов в срок, 3 сдвинуты на 23.12, 1 выпал из трекера). Денежный контур и внедрение у франчайзи пока в слепой зоне («Нет данных»).",
+    "decisions": [
+      {
+        "type": "Продолжить",
+        "text": "Ритм 3 поста/неделю и пятничную автоподготовку контента в Codex (стабильно 100% 2 недели подряд)."
+      },
+      {
+        "type": "Изменить",
+        "text": "Убрать дубли задач между СС и ФР в Дайджесте; ввести буфер 48 часов на очередь дизайна Марии."
+      },
+      {
+        "type": "Остановить / Починить срочно",
+        "text": "Остановить работу вслепую по франшизе: проверить таблицу голосования (дедлайн 22.12 19:00) и найти макет «Каникулы вкуснее вместе»."
+      }
+    ],
+    "next_priorities": [
+      {
+        "title": "Закрыть 3 макета Марии + найти «Каникулы вкуснее вместе»",
+        "owner": "Мария / Арина",
+        "due": "23.12"
+      },
+      {
+        "title": "Утвердить единый справочник работающих точек (СС + ФР)",
+        "owner": "Алина",
+        "due": "24.12"
+      },
+      {
+        "title": "Подключить зимние промокоды на сайт и получить 1-ю выгрузку продаж акций",
+        "owner": "Арина / Алина",
+        "due": "25.12"
+      }
+    ]
+  },
+  "backlog": [
+    {
+      "id": "BL-01",
+      "block": "Справочник сети",
+      "text": "Сверить точное число работающих точек (7 или 8 СС; 31 или 34 ФР) — без этого нельзя считать % охвата.",
+      "priority": "Высокий",
+      "status": "Открыто",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "BL-02",
+      "block": "Деньги и акции",
+      "text": "Настроить еженедельную агрегированную выгрузку из iiko/Starter: средний чек, продажи акций, применения промокодов.",
+      "priority": "Высокий",
+      "status": "Открыто",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "BL-03",
+      "block": "Франшиза",
+      "text": "Проверить рабочую таблицу голосования партнёров (в текущей ссылке только строки-примеры) и добавить чек-ин фактического запуска.",
+      "priority": "Высокий",
+      "status": "Открыто",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "BL-04",
+      "block": "Отзывы и карты",
+      "text": "Запустить еженедельный сбор новых отзывов, доли негатива 1–3★ и % ответов (Starter + Яндекс Карты / 2ГИС).",
+      "priority": "Средний",
+      "status": "Открыто",
+      "created": "2026-12-22"
+    }
+  ]
+}

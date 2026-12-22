@@ -1,0 +1,1351 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VAFFEL · Дашборд маркетинга</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Точная сине-красно-кремовая палитра актуального VAFFEL Дайджеста */
+:root{
+  --brand-blue:#2E4C8C; --brand-cream:#FFF3E1; --brand-red:#FA2D1A;
+  --bg:#FCF7EF; --surface:#FFFFFF; --surface-2:#FAF4EB; --line:#E7E1D7;
+  --text:#283246; --muted:#687080; --soft:#7B8494; --cool:#D6DDE9;
+  --accent:#2E4C8C; --accent-ink:#2E4C8C; --accent-soft:#EAF0FA; --heading:#2E4C8C;
+  --ok:#2E7D5B; --ok-soft:#E4F3EC; --ok-line:#2E7D5B;
+  --warn:#C88200; --warn-soft:#FFF3D6;
+  --bad:#D93829; --bad-soft:#FCE7E5; --bad-line:#FA2D1A;
+  --shadow:0 2px 4px rgba(39,57,86,.025),0 12px 30px -24px rgba(39,57,86,.22);
+}
+:root[data-theme="dark"]{
+  --bg:#171C27; --surface:#212938; --surface-2:#283243; --line:#354156;
+  --text:#F2F3F7; --muted:#BAC2D1; --soft:#A0AEC4; --cool:#46546C;
+  --accent:#9CB7F2; --accent-ink:#B8CDF8; --accent-soft:#2A3C60; --heading:#C0D3FA;
+  --ok:#4DC48D; --ok-soft:#173226; --ok-line:#4DC48D;
+  --warn:#F2B13A; --warn-soft:#3A2E12;
+  --bad:#F06E62; --bad-soft:#3E1D1A; --bad-line:#F06E62;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:14px/1.5 Manrope,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,select,input,textarea{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums}
+
+/* Top Brand Header */
+.site-header{position:sticky;top:0;z-index:30;background:var(--brand-blue);color:var(--brand-cream);border-top:3px solid var(--brand-red);box-shadow:0 4px 16px rgba(23,36,64,.16)}
+.header-inner{max-width:1480px;margin:0 auto;padding:11px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}
+.brand .mark{width:38px;height:38px;border-radius:50%;background:var(--brand-red);color:var(--brand-cream);display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
+.brand b{display:block;font-size:18px;font-weight:800;letter-spacing:.03em;color:var(--brand-cream);line-height:1.1}
+.brand small{color:#D6DFF1;font-size:11.5px;display:block}
+
+.head-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.seg-top{display:inline-flex;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:3px;gap:2px}
+.seg-top button{border:0;background:none;padding:7px 14px;border-radius:9px;cursor:pointer;color:#E1E8F5;font-weight:700;font-size:13px;transition:.15s}
+.seg-top button:hover{color:#fff;background:rgba(255,255,255,.08)}
+.seg-top button.on{background:var(--brand-cream);color:var(--brand-blue);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.theme-btn{width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:var(--brand-cream);cursor:pointer;display:grid;place-items:center;font-size:15px}
+.theme-btn:hover{background:rgba(255,255,255,.2)}
+
+/* Filter Bar */
+.filter-bar{background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 4px 16px -14px rgba(39,57,86,.18)}
+.filter-inner{max-width:1480px;margin:0 auto;padding:12px 28px;display:flex;flex-direction:column;gap:10px}
+.filter-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.flt-label{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin-right:2px;white-space:nowrap}
+
+.chips{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--line);background:var(--surface-2);color:var(--text);border-radius:99px;padding:5px 13px;cursor:pointer;font-size:12.5px;font-weight:700;transition:.14s}
+.chip:hover{border-color:var(--brand-blue);color:var(--brand-blue)}
+.chip.on{background:var(--brand-blue);color:var(--brand-cream);border-color:var(--brand-blue)}
+
+.flt-group{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:4px 8px}
+select.flt{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 10px;min-height:32px;font-size:12.5px;font-weight:700;cursor:pointer}
+select.flt:focus{outline:2px solid var(--brand-blue);outline-offset:1px}
+.seg-sm{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:2px;gap:2px}
+.seg-sm button{border:0;background:none;padding:4px 10px;border-radius:6px;cursor:pointer;color:var(--muted);font-weight:700;font-size:12px;transition:.12s}
+.seg-sm button:hover{color:var(--text)}
+.seg-sm button.on{background:var(--brand-blue);color:var(--brand-cream)}
+.date-range{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);font-weight:600}
+.date-range input[type="date"]{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 8px;min-height:32px;font-size:12px;font-weight:700;color:var(--text);cursor:pointer}
+
+/* Main Container */
+.content{max-width:1480px;margin:0 auto;padding:18px 28px 72px;width:100%}
+.view{display:none;animation:fade .2s ease}.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+/* Subtle point/mode notice (only when specific point or Today mode is active) */
+.point-notice{display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--brand-blue) 25%,transparent);border-radius:12px;padding:8px 14px;margin-bottom:14px;font-size:12.5px;color:var(--brand-blue)}
+.point-notice.on{display:flex}
+
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 12px;cursor:pointer;text-decoration:none;font-weight:700;font-size:12.5px;min-height:34px}
+.btn:hover{border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary{background:var(--brand-blue);border-color:var(--brand-blue);color:var(--brand-cream)}
+.btn.primary:hover{color:var(--brand-cream);filter:brightness(1.06)}
+
+/* 6 KPI Tiles */
+.kpi-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:18px}
+@media (max-width:1280px){.kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:740px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi-tile{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 15px 10px;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:142px;transition:border-color .15s,transform .15s;cursor:pointer}
+.kpi-tile:hover{border-color:var(--brand-blue);transform:translateY(-1px)}
+.kpi-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;font-weight:700;color:var(--muted)}
+.info-i{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1px solid var(--cool);color:var(--soft);font-size:10px;font-weight:800;flex:none;cursor:help}
+.info-i:hover{border-color:var(--brand-blue);color:var(--brand-blue)}
+.kpi-val{font-size:25px;font-weight:800;letter-spacing:-.03em;margin:6px 0 4px;line-height:1.1;color:var(--text)}
+.kpi-val.nodata{font-size:13.5px;font-weight:700;color:var(--soft);background:var(--surface-2);border:1px dashed var(--cool);border-radius:8px;padding:6px 9px;margin:8px 0 6px;display:inline-block;width:fit-content}
+.kpi-delta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+.dbadge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:6px;font-weight:700;font-size:11px}
+.dbadge.ok{background:var(--ok-soft);color:var(--ok)}
+.dbadge.warn{background:var(--warn-soft);color:var(--warn)}
+.dbadge.bad{background:var(--bad-soft);color:var(--bad)}
+.dbadge.neutral{background:var(--surface-2);color:var(--muted)}
+.kpi-scope{font-size:11px;color:var(--soft);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spark{margin-top:auto;padding-top:8px;height:36px;width:100%}
+.spark svg{width:100%;height:28px;display:block;overflow:visible}
+
+/* 2x2 Charts Grid */
+.charts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:18px}
+@media (max-width:1040px){.charts-grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);min-width:0;position:relative}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.card-head h2{margin:0;font-size:16.5px;font-weight:800;color:var(--heading);letter-spacing:-.015em}
+.card-head .r-meta{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--soft)}
+.improve-mini{border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:3px 8px;font-size:11px;font-weight:700;color:var(--muted);cursor:pointer}
+.improve-mini:hover{border-color:var(--brand-blue);color:var(--brand-blue)}
+
+.metric-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.mtab{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:8px;border:1px solid transparent;background:transparent;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;transition:.12s}
+.mtab:hover{background:var(--surface-2);color:var(--text)}
+.mtab.on{background:var(--surface);border-color:var(--brand-blue);color:var(--brand-blue);font-weight:700;box-shadow:0 1px 3px rgba(46,76,140,.12)}
+.mtab.on.red{border-color:var(--brand-red);color:var(--bad)}
+
+.state-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:12px}
+.chart-svg-wrap{width:100%;height:212px;position:relative}
+.chart-svg-wrap svg{width:100%;height:100%;display:block;overflow:visible}
+.chart-nodata{height:212px;display:grid;place-items:center;text-align:center;background:var(--surface-2);border:1px dashed var(--cool);border-radius:12px;padding:18px;color:var(--muted)}
+.chart-nodata b{display:block;font-size:14px;color:var(--text);margin-bottom:4px}
+
+/* Direction Extra Panels (Promos Calendar, Blogger Funnel, Maps Points) */
+.dir-extra{margin-bottom:18px}
+.funnel-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media (max-width:960px){.funnel-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.f-box{background:var(--surface-2);border:1px solid var(--line);border-top:3px solid var(--brand-blue);border-radius:12px;padding:12px 14px}
+.f-box.nodata{border-top-color:var(--cool)}
+.f-box small{display:block;font-size:11.5px;font-weight:700;color:var(--muted)}
+.f-box b{display:block;font-size:21px;font-weight:800;margin:4px 0 2px;color:var(--text)}
+.f-box span{font-size:11px;color:var(--soft)}
+
+/* Split Grids & Tables */
+.split-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-bottom:16px}
+@media (max-width:1060px){.split-grid{grid-template-columns:1fr}}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:11.5px;font-weight:700;color:var(--muted);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+tbody tr.clickrow{cursor:pointer}
+tbody tr.clickrow:hover{background:var(--surface-2)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+td.wrap{white-space:normal;min-width:190px}
+td.tl-ok{background:var(--ok-soft);color:var(--ok);font-weight:800}
+td.tl-warn{background:var(--warn-soft);color:var(--warn);font-weight:800}
+td.tl-bad{background:var(--bad-soft);color:var(--bad);font-weight:800}
+td.tl-none{background:var(--surface-2);color:var(--soft);font-weight:600}
+
+/* Horizontal bars */
+.hbar-list{display:flex;flex-direction:column;gap:10px}
+.hbar-item{cursor:pointer;padding:7px 9px;border-radius:10px;transition:.12s}
+.hbar-item:hover{background:var(--surface-2)}
+.hbar-top{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;margin-bottom:4px}
+.hbar-track{height:9px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+.hbar-fill{height:100%;border-radius:99px;background:var(--brand-blue)}
+.hbar-item:first-child .hbar-fill{background:var(--brand-red)}
+.hbar-sub{font-size:11.5px;color:var(--muted);margin-top:3px}
+
+.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.neutral{background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}
+
+/* Floating Improve Button */
+.fab-improve{position:fixed;right:22px;bottom:22px;z-index:40;width:46px;height:46px;border-radius:50%;border:2px solid var(--brand-cream);background:var(--brand-red);color:var(--brand-cream);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 22px rgba(46,76,140,.32);transition:.15s}
+.fab-improve:hover{transform:scale(1.07)}
+
+/* Drawer & Modal */
+.overlay{position:fixed;inset:0;background:rgba(20,25,38,.45);z-index:50;display:none;justify-content:flex-end}
+.overlay.on{display:flex}
+.drawer{width:min(520px,95vw);height:100%;background:var(--surface);padding:22px 24px;overflow-y:auto;box-shadow:-12px 0 32px rgba(0,0,0,.22);display:flex;flex-direction:column;gap:12px}
+.modal-bg{position:fixed;inset:0;background:rgba(20,25,38,.5);z-index:60;display:none;place-items:center;padding:16px}
+.modal-bg.on{display:grid}
+.modal{width:min(500px,96vw);background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--brand-red);border-radius:18px;padding:22px;box-shadow:0 20px 48px rgba(0,0,0,.25)}
+.modal h3,.drawer h3{margin:0 0 6px;font-size:17px;font-weight:800;color:var(--heading)}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.field input,.field textarea,.field select{width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13px}
+.task-item{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--surface-2)}
+.task-item b{display:block;font-size:13.5px;margin-bottom:4px}
+.task-item .tm{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);align-items:center}
+
+@media (max-width:720px){
+  .header-inner,.filter-inner,.content{padding-left:14px;padding-right:14px}
+}
+
+/* Marketing Calendar Timeline */
+.cal-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+@media (max-width:860px){.cal-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cal-stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 15px;box-shadow:var(--shadow)}
+.cal-stat small{display:block;font-size:11.5px;font-weight:700;color:var(--muted)}
+.cal-stat b{display:block;font-size:22px;font-weight:800;color:var(--heading);margin-top:2px}
+.gantt-wrap{position:relative;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow-x:auto;padding:14px 16px 16px;margin-bottom:16px}
+.gantt-grid{min-width:760px;position:relative}
+.gantt-months{display:grid;grid-template-columns:230px 1fr;gap:12px;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.gantt-mcols{display:grid;grid-template-columns:31fr 31fr 28fr}
+.gantt-mcols span{padding-left:6px;border-left:1px dashed var(--line)}
+.gantt-row{display:grid;grid-template-columns:230px 1fr;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);cursor:pointer}
+.gantt-row:hover{background:var(--surface-2)}
+.gantt-row:last-child{border-bottom:0}
+.gantt-name{font-size:12.5px;font-weight:700;padding-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gantt-name small{display:block;font-size:11px;font-weight:500;color:var(--soft)}
+.gantt-track{position:relative;height:24px;background:var(--surface-2);border-radius:7px}
+.gantt-bar{position:absolute;top:3px;bottom:3px;border-radius:6px;display:flex;align-items:center;padding:0 8px;font-size:11px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:14px}
+.gantt-bar.holiday{background:var(--brand-red)}
+.gantt-bar.seasonal{background:var(--brand-blue)}
+.gantt-bar.social{background:var(--ok)}
+.gantt-today{position:absolute;top:0;bottom:0;width:2px;background:var(--brand-red);z-index:4;pointer-events:none}
+.gantt-today::before{content:"Сегодня 22.12";position:absolute;top:-20px;left:50%;transform:translateX(-50%);background:var(--brand-red);color:#fff;font-size:10px;font-weight:800;padding:1px 6px;border-radius:4px;white-space:nowrap}
+
+</style>
+</head>
+<body>
+
+<!-- TOP BRAND HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="mark">V</div>
+      <div>
+        <b>VAFFEL</b>
+        <small>Маркетинг</small>
+      </div>
+    </div>
+
+    <div class="head-right">
+      <div class="seg-top" id="topModes">
+        <button class="on" data-view="dashboard">Метрики</button>
+        <button data-view="tasks">Дайджест</button>
+        <button data-view="calendar">Календарь</button>
+        <button data-view="backlog">Бэклог <span id="topBlCnt" style="opacity:.8">(4)</span></button>
+      </div>
+      <button class="theme-btn" id="themeBtn" title="Светлая / тёмная тема">🌓</button>
+    </div>
+  </div>
+</header>
+
+<!-- TOP FILTER BAR -->
+<section class="filter-bar">
+  <div class="filter-inner">
+    <div class="filter-row">
+      <span class="flt-label">Направление</span>
+      <div class="chips" id="dirChips">
+        <button class="chip on" data-dir="all">Все направления</button>
+        <button class="chip" data-dir="content">Контент и соцсети</button>
+        <button class="chip" data-dir="maps">Карты и отзывы</button>
+        <button class="chip" data-dir="bloggers">Блогеры и бартер</button>
+        <button class="chip" data-dir="promos">Акции и доставка</button>
+        <button class="chip" data-dir="design">Дизайн</button>
+      </div>
+    </div>
+
+    <div class="filter-row">
+      <div class="flt-group">
+        <span class="flt-label" style="margin-left:4px">Точки</span>
+        <select class="flt" id="fltRegion" title="Регион / кластер">
+          <option value="all">Вся сеть</option>
+          <option value="spb">Санкт-Петербург</option>
+          <option value="north">Север</option>
+          <option value="krd">Краснодар</option>
+          <option value="franchise">Франшиза</option>
+        </select>
+        <select class="flt" id="fltPoint" title="Конкретная точка"></select>
+      </div>
+
+      <div class="flt-group">
+        <span class="flt-label" style="margin-left:4px">Период</span>
+        <div class="seg-sm" id="datePresets">
+          <button data-preset="today">Сегодня</button>
+          <button class="on" data-preset="week">Неделя</button>
+          <button data-preset="month">Месяц</button>
+          <button data-preset="custom">Свой период</button>
+        </div>
+        <div class="date-range">
+          <span>с</span>
+          <input type="date" id="dateFrom" value="2026-12-14">
+          <span>по</span>
+          <input type="date" id="dateTo" value="2026-12-22">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="content">
+  <!-- ==================== VIEW 1: МЕТРИКИ ==================== -->
+  <section class="view on" id="view-dashboard">
+    <div class="point-notice" id="pointNotice"></div>
+
+    <!-- 6 KPI TILES (Бизнес-метрики маркетинга; меняются под Франшизу / Точку / Направление / Сегодня) -->
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <!-- Direction-specific operational block (P1/P2: Promos Calendar, Blogger Funnel, Maps Points) -->
+    <div id="dirExtra"></div>
+
+    <!-- 4 CHART GROUPS (2x2) — 100% реальная история из Google Таблицы Дайджест задач (02.11–27.12) -->
+    <div class="charts-grid">
+      <div class="card">
+        <div class="card-head">
+          <h2>Количество</h2>
+          <div class="r-meta">
+            <span id="metaChartQty">8 нед. · факт Дайджеста</span>
+            <button class="improve-mini" onclick="openImproveModal('График: Количество')">✎ Улучшить</button>
+          </div>
+        </div>
+        <div class="metric-tabs" id="tabsQty"></div>
+        <div id="chartQty"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Конверсии и доли</h2>
+          <div class="r-meta">
+            <span id="metaChartConv">8 нед. · факт Дайджеста</span>
+            <button class="improve-mini" onclick="openImproveModal('График: Конверсии и доли')">✎ Улучшить</button>
+          </div>
+        </div>
+        <div class="metric-tabs" id="tabsConv"></div>
+        <div id="chartConv"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Деньги и бартер</h2>
+          <div class="r-meta">
+            <span id="metaChartMoney">Ждём выгрузку iiko / Starter</span>
+            <button class="improve-mini" onclick="openImproveModal('График: Деньги и бартер')">✎ Улучшить</button>
+          </div>
+        </div>
+        <div class="metric-tabs" id="tabsMoney"></div>
+        <div id="chartMoney"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Скорость и ритм</h2>
+          <div class="r-meta">
+            <span id="metaChartSpeed">8 нед. · факт Дайджеста</span>
+            <button class="improve-mini" onclick="openImproveModal('График: Скорость и ритм')">✎ Улучшить</button>
+          </div>
+        </div>
+        <div class="metric-tabs" id="tabsSpeed"></div>
+        <div id="chartSpeed"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 2: ДАЙДЖЕСТ (ТЕКУЩИЕ ЗАДАЧИ) ==================== -->
+  <section class="view" id="view-tasks">
+    <div class="toolbar">
+      <h2 style="margin:0;font-size:19px;font-weight:800;color:var(--heading)" id="digestTitle">Дайджест · Текущие задачи</h2>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <select class="flt" id="fltOwner" title="Ответственный по задачам">
+          <option value="all">Ответственный: Все</option>
+          <option value="Арина">Арина</option>
+          <option value="Мария">Мария</option>
+        </select>
+        <span class="pill neutral" id="tasksCountPill">Показано задач: 11</span>
+      </div>
+    </div>
+
+    <div class="split-grid">
+      <div class="card">
+        <div class="card-head">
+          <h2>Светофор по людям</h2>
+          <button class="improve-mini" onclick="openImproveModal('Светофор по людям')">✎</button>
+        </div>
+        <div class="tbl-wrap" id="tlTableWrap"></div>
+        <div style="font-size:11.5px;color:var(--soft);margin-top:8px">
+          Факт из Google Таблицы «Дайджест задач». Клик по строке открывает задачи сотрудника.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Причины срывов и потерь</h2>
+          <div class="r-meta">
+            <span>Считается из задач</span>
+            <button class="improve-mini" onclick="openImproveModal('Причины срывов')">✎</button>
+          </div>
+        </div>
+        <div class="hbar-list" id="reasonsList"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Реестр задач (без дублей СС/ФР)</h2>
+      </div>
+      <div class="tbl-wrap" id="tasksTable"></div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW: КАЛЕНДАРЬ ==================== -->
+  <section class="view" id="view-calendar">
+    <div class="toolbar">
+      <h2 style="margin:0;font-size:19px;font-weight:800;color:var(--heading)">Маркетинговый календарь · Зима 2026–2027</h2>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <select class="flt" id="fltCalPlace" title="Площадка">
+          <option value="all">Площадка: Все</option>
+          <option value="ресторан">Ресторан / кафе</option>
+          <option value="сайт">Сайт / приложение</option>
+          <option value="соц">Соцсети</option>
+        </select>
+        <a class="btn" href="https://docs.google.com/spreadsheets/d/1P_NbpPGkh67l1mKqkqwSrOFGBnhFp4_ZyQOxaPyC7rk/edit" target="_blank" rel="noopener">↗ Открыть Google Таблицу</a>
+      </div>
+    </div>
+
+    <div class="cal-summary" id="calSummary"></div>
+
+    <div class="chips" id="calCatChips" style="margin-bottom:14px">
+      <button class="chip on" data-cat="all">Все активности</button>
+      <button class="chip" data-cat="holiday">Праздничные офферы</button>
+      <button class="chip" data-cat="seasonal">Сезонные офферы</button>
+      <button class="chip" data-cat="social">Соцсети, кафе и оформление</button>
+      <button class="chip" data-cat="always">Постоянные акции</button>
+    </div>
+
+    <div class="card" style="margin-bottom:16px" id="ganttCard">
+      <div class="card-head">
+        <h2>Таймлайн запусков (Декабрь 2026 — Февраль 2027)</h2>
+        <div class="r-meta">
+          <span class="pill bad">Праздничные</span>
+          <span class="pill neutral" style="background:var(--accent-soft);color:var(--brand-blue);border:0">Сезонные</span>
+          <span class="pill ok">Соцсети и оформление</span>
+        </div>
+      </div>
+      <div class="gantt-wrap" id="calGantt"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Реестр акций и постоянных механик</h2>
+        <span style="font-size:12px;color:var(--soft)">Клик по строке → полная механика, цель и ссылка на материалы</span>
+      </div>
+      <div class="tbl-wrap" id="calTable"></div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: БЭКЛОГ ==================== -->
+  <section class="view" id="view-backlog">
+    <div class="toolbar">
+      <h2 style="margin:0;font-size:19px;font-weight:800;color:var(--heading)">Бэклог правок дашборда и учёта</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" onclick="exportBacklog()">⬇ Экспорт (MD)</button>
+        <button class="btn primary" onclick="openImproveModal('Общий бэклог')">+ Добавить правку</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="tbl-wrap" id="backlogTable"></div>
+    </div>
+  </section>
+</main>
+
+<!-- FLOATING IMPROVE BUTTON -->
+<button class="fab-improve" title="Улучшить дашборд → в бэклог" onclick="openImproveModal('Экран дашборда')">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+</button>
+
+<!-- DRILL-DOWN DRAWER -->
+<div class="overlay" id="drawerBg" onclick="if(event.target===this)closeDrawer()">
+  <div class="drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 id="drawerTitle">Детализация</h3>
+      <button class="btn" onclick="closeDrawer()">✕</button>
+    </div>
+    <div id="drawerSub" style="font-size:12.5px;color:var(--muted)"></div>
+    <div id="drawerBody" style="display:flex;flex-direction:column;gap:8px"></div>
+  </div>
+</div>
+
+<!-- IMPROVE MODAL -->
+<div class="modal-bg" id="improveBg" onclick="if(event.target===this)closeImprove()">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h3>✎ Улучшить дашборд → в бэклог</h3>
+      <button class="btn" onclick="closeImprove()">✕</button>
+    </div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:12px">Контекст фильтров (направление, точка, даты) прикрепится автоматически.</div>
+    <div class="field">
+      <label>Блок экрана</label>
+      <input id="impBlock" type="text">
+    </div>
+    <div class="field">
+      <label>Что неточно или что улучшить?</label>
+      <textarea id="impText" rows="3" placeholder="Опишите правку..."></textarea>
+    </div>
+    <div class="field">
+      <label>Приоритет</label>
+      <select id="impPrio">
+        <option>Высокий</option>
+        <option selected>Средний</option>
+        <option>Низкий</option>
+      </select>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px">
+      <button class="btn" onclick="closeImprove()">Отмена</button>
+      <button class="btn primary" onclick="saveImprovement()">Сохранить в бэклог</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const TODAY = '2026-12-22';
+
+// Иерархия точек VAFFEL + реальные факты, подтверждённые аудитом по каждой точке
+const LOCATIONS = {
+  all: {
+    label: 'Вся сеть',
+    hasPointMetrics: true,
+    note: 'Собственная сеть (8 точек) + Франшиза (31–34 точки)',
+    points: [{id:'all', label:'Все точки сети', note:'Общий срез по сети VAFFEL'}]
+  },
+  spb: {
+    label: 'Санкт-Петербург',
+    hasPointMetrics: false,
+    note: '2 точки СС (Восстания, Гороховая) · Норматив блогеров: 10/мес',
+    points: [
+      {id:'all', label:'Весь Санкт-Петербург (2 точки)', note:'Восстания + Гороховая · 10 блогеров/мес'},
+      {id:'vosstaniya', label:'Восстания', note:'Передаётся на ИП Лилии во франшизу · детализация продаж и карт по точке ещё не подключена'},
+      {id:'gorohovaya', label:'Гороховая', note:'Остаётся в собственной сети · детализация продаж и карт по точке ещё не подключена'}
+    ]
+  },
+  north: {
+    label: 'Север',
+    hasPointMetrics: false,
+    note: '3 точки (Мурманск, Кировск, Апатиты) · База продвижения: 57 кандидатов',
+    points: [
+      {id:'all', label:'Весь Север (3 точки)', note:'Мурманск, Кировск, Апатиты · 57 кандидатов, проект на 14 дней ждёт согласования'},
+      {id:'murmansk', label:'Мурманск', note:'Входит в проект Севера (57 кандидатов) · еженедельные метрики по точке ещё не подключены'},
+      {id:'kirovsk', label:'Кировск', note:'Добавлен в аудит карт и доставки · еженедельные метрики по точке ещё не подключены'},
+      {id:'apatity', label:'Апатиты', note:'Входит в проект Севера · еженедельные метрики по точке ещё не подключены'}
+    ]
+  },
+  krd: {
+    label: 'Краснодар',
+    hasPointMetrics: false,
+    note: '3 точки (ИП Лилии) · Норматив блогеров: 10/мес',
+    points: [
+      {id:'all', label:'Весь Краснодар (3 точки)', note:'Управляющая Мария · 10 блогеров/мес · детализация продаж акций не подключена'},
+      {id:'krd-1', label:'Краснодар · Точка 1', note:'Нужен единый справочник адресов · детализация по точке не подключена'},
+      {id:'krd-2', label:'Краснодар · Точка 2', note:'Нужен единый справочник адресов · детализация по точке не подключена'},
+      {id:'krd-3', label:'Краснодар · Точка 3', note:'Нужен единый справочник адресов · детализация по точке не подключена'}
+    ]
+  },
+  franchise: {
+    label: 'Франшиза',
+    hasPointMetrics: true,
+    note: '31–34 партнёрские точки · 726 оценок Starter (01.09–09.12)',
+    points: [{id:'all', label:'Вся франшиза (31–34 точки)', note:'Фокус: внедрение акций, голосования и закрытие запросов партнёров'}]
+  }
+};
+
+// 100% РЕАЛЬНАЯ ИСТОРИЯ за 8 недель из Google Таблицы «Дайджест задач» (дедуплицировано СС + ФР)
+const DATA = {
+  weeks: [
+    {id:"2026-W45",start:"2026-11-02",end:"2026-11-08",label:"2–8 ноя",closed:true,tasks_plan:11,tasks_done:8,tasks_shifted:3,posts_plan:4,posts_done:4,design_plan:1,design_done:1,blogger_posts:null,reviews_new:null,reviews_negative_share:null,franchise_adoption_pct:null,promo_sales_rub:null,avg_check_rub:null,cpm_barter:null},
+    {id:"2026-W46",start:"2026-11-09",end:"2026-11-15",label:"9–15 ноя",closed:true,tasks_plan:16,tasks_done:12,tasks_shifted:3,posts_plan:4,posts_done:4,design_plan:3,design_done:2,blogger_posts:null,reviews_new:null,reviews_negative_share:null,franchise_adoption_pct:null,promo_sales_rub:null,avg_check_rub:null,cpm_barter:null},
+    {id:"2026-W47",start:"2026-11-16",end:"2026-11-22",label:"16–22 ноя",closed:true,tasks_plan:17,tasks_done:14,tasks_shifted:3,posts_plan:4,posts_done:4,design_plan:1,design_done:0,blogger_posts:null,reviews_new:null,reviews_negative_share:null,franchise_adoption_pct:null,promo_sales_rub:null,avg_check_rub:null,cpm_barter:null},
+    {id:"2026-W48",start:"2026-11-23",end:"2026-11-29",label:"23–29 ноя",closed:true,tasks_plan:12,tasks_done:7,tasks_shifted:5,posts_plan:4,posts_done:4,design_plan:5,design_done:0,blogger_posts:null,reviews_new:null,reviews_negative_share:null,franchise_adoption_pct:null,promo_sales_rub:null,avg_check_rub:null,cpm_barter:null},
+    {id:"2026-W49",start:"2026-11-30",end:"2026-12-06",label:"30 ноя–6 дек",closed:true,tasks_plan:13,tasks_done:8,tasks_shifted:5,posts_plan:2,posts_done:2,design_plan:5,design_done:3,blogger_posts:null,reviews_new:null,reviews_negative_share:null,franchise_adoption_pct:null,promo_sales_rub:null,avg_check_rub:null,cpm_barter:null},
+    {id:"2026-W50",start:"2026-12-07",end:"2026-12-13",label:"7–13 дек",closed:true,tasks_plan:21,tasks_done:21,tasks_shifted:0,posts_plan:5,posts_done:5,design_plan:6,design_done:6,blogger_posts:null,reviews_new:null,reviews_negative_share:null,franchise_adoption_pct:null,promo_sales_rub:null,avg_check_rub:null,cpm_barter:null},
+    {id:"2026-W51",start:"2026-12-14",end:"2026-12-20",label:"14–20 дек",closed:true,tasks_plan:10,tasks_done:6,tasks_shifted:4,posts_plan:5,posts_done:5,design_plan:5,design_done:1,blogger_posts:null,reviews_new:null,reviews_negative_share:null,franchise_adoption_pct:null,promo_sales_rub:null,avg_check_rub:null,cpm_barter:null},
+    {id:"2026-W52",start:"2026-12-21",end:"2026-12-27",label:"21–27 дек",closed:false,tasks_plan:10,tasks_done:1,tasks_shifted:3,posts_plan:3,posts_done:1,design_plan:3,design_done:0,blogger_posts:null,reviews_new:null,reviews_negative_share:null,franchise_adoption_pct:null,promo_sales_rub:null,avg_check_rub:null,cpm_barter:null}
+  ],
+  tasks: [
+    {id:"T-01",title:"Пост за понедельник (зимний контент)",owner:"Арина",region:"all",contour:"Общая",dir:"content",due:"2026-12-21",status:"done",shifted:false,reason:null,note:"Опубликован вовремя по контент-плану"},
+    {id:"T-02",title:"Завершение голосования франчайзи по зимним промокодам",owner:"Арина",region:"franchise",contour:"Франшиза",dir:"promos",due:"2026-12-22",status:"risk",shifted:false,reason:"Нет подтверждения от франчайзи",note:"Дедлайн СЕГОДНЯ 22.12 19:00. В таблице только строки-примеры — проверить ссылку!"},
+    {id:"T-03",title:"Макет листовки для Яндекс Еды",owner:"Мария",region:"all",contour:"Общая",dir:"design",due:"2026-12-23",status:"in_progress",shifted:true,reason:"Сдвиг очереди дизайна",note:"Перенесён с 21.12 на 23.12"},
+    {id:"T-04",title:"Макет акции «Время согреваться»",owner:"Мария",region:"all",contour:"Общая",dir:"design",due:"2026-12-23",status:"in_progress",shifted:true,reason:"Сдвиг очереди дизайна",note:"Перенесён с 21.12 на 23.12"},
+    {id:"T-05",title:"Макет акции «Сладкая парочка»",owner:"Мария",region:"all",contour:"Общая",dir:"design",due:"2026-12-23",status:"in_progress",shifted:true,reason:"Сдвиг очереди дизайна",note:"Перенесён с 21.12 на 23.12"},
+    {id:"T-06",title:"Пост за среду",owner:"Арина",region:"all",contour:"Общая",dir:"content",due:"2026-12-23",status:"not_started",shifted:false,reason:null,note:"Текст согласован, публикация не отмечена"},
+    {id:"T-07",title:"План продвижения по Северу (Мурманск, Кировск, Апатиты)",owner:"Арина",region:"north",contour:"Собственная сеть",dir:"promos",due:"2026-12-23",status:"in_progress",shifted:false,reason:"Ожидание согласования / фото",note:"База 57 кандидатов готова, нужно согласовать механики и экономику"},
+    {id:"T-08",title:"Добавление зимних промокодов на сайт (ПРАЗДНИКИ, СНЕГОПАД, ЗИМА2027)",owner:"Арина",region:"all",contour:"Общая",dir:"promos",due:"2026-12-25",status:"in_progress",shifted:false,reason:null,note:"Зависит от итогов голосования партнёров"},
+    {id:"T-09",title:"Кнопка «Время согреваться» и «Сладкая парочка»",owner:"Арина",region:"all",contour:"Общая",dir:"promos",due:"2026-12-25",status:"in_progress",shifted:false,reason:null,note:"После готовности макетов Марии"},
+    {id:"T-10",title:"Пост за пятницу",owner:"Арина",region:"all",contour:"Общая",dir:"content",due:"2026-12-25",status:"not_started",shifted:false,reason:null,note:"Запланировано на 25.12"},
+    {id:"T-11",title:"[ХВОСТ] Макет «Каникулы вкуснее вместе»",owner:"Мария",region:"all",contour:"Общая",dir:"design",due:"2026-12-20",status:"lost",shifted:true,reason:"Потеря статуса при переносе",note:"Перенесён с прошлой недели, выпал из дайджеста. Старт акции 04.01!"}
+  ],
+  team: [
+    {name:"Арина",role:"Маркетолог",in_work:6,plan_w52:7,done_w52:1,done_w51:5,plan_w51:5,shifted_w52:0,status_note:"На W51 выполнила 5/5 (100%). Узкое место — нет подтверждений партнёров и выгрузок продаж."},
+    {name:"Мария",role:"Дизайнер",in_work:4,plan_w52:3,done_w52:0,done_w51:1,plan_w51:5,shifted_w52:4,status_note:"Главное узкое горлышко: на W51 сдала 1/5 (20%), на W52 — 3 макета сдвинуты, 1 выпал из плана."}
+  ],
+  promos: [
+    {period:"10.12–10.01",name:"«Месяц контента» (конкурс сотрудников)",status:"Идёт · нужен контроль",level:"warn",adoption:"Нет данных",sales:"Нет данных"},
+    {period:"21.12–03.01",name:"Новогодняя почта",status:"В календаре",level:"neutral",adoption:"Нет данных",sales:"Нет данных"},
+    {period:"25.12–31.12",name:"Сладкий подарок к празднику",status:"Старт через 3 дня",level:"warn",adoption:"Нет данных",sales:"Нет данных"},
+    {period:"04.01–10.01",name:"«Каникулы вкуснее вместе» (ПРАЗДНИКИ)",status:"РИСК: макет выпал из плана",level:"bad",adoption:"Нет данных",sales:"Нет данных"},
+    {period:"До 28.02",name:"Промокоды СНЕГОПАД / ЗИМА2027",status:"Подключение на сайт 25.12",level:"ok",adoption:"Ждём голосование",sales:"Нет данных"},
+    {period:"Зима",name:"«Время согреваться» и «Сладкая парочка»",status:"Макеты 23.12 → кнопки 25.12",level:"warn",adoption:"Нет данных",sales:"Нет данных"}
+  ],
+  maps_points: [
+    {region:"spb",point:"СПб · Восстания",yandex:"Нет данных",gis2:"Нет данных",starter:"В выборке (109 СС)",neg:"Нет данных",owner:"Арина"},
+    {region:"spb",point:"СПб · Гороховая",yandex:"Нет данных",gis2:"Нет данных",starter:"В выборке (109 СС)",neg:"Нет данных",owner:"Арина"},
+    {region:"north",point:"Север · Мурманск",yandex:"Нет данных",gis2:"Нет данных",starter:"В выборке (109 СС)",neg:"Нет данных",owner:"Арина"},
+    {region:"north",point:"Север · Кировск",yandex:"Нет данных",gis2:"Нет данных",starter:"Добавлен в аудит",neg:"Нет данных",owner:"Арина"},
+    {region:"north",point:"Север · Апатиты",yandex:"Нет данных",gis2:"Нет данных",starter:"В выборке (109 СС)",neg:"Нет данных",owner:"Арина"},
+    {region:"krd",point:"Краснодар (3 точки)",yandex:"Нет данных",gis2:"Нет данных",starter:"В выборке (109 СС)",neg:"Нет данных",owner:"Арина"}
+  ],
+  backlog: [
+    {id:"BL-01",block:"Справочник сети",text:"Сверить точное число работающих точек (7 или 8 СС; 31 или 34 ФР) и адреса 3 точек Краснодара.",priority:"Высокий",status:"Открыто",created:"2026-12-22"},
+    {id:"BL-02",block:"Деньги и акции",text:"Настроить еженедельную выгрузку из iiko/Starter: средний чек, продажи акций, применения промокодов.",priority:"Высокий",status:"Открыто",created:"2026-12-22"},
+    {id:"BL-03",block:"Франшиза",text:"Проверить таблицу голосования партнёров и добавить чек-ин фактического запуска.",priority:"Высокий",status:"Открыто",created:"2026-12-22"},
+    {id:"BL-04",block:"Карты и отзывы",text:"Запустить еженедельный сбор рейтингов Я.Карт/2ГИС, новых отзывов и % ответов по каждой точке.",priority:"Средний",status:"Открыто",created:"2026-12-22"}
+  ]
+};
+
+const DIRECTIONS = {
+  all: {label:'Все направления', preset:{qty:'posts_done', conv:'tasks_pct', money:'promo_sales', speed:'tasks_shifted'}},
+  content: {label:'Контент и соцсети', preset:{qty:'posts_done', conv:'posts_pct', money:'cpm_barter', speed:'tasks_shifted'}},
+  maps: {label:'Карты и отзывы', preset:{qty:'reviews_new', conv:'reviews_neg', money:'avg_check', speed:'tasks_shifted'}},
+  bloggers: {label:'Блогеры и бартер', preset:{qty:'blogger_posts', conv:'tasks_pct', money:'cpm_barter', speed:'tasks_shifted'}},
+  promos: {label:'Акции и доставка', preset:{qty:'tasks_done', conv:'tasks_pct', money:'promo_sales', speed:'tasks_shifted'}},
+  design: {label:'Дизайн', preset:{qty:'design_done', conv:'design_pct', money:'promo_sales', speed:'tasks_shifted'}}
+};
+
+const STATE = {
+  view: 'dashboard',
+  dir: 'all',
+  region: 'all',
+  point: 'all',
+  preset: 'week',
+  dateFrom: '2026-12-14',
+  dateTo: '2026-12-22',
+  owner: 'all',
+  activeMetric: {qty:'posts_done', conv:'tasks_pct', money:'promo_sales', speed:'tasks_shifted'}
+};
+
+try {
+  const savedBl = localStorage.getItem('vaffel_mkt_backlog_v3');
+  if (savedBl) DATA.backlog = JSON.parse(savedBl);
+} catch(e){}
+
+const METRICS = {
+  qty: [
+    {id:'posts_done', label:'Публикации', unit:'шт.', info:'Факт из Google Таблицы «Дайджест задач»', get:w=>w.posts_done, plan:w=>w.posts_plan},
+    {id:'tasks_done', label:'Выполненные задачи', unit:'шт.', info:'Уникальные выполненные задачи недели (без дублей СС/ФР)', get:w=>w.tasks_done, plan:w=>w.tasks_plan},
+    {id:'design_done', label:'Готовые макеты', unit:'шт.', info:'Сданные макеты Марии (факт Дайджеста)', get:w=>w.design_done, plan:w=>w.design_plan},
+    {id:'blogger_posts', label:'Выходы блогеров', unit:'шт.', info:'Нужен еженедельный ряд (в базе 88 исторических строк)', get:w=>w.blogger_posts},
+    {id:'reviews_new', label:'Новые отзывы', unit:'шт.', info:'Starter + Яндекс Карты + 2ГИС (копим еженедельный ряд)', get:w=>w.reviews_new}
+  ],
+  conv: [
+    {id:'tasks_pct', label:'Выполнение плана', unit:'%', info:'Выполненные уникальные задачи ÷ План × 100%', get:w=>w.tasks_plan?Math.round(w.tasks_done/w.tasks_plan*100):null, plan:()=>90, color:'red'},
+    {id:'posts_pct', label:'Контент-план', unit:'%', info:'Опубликовано ÷ План постов × 100%', get:w=>w.posts_plan?Math.round(w.posts_done/w.posts_plan*100):null, plan:()=>100, color:'red'},
+    {id:'design_pct', label:'Готовность дизайна', unit:'%', info:'Готовые макеты ÷ План × 100%', get:w=>w.design_plan?Math.round(w.design_done/w.design_plan*100):null, plan:()=>90, color:'red'},
+    {id:'reviews_neg', label:'Доля негатива 1–3★', unit:'%', invert:true, info:'Оценки 1–3★ ÷ Все оценки (ниже = лучше)', get:w=>w.reviews_negative_share, color:'red'},
+    {id:'fr_adopt', label:'Внедрение у франчайзи', unit:'%', info:'Запустившие точки ÷ Подтвердившие участие', get:w=>w.franchise_adoption_pct, color:'red'}
+  ],
+  money: [
+    {id:'promo_sales', label:'Продажи акций, ₽', unit:'₽', info:'Сумма оплат по акциям минус возвраты (выгрузка iiko/Starter)', get:w=>w.promo_sales_rub},
+    {id:'avg_check', label:'Средний чек, ₽', unit:'₽', info:'Выручка ÷ Чеки (выгрузка iiko)', get:w=>w.avg_check_rub},
+    {id:'cpm_barter', label:'Цена 1 000 просм. бартера', unit:'₽', invert:true, info:'Фудкост бартера ÷ Просмотры × 1 000', get:w=>w.cpm_barter}
+  ],
+  speed: [
+    {id:'tasks_shifted', label:'Переносы сроков', unit:'шт.', invert:true, info:'Количество перенесённых задач в неделе (факт Дайджеста; ниже = лучше)', get:w=>w.tasks_shifted, color:'red'}
+  ]
+};
+
+function populatePoints() {
+  const reg = LOCATIONS[STATE.region] || LOCATIONS.all;
+  const sel = document.getElementById('fltPoint');
+  sel.innerHTML = reg.points.map(p=>`<option value="${p.id}">${p.label}</option>`).join('');
+  if (!reg.points.some(p=>p.id===STATE.point)) STATE.point = 'all';
+  sel.value = STATE.point;
+}
+
+function getVisibleWeeks() {
+  let list = DATA.weeks.slice();
+  if (STATE.preset === 'custom' && STATE.dateFrom && STATE.dateTo) {
+    const filtered = list.filter(w => w.end >= STATE.dateFrom && w.start <= STATE.dateTo);
+    if (filtered.length >= 1) return filtered;
+  } else if (STATE.preset === 'month') {
+    const filtered = list.filter(w => w.end >= '2026-12-01');
+    if (filtered.length >= 1) return filtered;
+  }
+  return list;
+}
+
+// 6 состояний считаем СТРОГО ПО ЗАВЕРШЁННЫМ НЕДЕЛЯМ (чтобы вторник не ломал тренд!)
+function detectMetricState(weeks, getter, invert=false) {
+  const closedVals = weeks.filter(w=>w.closed).map(getter).filter(v=>v!==null&&v!==undefined);
+  if (closedVals.length < 3) return {name:'Запуск (нет базы)', cls:'neutral', hint:'Копим факт по закрытым неделям'};
+  const mid = Math.floor(closedVals.length/2);
+  const avg1 = closedVals.slice(0,mid).reduce((a,b)=>a+b,0)/mid;
+  const avg2 = closedVals.slice(mid).reduce((a,b)=>a+b,0)/(closedVals.length-mid);
+  const eff = (avg1===0 ? 0 : ((avg2-avg1)/Math.abs(avg1))*100) * (invert ? -1 : 1);
+  if (eff <= -20) return {name:'Резкое падение', cls:'bad', hint:'Тренд закрытых недель вниз — срочный разбор'};
+  if (eff < 2) return {name:'Рецессия', cls:'warn', hint:'Спад или застой — менять подход'};
+  if (eff <= 18) return {name:'Подъём', cls:'ok', hint:'Рабочая норма роста (по закрытым нед.)'};
+  if (eff <= 40) return {name:'Резкий взлёт', cls:'warn', hint:'Резкий скачок — проверить разовость'};
+  return {name:'Новый масштаб', cls:'ok', hint:'Закрепить в стандарт'};
+}
+
+function buildSparkSVG(vals, tone='ok') {
+  const pts = vals.map((v,i)=>({i,v})).filter(p=>p.v!==null&&p.v!==undefined);
+  if (pts.length < 2) return '';
+  const min = Math.min(...pts.map(p=>p.v)), max = Math.max(...pts.map(p=>p.v));
+  const span = max - min || 1;
+  const W = 160, H = 26, pad = 2;
+  const coords = pts.map((p,idx)=>[pad+(idx/(pts.length-1))*(W-pad*2), H-pad-((p.v-min)/span)*(H-pad*2)]);
+  const line = coords.map((c,i)=>(i?'L':'M')+c[0].toFixed(1)+','+c[1].toFixed(1)).join(' ');
+  const area = line + ` L${coords[coords.length-1][0].toFixed(1)},${H} L${coords[0][0].toFixed(1)},${H} Z`;
+  const stroke = tone==='bad' ? 'var(--bad-line)' : tone==='warn' ? 'var(--warn)' : 'var(--brand-blue)';
+  const fill = tone==='bad' ? 'rgba(250,45,26,.12)' : tone==='warn' ? 'rgba(200,130,0,.12)' : 'rgba(46,76,140,.12)';
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${area}" fill="${fill}"/><path d="${line}" fill="none" stroke="${stroke}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+
+// Честная проверка: выбрана ли конкретная точка без подключённой детализации?
+function isPointUnconnected() {
+  return (STATE.region === 'spb' || STATE.region === 'north' || STATE.region === 'krd');
+}
+
+function renderKPIs() {
+  const weeks = getVisibleWeeks();
+  const closedWeeks = weeks.filter(w=>w.closed);
+  const lastClosed = closedWeeks[closedWeeks.length-1] || weeks[weeks.length-1];
+  const curWeek = weeks[weeks.length-1];
+
+  const reg = LOCATIONS[STATE.region];
+  const pt = reg.points.find(p=>p.id===STATE.point) || reg.points[0];
+  const notice = document.getElementById('pointNotice');
+
+  if (STATE.preset === 'today') {
+    const dueToday = DATA.tasks.filter(t => t.due === TODAY || t.status === 'lost' || t.status === 'risk');
+    notice.innerHTML = `<span><b>Дневной срез · Сегодня (22.12.2026):</b> горящих задач и хвостов — ${dueToday.length}. Ежедневные продажи и отзывы ещё не подключены.</span><button class="btn" onclick="switchView('tasks')">Открыть в Дайджесте</button>`;
+    notice.classList.add('on');
+  } else if (isPointUnconnected()) {
+    notice.innerHTML = `<span><b>${reg.label}${STATE.point!=='all'?' → '+pt.label:''}:</b> ${pt.note}. Общесетевые цифры скрыты, чтобы не искажать картину по точке.</span><button class="btn" onclick="openImproveModal('Подключить данные: ${pt.label}')">✎ Запросить выгрузку</button>`;
+    notice.classList.add('on');
+  } else {
+    notice.classList.remove('on');
+  }
+
+  let tiles = [];
+
+  // 1) Режим СЕГОДНЯ — честный дневной срез
+  if (STATE.preset === 'today') {
+    const dueToday = DATA.tasks.filter(t => t.due === TODAY).length;
+    const lostCnt = DATA.tasks.filter(t => t.status === 'lost').length;
+    const shiftCnt = DATA.tasks.filter(t => t.shifted).length;
+    tiles = [
+      {title:'Дедлайны сегодня (22.12)', val:dueToday, delta:{txt:'Голосование до 19:00',cls:'bad'}, sub:'В таблице только примеры', info:'Задачи со сроком сегодня', spark:[], tone:'bad', click:()=>switchView('tasks')},
+      {title:'Потерянные хвосты', val:lostCnt, delta:{txt:'Макет «Каникулы»',cls:'bad'}, sub:'Старт акции 04.01', info:'Выпавшие из плана задачи', spark:[], tone:'bad', click:()=>switchView('tasks')},
+      {title:'Переносы в работе', val:shiftCnt, delta:{txt:'Очередь дизайна Марии',cls:'warn'}, sub:'Сдвиг с 21.12 на 23.12', info:'Задачи со сдвинутым сроком', spark:[], tone:'warn', click:()=>switchView('tasks')},
+      {title:'Посты сегодня', val:'0', delta:{txt:'След. пост завтра (Ср)',cls:'neutral'}, sub:'Пн пост уже опубликован', info:'Публикации по плану на 22.12', spark:[], tone:'neutral'},
+      {title:'Отзывы за сегодня', val:null, delta:{txt:'Нет дневного сбора',cls:'neutral'}, sub:'Я.Карты · 2ГИС · Starter', info:'Новые отзывы за 22.12', spark:[], tone:'neutral'},
+      {title:'Продажи акций сегодня', val:null, delta:{txt:'Нет дневной выгрузки',cls:'neutral'}, sub:'iiko / Starter', info:'Выручка по акциям за 22.12', spark:[], tone:'neutral'}
+    ];
+  }
+  // 2) Конкретный регион/точка СС — без подмены общесетевыми цифрами!
+  else if (isPointUnconnected()) {
+    const blogVal = STATE.region==='north' ? '57' : '10 / мес';
+    const blogSub = STATE.region==='north' ? 'База кандидатов Севера' : 'Норматив подбора (Codex)';
+    const regTasks = DATA.tasks.filter(t => t.region === STATE.region).length;
+    tiles = [
+      {title:'Продажи акций (точка)', val:null, delta:{txt:'Нет выгрузки по точке',cls:'warn'}, sub:'Нужна выгрузка iiko / Starter', info:'Продажи акционных позиций по выбранной точке', spark:[], tone:'neutral'},
+      {title:'Средний чек (точка)', val:null, delta:{txt:'Нет выгрузки по точке',cls:'warn'}, sub:'Сравнение до / после акции', info:'Средний чек выбранной точки', spark:[], tone:'neutral'},
+      {title:'Рейтинг Я.Карты / 2ГИС', val:null, delta:{txt:'Нет регулярного ряда',cls:'neutral'}, sub:`${pt.label} · аудит карт`, info:'Рейтинг на картах по точке', spark:[], tone:'neutral'},
+      {title:'Негатив Starter (1–3★)', val:null, delta:{txt:'СС всего: 18 из 109',cls:'neutral'}, sub:'Нужна разбивка по точке', info:'Оценки 1–3★ по конкретной точке', spark:[], tone:'neutral'},
+      {title:'Блогеры региона', val:blogVal, delta:{txt:'Подтверждено аудитом',cls:'ok'}, sub:blogSub, info:'База блогеров и пабликов региона', spark:[], tone:'ok'},
+      {title:'Точечные задачи недели', val:regTasks, delta:{txt:'В Дайджесте',cls:'neutral'}, sub:`+ общесетевые акции`, info:'Задачи с привязкой к этому региону', spark:[], tone:'neutral', click:()=>switchView('tasks')}
+    ];
+  }
+  // 3) Франшиза — строго франшизные KPI (P1.5)
+  else if (STATE.region === 'franchise') {
+    tiles = [
+      {title:'Подтвердили участие', val:null, delta:{txt:'Таблица голосования пуста',cls:'bad'}, sub:'Дедлайн 22.12 19:00', info:'Доля партнёров, ответивших в голосовании', spark:[], tone:'bad'},
+      {title:'Внедрили акцию на точках', val:null, delta:{txt:'Нет чек-ина запуска',cls:'warn'}, sub:'Нужен контроль внедрения', info:'Запустившие точки ÷ Подтвердившие участие', spark:[], tone:'neutral'},
+      {title:'Запросы партнёров', val:null, delta:{txt:'Нет единого реестра',cls:'neutral'}, sub:'Входящие / закрытые в срок', info:'Обращения франчайзи в маркетинг', spark:[], tone:'neutral'},
+      {title:'Оценки Starter (ФР)', val:'726', delta:{txt:'01.09–09.12 · факт',cls:'ok'}, sub:'Из 835 по всей сети', info:'Историческая выгрузка оценок Starter по франшизе', spark:[], tone:'ok'},
+      {title:'Готовые пакеты акций', val:'6', delta:{txt:'Зимние регламенты',cls:'ok'}, sub:'Макеты 3 шт. сдвинуты на 23.12', info:'Подготовленные пакеты для партнёров', spark:[], tone:'ok'},
+      {title:'Точек во франшизе', val:'31–34', delta:{txt:'Нужна сверка справочника',cls:'warn'}, sub:'Расхождение баз (31 vs 34)', info:'Количество активных партнёрских точек', spark:[], tone:'warn'}
+    ];
+  }
+  // 4) Направления на общем уровне сети
+  else if (STATE.dir === 'maps') {
+    tiles = [
+      {title:'Негатив Starter (СС)', val:'16,5%', delta:{txt:'18 из 109 оценок (1–3★)',cls:'bad'}, sub:'Выборка 8 собственных точек', info:'Доля негативных оценок 1–3★ в Starter', spark:[], tone:'bad'},
+      {title:'Всего оценок Starter', val:'835', delta:{txt:'41 точка · 01.09–09.12',cls:'ok'}, sub:'Историческая выгрузка', info:'Объём оценок Starter по сети', spark:[], tone:'ok'},
+      {title:'Рейтинг Яндекс Карт', val:null, delta:{txt:'Нет еженед. ряда',cls:'warn'}, sub:'8 точек первого аудита', info:'Средний рейтинг на Яндекс Картах', spark:[], tone:'neutral'},
+      {title:'Рейтинг 2ГИС', val:null, delta:{txt:'Нет еженед. ряда',cls:'warn'}, sub:'Включён в геомаркетинг', info:'Средний рейтинг в 2ГИС', spark:[], tone:'neutral'},
+      {title:'Новые отзывы (нед.)', val:null, delta:{txt:'Не собираются в ряд',cls:'neutral'}, sub:'Нужен сбор с понедельника', info:'Новые отзывы за неделю', spark:[], tone:'neutral'},
+      {title:'% отвеченных отзывов', val:null, delta:{txt:'База: 62 шаблона',cls:'neutral'}, sub:'Норматив ответа не задан', info:'Доля отзывов с ответом', spark:[], tone:'neutral'}
+    ];
+  } else if (STATE.dir === 'content') {
+    const pPct = lastClosed.posts_plan ? Math.round(lastClosed.posts_done/lastClosed.posts_plan*100) : 0;
+    tiles = [
+      {title:'Публикации (закр. W51)', val:`${lastClosed.posts_done} / ${lastClosed.posts_plan}`, delta:{txt:`${pPct}% · W52: ${curWeek.posts_done}/${curWeek.posts_plan}`,cls:'ok'}, sub:'Факт из Дайджеста задач', info:'Выполнение контент-плана', spark:closedWeeks.map(w=>w.posts_done), tone:'ok'},
+      {title:'Охват соцсетей', val:null, delta:{txt:'Нет выгрузки',cls:'neutral'}, sub:'Instagram · Telegram · VK', info:'Суммарный охват публикаций', spark:[], tone:'neutral'},
+      {title:'Вовлечённость', val:null, delta:{txt:'Нет выгрузки',cls:'neutral'}, sub:'Реакции / охват', info:'Вовлечённость аудитории', spark:[], tone:'neutral'},
+      {title:'Прирост подписчиков', val:null, delta:{txt:'Нет выгрузки',cls:'neutral'}, sub:'Чистый прирост за неделю', info:'Подписки минус отписки', spark:[], tone:'neutral'},
+      {title:'Авто-подготовка постов', val:'3 / 3', delta:{txt:'Пт 12:30 · Codex',cls:'ok'}, sub:'Стабильно по расписанию', info:'Автоматизация контент-плана', spark:[3,3,3,3,3,3,3], tone:'ok'},
+      {title:'Конкурс «Месяц контента»', val:'Идёт', delta:{txt:'10.12–10.01',cls:'warn'}, sub:'Нужен контроль UGC точек', info:'Конкурс сотрудников', spark:[], tone:'warn'}
+    ];
+  } else if (STATE.dir === 'bloggers') {
+    tiles = [
+      {title:'Интеграции в базе', val:'88', delta:{txt:'79 с просмотрами',cls:'ok'}, sub:'Историческая база СС', info:'Подтверждённые публикации блогеров в базе', spark:[], tone:'ok'},
+      {title:'Выходы за неделю', val:null, delta:{txt:'Нет еженед. среза',cls:'warn'}, sub:'Нужно фиксировать даты выхода', info:'Фактические публикации за неделю', spark:[], tone:'neutral'},
+      {title:'Цена 1 000 просм. бартера', val:null, delta:{txt:'Нужен фудкост бартера',cls:'warn'}, sub:'Номинал ≠ себестоимость', info:'Себестоимость бартера ÷ Просмотры × 1 000', spark:[], tone:'neutral'},
+      {title:'Применения промокодов', val:null, delta:{txt:'Нет выгрузки Starter',cls:'bad'}, sub:'Окупаемость бартера вслепую', info:'Сколько гостей пришло по промокоду блогера', spark:[], tone:'neutral'},
+      {title:'Подбор (СПб + КРД)', val:'20 / мес', delta:{txt:'25-го числа · Codex',cls:'ok'}, sub:'10 СПб + 10 Краснодар', info:'Ежемесячная автоматизация подбора', spark:[], tone:'ok'},
+      {title:'База Севера', val:'57', delta:{txt:'Мурманск, Кировск, Апатиты',cls:'ok'}, sub:'Ждёт согласования запуска', info:'Кандидаты и паблики Севера', spark:[], tone:'ok'}
+    ];
+  } else if (STATE.dir === 'design') {
+    const dPct = lastClosed.design_plan ? Math.round(lastClosed.design_done/lastClosed.design_plan*100) : 0;
+    tiles = [
+      {title:'Готовность дизайна (W51)', val:`${lastClosed.design_done} / ${lastClosed.design_plan}`, delta:{txt:`${dPct}% плана (провал)`,cls:dPct>=90?'ok':'bad'}, sub:'Факт из Дайджеста задач', info:'Макеты, сданные в закрытой неделе', spark:closedWeeks.map(w=>w.design_done), tone:'bad'},
+      {title:'Текущая неделя (W52)', val:`${curWeek.design_done} / ${curWeek.design_plan}`, delta:{txt:'3 макета сдвинуты на 23.12',cls:'bad'}, sub:'Были на 21.12', info:'Очередь макетов Марии', spark:[], tone:'bad'},
+      {title:'Выпавшие макеты', val:'1', delta:{txt:'«Каникулы вкуснее вместе»',cls:'bad'}, sub:'Старт акции 04.01', info:'Потерянные при переносе макеты', spark:[], tone:'bad'},
+      {title:'Сдано за 7 закрытых нед.', val:'13 / 26', delta:{txt:'50% в срок (среднее)',cls:'bad'}, sub:'Главное узкое горлышко', info:'Сумма по закрытым неделям W45–W51', spark:closedWeeks.map(w=>w.design_plan?Math.round(w.design_done/w.design_plan*100):0), tone:'bad'},
+      {title:'Ср. сдвиг срока', val:null, delta:{txt:'Не фиксируется в днях',cls:'neutral'}, sub:'Нужна дата факта в Дайджесте', info:'Средняя задержка сдачи макета', spark:[], tone:'neutral'},
+      {title:'Согласования на паузе', val:'2', delta:{txt:'Нет SLA согласования',cls:'warn'}, sub:'Фото блюд / концепция сайта', info:'Материалы на согласовании', spark:[], tone:'warn'}
+    ];
+  } else {
+    // Общий экран «Метрики» — строго про БИЗНЕС И МАРКЕТИНГ (P1.5), без таск-трекера!
+    tiles = [
+      {title:'Продажи акций и промокоды', val:null, delta:{txt:'Ждём выгрузку iiko',cls:'warn'}, sub:'Главный пробел · бюджет 0 ₽', info:'Сумма оплат по акционным позициям минус возвраты', spark:[], tone:'neutral', click:()=>selectDir('promos')},
+      {title:'Средний чек по сети', val:null, delta:{txt:'Ждём выгрузку iiko',cls:'warn'}, sub:'Замер до / после акций', info:'Выручка ÷ Чеки (связка маркетинга с деньгами)', spark:[], tone:'neutral', click:()=>selectDir('promos')},
+      {title:'Репутация и негатив 1–3★', val:'16,5%', delta:{txt:'18 из 109 (Starter СС)',cls:'bad'}, sub:'Я.Карты / 2ГИС — нет ряда', info:'Доля негативных оценок 1–3★', spark:[], tone:'bad', click:()=>selectDir('maps')},
+      {title:'Внедрение акций (ФР)', val:null, delta:{txt:'Голосование 22.12 пусто',cls:'bad'}, sub:'31–34 точки · нет чек-ина', info:'Доля партнёров, реально запустивших акцию', spark:[], tone:'bad', click:()=>{ STATE.region='franchise'; STATE.point='all'; document.getElementById('fltRegion').value='franchise'; populatePoints(); renderKPIs(); renderDirExtra(); renderTasksPage(); }},
+      {title:'Контент-план (закр. W51)', val:`${lastClosed.posts_done} / ${lastClosed.posts_plan}`, delta:{txt:`100% · W52: ${curWeek.posts_done}/${curWeek.posts_plan}`,cls:'ok'}, sub:'Охваты соцсетей не подключены', info:'Вышедшие публикации (факт Дайджеста)', spark:closedWeeks.map(w=>w.posts_done), tone:'ok', click:()=>selectDir('content')},
+      {title:'Блогеры и бартер', val:'79', delta:{txt:'с просмотрами в базе',cls:'ok'}, sub:'Фудкост бартера — нет данных', info:'Исторические публикации (88 всего) · нужна себестоимость бартера', spark:[], tone:'ok', click:()=>selectDir('bloggers')}
+    ];
+  }
+
+  document.getElementById('kpiGrid').innerHTML = tiles.map((t,i)=>`
+    <div class="kpi-tile" onclick="window._kpiClicks[${i}] && window._kpiClicks[${i}]()">
+      <div class="kpi-top"><span>${t.title}</span><span class="info-i" title="${t.info}">i</span></div>
+      ${t.val!==null && t.val!==undefined ? `<div class="kpi-val num">${t.val}</div>` : `<div class="kpi-val nodata">Нет данных</div>`}
+      <div class="kpi-delta"><span class="dbadge ${t.delta.cls}">${t.delta.txt}</span></div>
+      <div class="kpi-scope" title="${t.sub}">${t.sub}</div>
+      <div class="spark">${buildSparkSVG(t.spark||[], t.tone)}</div>
+    </div>
+  `).join('');
+  window._kpiClicks = tiles.map(t=>t.click||null);
+}
+
+// P1.6 + P2.8 + P2.9: Спец-блоки внутри направлений (Акции, Блогеры, Карты)
+function renderDirExtra() {
+  const wrap = document.getElementById('dirExtra');
+  if (STATE.dir === 'promos') {
+    wrap.innerHTML = `<div class="dir-extra card">
+      <div class="card-head">
+        <h2>Календарь акций и ближайшие запуски (зима 2026–2027)</h2>
+        <button class="improve-mini" onclick="openImproveModal('Календарь акций')">✎ Улучшить</button>
+      </div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Период</th><th>Акция / механика</th><th>Статус запуска</th><th>Внедрение на точках</th><th>Продажи, ₽</th></tr></thead>
+        <tbody>${DATA.promos.map(p=>`<tr>
+          <td class="num">${p.period}</td>
+          <td class="wrap"><b>${p.name}</b></td>
+          <td><span class="pill ${p.level}">${p.status}</span></td>
+          <td class="tl-none">${p.adoption}</td>
+          <td class="tl-none">${p.sales}</td>
+        </tr>`).join('')}</tbody>
+      </table></div>
+    </div>`;
+  } else if (STATE.dir === 'bloggers') {
+    wrap.innerHTML = `<div class="dir-extra card">
+      <div class="card-head">
+        <h2>Воронка блогеров и окупаемость бартера (бюджет 0 ₽)</h2>
+        <button class="improve-mini" onclick="openImproveModal('Воронка блогеров')">✎ Улучшить</button>
+      </div>
+      <div class="funnel-steps">
+        <div class="f-box"><small>1. База кандидатов</small><b class="num">57 + 20/мес</b><span>Север + СПб/КРД (Codex)</span></div>
+        <div class="f-box nodata"><small>2. Отправлено / согласовано</small><b>Нет данных</b><span>Нет учёта конверсии диалогов</span></div>
+        <div class="f-box"><small>3. Вышло публикаций</small><b class="num">88 (79 просм.)</b><span>Историческая база СС</span></div>
+        <div class="f-box nodata"><small>4. Фудкост бартера</small><b>Нет данных</b><span>Отделить от номинала сертификата</span></div>
+        <div class="f-box nodata"><small>5. Промокоды / гости</small><b>Нет данных</b><span>Нет выгрузки применений Starter</span></div>
+      </div>
+    </div>`;
+  } else if (STATE.dir === 'maps') {
+    const rows = DATA.maps_points.filter(r => STATE.region==='all' || r.region===STATE.region);
+    wrap.innerHTML = `<div class="dir-extra card">
+      <div class="card-head">
+        <h2>Репутация и карточки по точкам (Яндекс Карты · 2ГИС · Starter)</h2>
+        <button class="improve-mini" onclick="openImproveModal('Таблица точек карт')">✎ Улучшить</button>
+      </div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Точка</th><th>Яндекс Карты</th><th>2ГИС</th><th>Starter</th><th>Неотвеченный негатив 1–3★</th><th>Отв.</th></tr></thead>
+        <tbody>${rows.map(r=>`<tr>
+          <td><b>${r.point}</b></td>
+          <td class="tl-none">${r.yandex}</td>
+          <td class="tl-none">${r.gis2}</td>
+          <td>${r.starter}</td>
+          <td class="tl-none">${r.neg}</td>
+          <td>${r.owner}</td>
+        </tr>`).join('')}</tbody>
+      </table></div>
+    </div>`;
+  } else {
+    wrap.innerHTML = '';
+  }
+}
+
+// SVG Line Chart — P0.2: неполная неделя пунктиром, тренд только по закрытым неделям!
+function renderLineChart(containerId, groupKey) {
+  const weeks = getVisibleWeeks();
+  const metric = METRICS[groupKey].find(m=>m.id===STATE.activeMetric[groupKey]) || METRICS[groupKey][0];
+  const box = document.getElementById(containerId);
+
+  if (isPointUnconnected()) {
+    box.innerHTML = `<div class="chart-nodata"><div><b>Нет данных по выбранной точке</b><div>Общесетевой график скрыт, чтобы не путать цифры сети с конкретной точкой.</div><button class="btn" style="margin-top:10px" onclick="openImproveModal('График по точке: ${metric.label}')">✎ Запросить подключение</button></div></div>`;
+    return;
+  }
+
+  const vals = weeks.map(w=>metric.get(w));
+  const valid = vals.map((v,i)=>({i,v,label:weeks[i].label,closed:weeks[i].closed})).filter(p=>p.v!==null&&p.v!==undefined);
+  const closedValid = valid.filter(p=>p.closed);
+
+  if (valid.length < 2) {
+    box.innerHTML = `<div class="chart-nodata"><div><b>Нет данных за период (не равно 0)</b><div>${metric.info}</div><button class="btn" style="margin-top:10px" onclick="openImproveModal('Метрика: ${metric.label}')">✎ Добавить в бэклог</button></div></div>`;
+    return;
+  }
+
+  const W = 540, H = 196, padL = 42, padR = 24, padT = 26, padB = 28;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const maxVal = Math.max(...valid.map(p=>p.v), metric.plan?(metric.plan(weeks[0])||0):0) * 1.15 || 10;
+
+  const xOf = idx => padL + (weeks.length===1 ? plotW/2 : (idx/(weeks.length-1))*plotW);
+  const yOf = v => padT + plotH - (v/maxVal)*plotH;
+
+  let gridSvg = '';
+  for (let s=0; s<=4; s++) {
+    const val = (maxVal/4)*s, y = yOf(val);
+    const lbl = metric.unit==='%' ? val.toFixed(0)+'%' : Math.round(val).toLocaleString('ru');
+    gridSvg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W-padR}" y2="${y.toFixed(1)}" stroke="var(--line)" stroke-width="1"/>`;
+    gridSvg += `<text x="${padL-7}" y="${(y+3).toFixed(1)}" text-anchor="end" font-size="10.5" fill="var(--soft)">${lbl}</text>`;
+  }
+  const xSvg = weeks.map((w,i)=>`<text x="${xOf(i).toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="10.5" fill="${w.closed?'var(--soft)':'var(--brand-red)'}" font-weight="${w.closed?500:700}">${w.label.split(' ')[0]}${w.closed?'':'*'}</text>`).join('');
+
+  const isRed = metric.color === 'red';
+  const stroke = isRed ? 'var(--brand-red)' : 'var(--brand-blue)';
+  const fill = isRed ? 'rgba(250,45,26,.08)' : 'rgba(46,76,140,.09)';
+
+  // Закрытые точки рисуем сплошной линией + заливкой
+  const cPts = closedValid.map(p=>({x:xOf(p.i), y:yOf(p.v), v:p.v}));
+  let closedLineSvg = '', closedAreaSvg = '', trendSvg = '';
+  if (cPts.length >= 2) {
+    const dLine = cPts.map((p,idx)=>(idx?'L':'M')+p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ');
+    const dArea = dLine + ` L${cPts[cPts.length-1].x.toFixed(1)},${(padT+plotH).toFixed(1)} L${cPts[0].x.toFixed(1)},${(padT+plotH).toFixed(1)} Z`;
+    closedAreaSvg = `<path d="${dArea}" fill="${fill}"/>`;
+    closedLineSvg = `<path d="${dLine}" fill="none" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/>`;
+
+    // Линия тренда строго по ЗАКРЫТЫМ неделям!
+    const n = cPts.length;
+    const sx = cPts.reduce((a,p)=>a+p.x,0), sy = cPts.reduce((a,p)=>a+p.y,0);
+    const sxy = cPts.reduce((a,p)=>a+p.x*p.y,0), sxx = cPts.reduce((a,p)=>a+p.x*p.x,0);
+    const slope = (n*sxy - sx*sy)/((n*sxx - sx*sx)||1);
+    const intercept = (sy - slope*sx)/n;
+    trendSvg = `<line x1="${cPts[0].x.toFixed(1)}" y1="${(slope*cPts[0].x+intercept).toFixed(1)}" x2="${cPts[n-1].x.toFixed(1)}" y2="${(slope*cPts[n-1].x+intercept).toFixed(1)}" stroke="var(--ok-line)" stroke-width="1.8" stroke-dasharray="5 4"/>`;
+  }
+
+  // Отрезок к текущей незавершённой неделе — пунктиром (чтобы не путать с провалом!)
+  let openSegSvg = '';
+  const openPt = valid.find(p=>!p.closed);
+  if (openPt && cPts.length >= 1) {
+    const prev = cPts[cPts.length-1];
+    const ox = xOf(openPt.i), oy = yOf(openPt.v);
+    openSegSvg = `<line x1="${prev.x.toFixed(1)}" y1="${prev.y.toFixed(1)}" x2="${ox.toFixed(1)}" y2="${oy.toFixed(1)}" stroke="var(--soft)" stroke-width="1.8" stroke-dasharray="4 4"/>`;
+  }
+
+  let planSvg = '';
+  if (metric.plan && typeof metric.plan(weeks[0])==='number') {
+    const py = yOf(metric.plan(weeks[0]));
+    planSvg = `<line x1="${padL}" y1="${py.toFixed(1)}" x2="${W-padR}" y2="${py.toFixed(1)}" stroke="var(--brand-blue)" stroke-width="1.2" stroke-dasharray="3 4" opacity=".45"/>`;
+  }
+
+  const dotsSvg = valid.map(p=>{
+    const x = xOf(p.i), y = yOf(p.v);
+    const txt = (metric.unit==='%' ? p.v+'%' : metric.unit==='₽' ? p.v.toLocaleString('ru') : p.v) + (p.closed?'':'*');
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="var(--surface)" stroke="${p.closed?stroke:'var(--soft)'}" stroke-width="2.1"/>
+      <text x="${x.toFixed(1)}" y="${(y-9).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="${p.closed?'var(--text)':'var(--soft)'}">${txt}</text>`;
+  }).join('');
+
+  box.innerHTML = `<div class="chart-svg-wrap"><svg viewBox="0 0 ${W} ${H}">
+    ${gridSvg}${xSvg}${planSvg}${closedAreaSvg}${closedLineSvg}${openSegSvg}${trendSvg}${dotsSvg}
+  </svg></div>`;
+}
+
+function renderAllCharts() {
+  const closedCnt = getVisibleWeeks().filter(w=>w.closed).length;
+  const lbl = `${closedCnt} закр. нед. + *текущая (не в тренде)`;
+  ['metaChartQty','metaChartConv','metaChartSpeed'].forEach(id=>document.getElementById(id).textContent = lbl);
+  [['qty','tabsQty','chartQty'],['conv','tabsConv','chartConv'],['money','tabsMoney','chartMoney'],['speed','tabsSpeed','chartSpeed']].forEach(([k,tId,cId])=>{
+    document.getElementById(tId).innerHTML = METRICS[k].map(m=>{
+      const on = m.id === STATE.activeMetric[k];
+      return `<button class="${on?'mtab on '+(m.color||''):'mtab'}" onclick="selectMetric('${k}','${m.id}')">${m.label}<span class="info-i" title="${m.info}">i</span></button>`;
+    }).join('');
+    renderLineChart(cId, k);
+  });
+}
+
+function selectMetric(k, id){ STATE.activeMetric[k]=id; renderAllCharts(); }
+
+function tlClass(val, okMin, warnMin) {
+  if (val===null||val===undefined) return 'tl-none';
+  if (val>=okMin) return 'tl-ok';
+  if (val>=warnMin) return 'tl-warn';
+  return 'tl-bad';
+}
+
+function statusPill(st) {
+  const m = {done:['Готово','ok'], in_progress:['В работе','warn'], not_started:['Не начато','neutral'], risk:['Риск сегодня','bad'], lost:['Выпало из плана','bad']};
+  const [txt,cls] = m[st] || [st,'neutral'];
+  return `<span class="pill ${cls}">${txt}</span>`;
+}
+
+function renderTasksPage() {
+  // Светофор по людям: только Арина и Мария (реальные цифры W51 из Google Таблицы)
+  const rows = DATA.team.filter(r => STATE.owner==='all' || r.name===STATE.owner);
+  document.getElementById('tlTableWrap').innerHTML = `<table>
+    <thead><tr>
+      <th>Сотрудник</th>
+      <th class="r">В работе</th>
+      <th class="r">W51 (закр.)</th>
+      <th class="r">W52 (тек.)</th>
+      <th class="r">Сдвиги / хвосты</th>
+    </tr></thead>
+    <tbody>${rows.map(r=>{
+      const w51Pct = Math.round(r.done_w51/r.plan_w51*100);
+      return `<tr class="clickrow" onclick="openDrawerOwner('${r.name}')">
+        <td><b>${r.name}</b><div style="font-size:11px;color:var(--soft)">${r.role}</div></td>
+        <td class="r num">${r.in_work}</td>
+        <td class="r num ${tlClass(w51Pct,90,75)}">${r.done_w51}/${r.plan_w51} (${w51Pct}%)</td>
+        <td class="r num">${r.done_w52}/${r.plan_w52}</td>
+        <td class="r num ${r.shifted_w52>0?'tl-bad':''}">${r.shifted_w52}</td>
+      </tr>`;
+    }).join('')}</tbody>
+  </table>`;
+
+  // Фильтруем задачи под текущие фильтры (включая честный режим «Сегодня»!)
+  const list = DATA.tasks.filter(t => {
+    if (STATE.owner!=='all' && t.owner!==STATE.owner) return false;
+    if (STATE.dir!=='all' && t.dir!==STATE.dir) return false;
+    if (STATE.region!=='all' && t.region!=='all' && t.region!==STATE.region) return false;
+    if (STATE.preset==='today' && t.due!==TODAY && t.status!=='lost' && t.status!=='risk') return false;
+    return true;
+  });
+
+  document.getElementById('digestTitle').textContent = STATE.preset==='today'
+    ? 'Дайджест · Горящие задачи на сегодня (22.12)'
+    : 'Дайджест · Текущие задачи (W52)';
+  document.getElementById('tasksCountPill').textContent = `Показано задач: ${list.length}`;
+
+  // P1.7: Причины срывов считаются ДИНАМИЧЕСКИ прямо из массива задач!
+  const reasonMap = {};
+  list.forEach(t => {
+    if (!t.reason) return;
+    if (!reasonMap[t.reason]) reasonMap[t.reason] = {reason:t.reason, count:0, owners:new Set()};
+    reasonMap[t.reason].count++;
+    reasonMap[t.reason].owners.add(t.owner);
+  });
+  const reasons = Object.values(reasonMap).sort((a,b)=>b.count-a.count);
+  const totalR = reasons.reduce((a,r)=>a+r.count, 0) || 1;
+  const maxR = reasons[0]?.count || 1;
+
+  document.getElementById('reasonsList').innerHTML = reasons.length ? reasons.map(r=>`
+    <div class="hbar-item" onclick="openDrawerReason('${r.reason.replace(/'/g,"\\'")}')">
+      <div class="hbar-top"><span>${r.reason}</span><span class="num">${r.count} (${Math.round(r.count/totalR*100)}%)</span></div>
+      <div class="hbar-track"><div class="hbar-fill" style="width:${(r.count/maxR*100).toFixed(0)}%"></div></div>
+      <div class="hbar-sub">Отв.: <b>${Array.from(r.owners).join(', ')}</b></div>
+    </div>
+  `).join('') : '<div style="color:var(--muted);font-size:13px">В выбранной выборке задач нет зафиксированных срывов.</div>';
+
+  document.getElementById('tasksTable').innerHTML = `<table>
+    <thead><tr><th>ID</th><th>Задача</th><th>Ответственный</th><th>Контур</th><th>Срок</th><th>Статус</th><th>Комментарий</th></tr></thead>
+    <tbody>${list.map(t=>`<tr>
+      <td class="num">${t.id}</td>
+      <td class="wrap"><b>${t.title}</b>${t.shifted?' <span class="pill bad">Перенос</span>':''}</td>
+      <td>${t.owner}</td>
+      <td><span class="pill neutral">${t.contour}</span></td>
+      <td class="num">${t.due}</td>
+      <td>${statusPill(t.status)}</td>
+      <td class="wrap" style="color:var(--muted)">${t.note||''}</td>
+    </tr>`).join('')}</tbody>
+  </table>`;
+}
+
+function renderBacklog() {
+  document.getElementById('topBlCnt').textContent = `(${DATA.backlog.length})`;
+  document.getElementById('backlogTable').innerHTML = `<table>
+    <thead><tr><th>ID</th><th>Блок</th><th>Правка</th><th>Приоритет</th><th>Статус</th><th>Дата</th></tr></thead>
+    <tbody>${DATA.backlog.map((b,i)=>`<tr>
+      <td class="num">${b.id}</td><td><b>${b.block}</b></td><td class="wrap">${b.text}</td>
+      <td><span class="pill ${b.priority==='Высокий'?'bad':b.priority==='Средний'?'warn':'neutral'}">${b.priority}</span></td>
+      <td><button class="btn" style="padding:3px 9px;min-height:26px;font-size:11.5px" onclick="toggleBacklog(${i})">${b.status}</button></td>
+      <td class="num">${b.created}</td>
+    </tr>`).join('')}</tbody>
+  </table>`;
+}
+
+function toggleBacklog(i) {
+  DATA.backlog[i].status = DATA.backlog[i].status==='Открыто' ? 'Готово' : 'Открыто';
+  try { localStorage.setItem('vaffel_mkt_backlog_v3', JSON.stringify(DATA.backlog)); } catch(e){}
+  renderCalendarPage();
+  renderBacklog();
+}
+
+function openDrawer(title, sub, tasks) {
+  document.getElementById('drawerTitle').textContent = title;
+  document.getElementById('drawerSub').textContent = sub;
+  document.getElementById('drawerBody').innerHTML = tasks.length
+    ? tasks.map(t=>`<div class="task-item"><b>${t.title}</b><div class="tm"><span>${t.owner}</span><span>·</span><span>Срок: ${t.due}</span><span>·</span>${statusPill(t.status)}</div><div style="font-size:12px;color:var(--muted);margin-top:4px">${t.note||''}</div></div>`).join('')
+    : '<div style="color:var(--muted)">Нет задач в выборке.</div>';
+  document.getElementById('drawerBg').classList.add('on');
+}
+function closeDrawer(){ document.getElementById('drawerBg').classList.remove('on'); }
+function openDrawerOwner(name) {
+  const p = DATA.team.find(t=>t.name===name);
+  openDrawer(`Задачи: ${name}`, p?p.status_note:'', DATA.tasks.filter(t=>t.owner===name));
+}
+function openDrawerReason(reason) {
+  openDrawer(`Причина: ${reason}`, 'Связанные задачи недели', DATA.tasks.filter(t=>t.reason===reason));
+}
+
+function openImproveModal(block) {
+  const reg = LOCATIONS[STATE.region].label;
+  document.getElementById('impBlock').value = `${block} [${DIRECTIONS[STATE.dir].label} · ${reg} · ${STATE.dateFrom}..${STATE.dateTo}]`;
+  document.getElementById('impText').value = '';
+  document.getElementById('improveBg').classList.add('on');
+  setTimeout(()=>document.getElementById('impText').focus(), 40);
+}
+function closeImprove(){ document.getElementById('improveBg').classList.remove('on'); }
+function saveImprovement() {
+  const text = document.getElementById('impText').value.trim();
+  if (!text) return;
+  DATA.backlog.unshift({
+    id:'BL-'+String(DATA.backlog.length+1).padStart(2,'0'),
+    block:document.getElementById('impBlock').value.trim()||'Дашборд',
+    text, priority:document.getElementById('impPrio').value, status:'Открыто', created:TODAY
+  });
+  try { localStorage.setItem('vaffel_mkt_backlog_v3', JSON.stringify(DATA.backlog)); } catch(e){}
+  closeImprove(); renderBacklog();
+}
+
+function exportBacklog() {
+  const md = '# Бэклог правок · Дашборд маркетинга VAFFEL\n\n' +
+    DATA.backlog.map(b=>`- **[${b.id}] (${b.priority} · ${b.status})** *${b.block}*: ${b.text} _(${b.created})_`).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([md],{type:'text/markdown;charset=utf-8'}));
+  a.download = 'vaffel_marketing_backlog.md';
+  a.click();
+}
+
+function switchView(v) {
+  STATE.view = v;
+  document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on', el.id==='view-'+v));
+  document.querySelectorAll('#topModes button').forEach(b=>b.classList.toggle('on', b.dataset.view===v));
+}
+
+function selectDir(dir) {
+  STATE.dir = dir;
+  document.querySelectorAll('#dirChips .chip').forEach(c=>c.classList.toggle('on', c.dataset.dir===dir));
+  STATE.activeMetric = Object.assign({}, DIRECTIONS[dir].preset);
+  renderKPIs(); renderDirExtra(); renderAllCharts(); renderTasksPage();
+}
+
+function applyPreset(preset) {
+  STATE.preset = preset;
+  document.querySelectorAll('#datePresets button').forEach(b=>b.classList.toggle('on', b.dataset.preset===preset));
+  if (preset === 'today') {
+    STATE.dateFrom = TODAY; STATE.dateTo = TODAY;
+  } else if (preset === 'week') {
+    STATE.dateFrom = '2026-12-14'; STATE.dateTo = '2026-12-22';
+  } else if (preset === 'month') {
+    STATE.dateFrom = '2026-12-01'; STATE.dateTo = TODAY;
+  }
+  document.getElementById('dateFrom').value = STATE.dateFrom;
+  document.getElementById('dateTo').value = STATE.dateTo;
+  renderKPIs(); renderAllCharts(); renderTasksPage();
+}
+
+// Event Listeners
+document.querySelectorAll('#topModes button').forEach(b=>b.addEventListener('click', ()=>switchView(b.dataset.view)));
+document.querySelectorAll('#dirChips .chip').forEach(c=>c.addEventListener('click', ()=>selectDir(c.dataset.dir)));
+
+document.getElementById('fltRegion').addEventListener('change', e=>{
+  STATE.region = e.target.value;
+  STATE.point = 'all';
+  populatePoints();
+  renderKPIs(); renderDirExtra(); renderAllCharts(); renderTasksPage();
+});
+
+document.getElementById('fltPoint').addEventListener('change', e=>{
+  STATE.point = e.target.value;
+  renderKPIs(); renderDirExtra(); renderAllCharts();
+});
+
+document.querySelectorAll('#datePresets button').forEach(b=>b.addEventListener('click', ()=>applyPreset(b.dataset.preset)));
+
+['dateFrom','dateTo'].forEach(id=>{
+  document.getElementById(id).addEventListener('change', ()=>{
+    STATE.dateFrom = document.getElementById('dateFrom').value;
+    STATE.dateTo = document.getElementById('dateTo').value;
+    STATE.preset = 'custom';
+    document.querySelectorAll('#datePresets button').forEach(b=>b.classList.toggle('on', b.dataset.preset==='custom'));
+    renderKPIs(); renderAllCharts(); renderTasksPage();
+  });
+});
+
+document.getElementById('fltOwner').addEventListener('change', e=>{
+  STATE.owner = e.target.value;
+  renderTasksPage();
+});
+
+document.getElementById('themeBtn').addEventListener('click', ()=>{
+  const cur = document.documentElement.getAttribute('data-theme');
+  document.documentElement.setAttribute('data-theme', cur==='dark'?'light':'dark');
+});
+
+
+const CALENDAR = [{"cat": "holiday", "catLabel": "Праздничные офферы", "periodDesc": "31 декабря-1 января  (Новый год)", "name": "Сладкий подарок к празднику", "mech": "При заказе от 790 р. вафля \"шоколадный банан\" в подарок.\n\n*вафля маленькая.\n*при заказе в зале.", "start": "25.12", "days": "7", "end": "31.12", "place": "ресторан", "goal": "Привлечение / эмоциональная лояльность / стимулирование заказов", "announce": "Листовки, соц.сети", "url": "https://docs.google.com/document/d/1oeNRVaQ4_F7fpzIlcvhvp0mmkNFSitpe/edit?usp=sharing&ouid=108639546343884593515&rtpof=true&sd=true"}, {"cat": "holiday", "catLabel": "Праздничные офферы", "periodDesc": "31 декабря-1 января  (Новый год)", "name": "Новогодняя почта", "mech": "При заказе от 1000 р. гость получает новогоднюю открытку в подарок.", "start": "21.12", "days": "14", "end": "03.01", "place": "ресторан", "goal": "Возвратность / повышение среднего чека / эмоциональная лояльность", "announce": "Открытки", "url": "https://docs.google.com/document/d/1wbPAqPzKWMorDW-bvLbreA9dLn0q0_BV/edit?usp=sharing&ouid=108639546343884593515&rtpof=true&sd=true"}, {"cat": "holiday", "catLabel": "Праздничные офферы", "periodDesc": "14 февраля  (День влюбленных)", "name": "Вафельная валентинка", "mech": "Вафли в виде сердец в подарок при заказе от 590 р. \n\n*вафли на выбор: \"медовая брусника\" или \"ореховый бум\".\n*при заказе в зале.", "start": "12.02", "days": "3", "end": "14.02", "place": "ресторан", "goal": "Привлечение / эмоциональная лояльность / стимулирование заказов", "announce": "Листовки, соц.сети", "url": ""}, {"cat": "holiday", "catLabel": "Праздничные офферы", "periodDesc": "23 февраля  (День защитника отечества)", "name": "День защитника отечества", "mech": "При заказе от 790 р. вафля \"мечта викинга\" в подарок.\n\n*вафля маленькая.\n*при заказе в зале.", "start": "22.02", "days": "3", "end": "24.02", "place": "ресторан", "goal": "Привлечение / эмоциональная лояльность / стимулирование заказов", "announce": "Листовки, соц.сети", "url": ""}, {"cat": "seasonal", "catLabel": "Сезонные офферы", "periodDesc": "Зима, доставка (листовки для Яндекс.еды)", "name": "Доставка", "mech": "Листовка для Яндекс.еды. \n\n1 сторона: Скидка на онлайн заказ -15% на сайте/приложение по промокоду \"ВОЛШЕБСТВО\".\n\n2 сторона: Вафля \"Северная\" (мини) в подарок по промокоду \"ЗИМА2027\" при заказе на сайте/приложение от 1200 рублей. \n\n*акции не суммируются с другими предложениями.", "start": "01.12", "days": "90", "end": "28.02", "place": "сайт / приложение", "goal": "Привлечение / эмоциональная лояльность", "announce": "Листовки, соц.сети", "url": ""}, {"cat": "seasonal", "catLabel": "Сезонные офферы", "periodDesc": "Зима, акции в зале + соц.сети", "name": "Вдвоём теплее", "mech": "При покупке одого напитка из классической линейки - второй напиток со скидкой 50%.\n\n*в акции участвуют кофе американо (200 мл), латте (360 мл), капучино (220 мл), чай (300 мл).\n* при заказе в зале.", "start": "01.12", "days": "90", "end": "28.02", "place": "ресторан", "goal": "Привлечение / эмоциональная лояльность", "announce": "Тейбл-тенты, соц.сети", "url": ""}, {"cat": "seasonal", "catLabel": "Сезонные офферы", "periodDesc": "Зима, акции в зале + соц.сети", "name": "Вафля в подарок (промоутер)", "mech": "Вафля \"Штрудель\" в подарок при заказе от 690 р.\n\n*вафля маленькая.\n* при заказе в зале.", "start": "01.12", "days": "90", "end": "28.02", "place": "ресторан", "goal": "Привлечение / эмоциональная лояльность", "announce": "Листовки, соц.сети", "url": "https://docs.google.com/document/d/10dIIfAlBQNL34_0ygx7aS6F5ieIW0tdy/edit?usp=sharing&ouid=108639546343884593515&rtpof=true&sd=true"}, {"cat": "seasonal", "catLabel": "Сезонные офферы", "periodDesc": "Зима, акции в зале + соц.сети", "name": "Время согреваться (промоутер)", "mech": "В будни с 17:00 до 20:00 безалкогольный глинтвейн всего за 249 р.\n\n*объем 360 мл.\n* при заказе в зале.", "start": "01.12", "days": "90", "end": "28.02", "place": "ресторан", "goal": "Привлечение / эмоциональная лояльность", "announce": "Листовки, соц.сети", "url": ""}, {"cat": "seasonal", "catLabel": "Сезонные офферы", "periodDesc": "Зима, акции в зале + соц.сети", "name": "Сладкая парочка", "mech": "Комбо какао + вафля \"шоколадный банан\" за 490 р.\n\n*какао 220 мл.\n*вафля маленькая.\n*при заказе в зале.", "start": "01.12", "days": "90", "end": "28.02", "place": "ресторан", "goal": "Привлечение / эмоциональная лояльность", "announce": "Листовки, соц.сети", "url": ""}, {"cat": "social", "catLabel": "Соцсети, кафе и оформление", "periodDesc": "Зима, соц.сети", "name": "Именинник месяца", "mech": "Суть: Ежемесячно разыгрываем сертификат в кафе среди гостей, у которых день рождения в этом месяце.\n\nМеханика:\n- Гость подписывается на аккаунт кафе.\n- Ставит лайк конкурсному посту.\n- Оставляет комментарий с датой своего рождения.\n- В конце месяца победитель выбирается случайным образом с помощью рандомайзера.", "start": "01.12", "days": "90", "end": "28.02", "place": "соц.сети", "goal": "Рост кол-ва подписчиков и вовлечённости в соц. сетях / повышение узнаваемости бренда / привлечение новых гостей", "announce": "Пост, сторис", "url": ""}, {"cat": "social", "catLabel": "Соцсети, кафе и оформление", "periodDesc": "Зима, кафе, соц.сети", "name": "Стаканчик с секретом внутри", "mech": "Суть: Запускаем ограниченную партию специальных стаканчиков, которые дают гостю возможность получить бесплатный кофе.\n\nМеханика:\n- На определённом количестве стаканчиков (например, 10 из 100) ставим специальную отметку или штамп.\n- Гость, обнаруживший отметку на своём стаканчике, получает кофе в подарок.\n- Информацию об акции размещаем в социальных сетях.", "start": "01.12", "days": "90", "end": "28.02", "place": "кафе, соц.сети", "goal": "Элемент неожиданности и положительных эмоций от покупки / повышение интереса к посещению / стимулирование повторных покупок / инфоповод для соц. сетей", "announce": "Пост, сторис", "url": ""}, {"cat": "social", "catLabel": "Соцсети, кафе и оформление", "periodDesc": "Зима, кафе, соц.сети", "name": "Фигурки топперы на кофе", "mech": "К новому году можно запустить тематические фигурки топперы на кофе. \n\nА также можно запустить коллекционную механику: собери 5 топперов и обменяй их на кофе / вафлю в подарок.", "start": "01.12", "days": "90", "end": "28.02", "place": "кафе, соц.сети", "goal": "Повышение привлекательности сезонного меню / стимулирование повторных покупок / создание продукта, которым гости захотят делиться в соц. сетях", "announce": "Пост, сторис", "url": ""}, {"cat": "social", "catLabel": "Соцсети, кафе и оформление", "periodDesc": "Зима, кафе, соц.сети", "name": "Коллаборация с местным бизнесом", "mech": "Суть: Объединяемся с локальными компаниями для проведения совместных акций и взаимного привлечения клиентов.\n\nМеханика:\n- Выбираем партнёров: салоны красоты, цветочные магазины, экскурсионные агентства и т.д.\n- Договариваемся о взаимных бонусах для клиентов.\n- Каждый участник самостоятельно реализует свою часть акции на своей площадке.\n- Анонсируем сотрудничество в социальных сетях обеих компаний.", "start": "01.12", "days": "90", "end": "28.02", "place": "кафе, соц.сети", "goal": "Привлечение новой аудитории / повышение узнаваемости кафе среди жителей города", "announce": "Пост, сторис", "url": ""}, {"cat": "social", "catLabel": "Соцсети, кафе и оформление", "periodDesc": "Зима, оформление соц.сетей", "name": "Единое оформление соц.сетей франшизы", "mech": "Макеты для оформления соц.сетей франшизы в одном стиле", "start": "01.12", "days": "90", "end": "28.02", "place": "соц.сети", "goal": "Поддержание единого стиля сети", "announce": "Соц.сети", "url": ""}, {"cat": "social", "catLabel": "Соцсети, кафе и оформление", "periodDesc": "Зима, оформление зала", "name": "Новогоднее оформление точек", "mech": "Примеры оформления зала и фасада к Новому году", "start": "01.12", "days": "90", "end": "28.02", "place": "ресторан", "goal": "Привлечение / эмоциональная лояльность / создание праздничного настроения", "announce": "Соц.сети", "url": "https://drive.google.com/drive/folders/1KHM08nvaHIoqbGgKYsm8ZQErFNjuhmCw?usp=sharing"}, {"cat": "always", "catLabel": "Постоянные акции", "periodDesc": "Бессрочно", "name": "Кофе в подарок - возвращаемость гостей", "mech": "Купон на кофе в подарок при следующем заказе *от 500 р. (капучино 0.25 стандарт)", "start": "-", "days": "-", "end": "-", "place": "ресторан", "goal": "Привлечение / эмоциональная лояльность / возвратность", "announce": "Купон, соц.сети", "url": "https://docs.google.com/document/d/1XfpSs8i2jVx_JyOiQGISfBO9Y7NKxJRl/edit?usp=sharing&ouid=108639546343884593515&rtpof=true&sd=true"}, {"cat": "always", "catLabel": "Постоянные акции", "periodDesc": "Бессрочно", "name": "Напиток за отзыв", "mech": "Кофе (из классической линейки) стандартного размера за отзыв (2 гис / яндекс карты)", "start": "-", "days": "-", "end": "-", "place": "ресторан", "goal": "Лояльность, повышение рейтинга на площадках", "announce": "Стафф, оффлайн", "url": "https://disk.yandex.ru/d/QqCyUTGGH3DQBA"}, {"cat": "always", "catLabel": "Постоянные акции", "periodDesc": "Бессрочно", "name": "7-ой кофе в подарок", "mech": "Купон: 6 покупок → 7-й кофе в подарок", "start": "-", "days": "-", "end": "-", "place": "ресторан", "goal": "Эмоциональная лояльность / возвратность", "announce": "Стафф, оффлайн, соц.сети", "url": "https://disk.yandex.ru/d/d13033dErmn5CA"}, {"cat": "always", "catLabel": "Постоянные акции", "periodDesc": "Бессрочно", "name": "7-ая вафля в подарок", "mech": "Купон: 6 покупок → 7-ая вафля в подарок", "start": "-", "days": "-", "end": "-", "place": "ресторан", "goal": "Эмоциональная лояльность / возвратность", "announce": "Стафф, оффлайн, соц.сети", "url": "https://disk.yandex.ru/d/nM-xmbW0o3pBxQ"}, {"cat": "always", "catLabel": "Постоянные акции", "periodDesc": "Бессрочно", "name": "Дни рождения точек", "mech": "Анонсы за 2 недели до мероприятия, формат мероприятия под открытие (с подарками и розыгрышами для гостей). \n\n*Рекомендация всем проводить в ноябре", "start": "-", "days": "-", "end": "-", "place": "ресторан", "goal": "Привлечение / эмоциональная лояльность", "announce": "Соц.сети, оффлайн, таргет, пуш, промоматериалы", "url": ""}, {"cat": "always", "catLabel": "Постоянные акции", "periodDesc": "Бессрочно", "name": "\"Легенда Норвегии\"", "mech": "Вафля \"Легенда Норвегии\" в подарок к первому заказу от 1000 р. на сайте / в приложение по промокоду \"ЛЕГЕНДА\"", "start": "-", "days": "-", "end": "-", "place": "сайт / приложение", "goal": "Привлечение / лояльность", "announce": "Соцсети, карты, таргет", "url": "https://disk.yandex.ru/i/qrPS72iBwliY1A"}, {"cat": "always", "catLabel": "Постоянные акции", "periodDesc": "Бессрочно", "name": "День рождения гостя", "mech": "Скидка -15% на все меню + вафля \"Джокер\" (мини) в подарок + начисление бонусов в личном кабинете", "start": "-", "days": "-", "end": "-", "place": "ресторан / сайт", "goal": "Привлечение / лояльность", "announce": "Соцсети, оффлайн, сайт", "url": ""}, {"cat": "always", "catLabel": "Постоянные акции", "periodDesc": "Бессрочно", "name": "Студенческая скидка", "mech": "При предъявлении студенческого билета скидка -15% на весь чек. \n\n*Актуально для партнеров, у которых в близком радиусе есть учебные заведения.", "start": "-", "days": "-", "end": "-", "place": "ресторан", "goal": "Привлечение / лояльность", "announce": "Оффлайн, листовки рядом с учебными заведениями, соц.сети", "url": "https://disk.yandex.ru/d/8Zvgzu3Rl8DjCQ"}, {"cat": "always", "catLabel": "Постоянные акции", "periodDesc": "Бессрочно", "name": "Скидка за самовывоз", "mech": "Скидка -10% за самовывоз \n\n*Действует на все заказы через сайт или приложение", "start": "-", "days": "-", "end": "-", "place": "сайт, приложение", "goal": "Привлечение / лояльность", "announce": "Сайт, приложение", "url": "https://disk.yandex.ru/i/qrPS72iBwliY1A"}];
+STATE.calCat = "all";
+STATE.calPlace = "all";
+
+function parseSeasonDay(ddmm) {
+  if (!ddmm || ddmm === "-") return null;
+  const parts = ddmm.split(".");
+  if (parts.length < 2) return null;
+  const d = parseInt(parts[0], 10), m = parseInt(parts[1], 10);
+  if (m === 12) return d - 1;            // 0..30 (Dec 1..31)
+  if (m === 1) return 31 + (d - 1);      // 31..61 (Jan 1..31)
+  if (m === 2) return 62 + (d - 1);      // 62..89 (Feb 1..28)
+  return null;
+}
+
+function renderCalendarPage() {
+  const total = CALENDAR.length;
+  const withUrl = CALENDAR.filter(c=>c.url).length;
+  const hol = CALENDAR.filter(c=>c.cat==="holiday").length;
+  const alw = CALENDAR.filter(c=>c.cat==="always").length;
+  document.getElementById("calSummary").innerHTML = `
+    <div class="cal-stat"><small>Всего в календаре (Зима)</small><b class="num">${total}</b></div>
+    <div class="cal-stat"><small>Праздничные офферы</small><b class="num" style="color:var(--brand-red)">${hol}</b></div>
+    <div class="cal-stat"><small>Постоянные на всю сеть</small><b class="num">${alw}</b></div>
+    <div class="cal-stat"><small>С прикреплёнными материалами</small><b class="num" style="color:${withUrl<total?'var(--warn)':'var(--ok)'}">${withUrl} из ${total}</b></div>
+  `;
+
+  const filtered = CALENDAR.filter(c => {
+    if (STATE.calCat !== "all" && c.cat !== STATE.calCat) return false;
+    if (STATE.calPlace !== "all" && !c.place.toLowerCase().includes(STATE.calPlace)) return false;
+    return true;
+  });
+
+  // Gantt for timed items (Dec 1 – Feb 28 = 90 days; Today Dec 22 = day 21)
+  const timed = filtered.filter(c => c.cat !== "always");
+  const ganttCard = document.getElementById("ganttCard");
+  if (!timed.length) {
+    ganttCard.style.display = "none";
+  } else {
+    ganttCard.style.display = "block";
+    const todayPct = (21 / 90 * 100).toFixed(2);
+    document.getElementById("calGantt").innerHTML = `<div class="gantt-grid">
+      <div class="gantt-months">
+        <span>Акция / активность</span>
+        <div class="gantt-mcols" style="position:relative">
+          <span>Декабрь 2026</span><span>Январь 2027</span><span>Февраль 2027</span>
+        </div>
+      </div>
+      <div style="position:relative;padding-top:10px">
+        ${timed.map((c, idx) => {
+          const s = parseSeasonDay(c.start);
+          const e = parseSeasonDay(c.end);
+          const left = s !== null ? (s / 90 * 100) : 0;
+          const width = (s !== null && e !== null) ? Math.max(2.5, ((e - s + 1) / 90 * 100)) : 100;
+          const origIdx = CALENDAR.indexOf(c);
+          return `<div class="gantt-row" onclick="openCalendarDrawer(${origIdx})">
+            <div class="gantt-name" title="${c.name}">${c.name}<small>${c.start} — ${c.end} · ${c.place}</small></div>
+            <div class="gantt-track">
+              <div class="${idx===0?'gantt-today':'gantt-today-line'}" style="left:${todayPct}%"></div>
+              <div class="gantt-bar ${c.cat}" style="left:${left.toFixed(2)}%;width:${width.toFixed(2)}%">${c.start}–${c.end}</div>
+            </div>
+          </div>`;
+        }).join("")}
+      </div>
+    </div>`.replace(/<div class="gantt-today"[^>]*><\/div>/g, (m, offset, str) => {
+      return offset === str.indexOf("gantt-today") - 12 ? m : m.replace("gantt-today", "gantt-today-line");
+    });
+  }
+
+  // Clean secondary today lines via inline style
+  document.querySelectorAll(".gantt-today-line").forEach(el => {
+    el.style.cssText = el.getAttribute("style") + ";position:absolute;top:0;bottom:0;width:2px;background:var(--brand-red);z-index:3;pointer-events:none;opacity:.65";
+  });
+
+  document.getElementById("calTable").innerHTML = `<table>
+    <thead><tr><th>Название</th><th>Категория</th><th>Сроки</th><th>Площадка</th><th>Механика</th><th>Материалы</th></tr></thead>
+    <tbody>${filtered.map(c => {
+      const origIdx = CALENDAR.indexOf(c);
+      const shortMech = c.mech.replace(/\n+/g, " ").slice(0, 95) + (c.mech.length > 95 ? "…" : "");
+      const catCls = c.cat==="holiday"?"bad":c.cat==="seasonal"?"neutral":c.cat==="social"?"ok":"neutral";
+      return `<tr class="clickrow" onclick="openCalendarDrawer(${origIdx})">
+        <td class="wrap"><b>${c.name}</b></td>
+        <td><span class="pill ${catCls}">${c.catLabel}</span></td>
+        <td class="num">${c.cat==="always" ? "Бессрочно" : c.start + " — " + c.end}</td>
+        <td>${c.place || "—"}</td>
+        <td class="wrap" style="color:var(--muted);font-size:12px">${shortMech}</td>
+        <td>${c.url ? `<a class="btn" style="padding:3px 9px;min-height:26px;font-size:11.5px" href="${c.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Материалы ↗</a>` : `<span class="pill warn">Нет ссылки</span>`}</td>
+      </tr>`;
+    }).join("")}</tbody>
+  </table>`;
+}
+
+function openCalendarDrawer(idx) {
+  const c = CALENDAR[idx];
+  if (!c) return;
+  document.getElementById("drawerTitle").textContent = c.name;
+  document.getElementById("drawerSub").textContent = `${c.catLabel} · ${c.cat==="always"?"Бессрочно":c.start+" — "+c.end} · Площадка: ${c.place}`;
+  document.getElementById("drawerBody").innerHTML = `
+    <div class="task-item"><b>Механика</b><div style="white-space:pre-line;font-size:13px;margin-top:4px">${c.mech}</div></div>
+    <div class="task-item"><b>Цель</b><div style="font-size:13px;margin-top:4px">${c.goal || "—"}</div></div>
+    <div class="task-item"><b>Анонсы и каналы</b><div style="font-size:13px;margin-top:4px">${c.announce || "—"}</div></div>
+    <div class="task-item"><b>Материалы и регламент</b><div style="margin-top:6px">${c.url ? `<a class="btn primary" href="${c.url}" target="_blank" rel="noopener">Открыть материалы ↗</a>` : `<span class="pill warn">Ссылка на материалы в таблице не указана</span>`}</div></div>
+  `;
+  document.getElementById("drawerBg").classList.add("on");
+}
+
+document.querySelectorAll("#calCatChips .chip").forEach(ch => ch.addEventListener("click", () => {
+  STATE.calCat = ch.dataset.cat;
+  document.querySelectorAll("#calCatChips .chip").forEach(x => x.classList.toggle("on", x.dataset.cat === STATE.calCat));
+  renderCalendarPage();
+}));
+document.getElementById("fltCalPlace").addEventListener("change", e => {
+  STATE.calPlace = e.target.value;
+  renderCalendarPage();
+});
+
+function renderAll() {
+  populatePoints();
+  renderKPIs();
+  renderDirExtra();
+  renderAllCharts();
+  renderTasksPage();
+  renderBacklog();
+}
+renderAll();
+</script>
+</body>
+</html>
