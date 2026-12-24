@@ -220,8 +220,85 @@ td.tl-none{background:var(--surface-2);color:var(--soft);font-weight:600}
 .gantt-today{position:absolute;top:0;bottom:0;width:2px;background:var(--brand-red);z-index:4;pointer-events:none}
 .gantt-today::before{content:"Сегодня 22.12";position:absolute;top:-20px;left:50%;transform:translateX(-50%);background:var(--brand-red);color:#fff;font-size:10px;font-weight:800;padding:1px 6px;border-radius:4px;white-space:nowrap}
 
+<style>
+.kpi-tile{cursor:pointer;min-width:0}.kpi-tile .kpi-scope,.kpi-tile .dbadge{white-space:normal;overflow:visible}
+.more,.pointLink{color:var(--accent-ink);font:inherit;font-weight:750;font-size:12px}
+.more{margin-top:auto;padding-top:10px}.pointLink{background:none;border:0;text-align:left;padding:7px 0;cursor:pointer}
+.pointLink:hover{text-decoration:underline}
+.insight,.month{border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.55}
+.insight{background:var(--accent-soft);color:var(--accent-ink)}
+.month summary{cursor:pointer;font-weight:800}.month .task-item{margin-top:8px}
+.hint{font-size:13px;line-height:1.6;color:var(--muted);margin:6px 0 14px}
+#drawerBody{font-size:13px;line-height:1.6}
+.ideaRow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
+.ideaRow .insight{background:var(--surface-2);color:var(--text);border-top:3px solid var(--brand-blue)}
+@media(max-width:740px){.content{padding:14px 10px 50px}.kpi-grid{gap:8px}.kpi-tile{padding:11px}.kpi-val{font-size:20px}.seg-top,.head-right,.header-inner,.card-head,.kpi-delta{flex-wrap:wrap}}
 </style>
-</head>
+<style>
+body.mapmode .filter-row+.filter-row,body.mapmode #view-dashboard>:not(#dirExtra){display:none!important}
+#reviews{--ink:var(--heading);font-size:13px}
+#reviews h1{font-size:24px;letter-spacing:-.7px;line-height:1.2;color:var(--ink);margin:3px 0 6px}
+#reviews h2{color:var(--ink);margin:0;font-size:17px}
+#reviews .line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#reviews .minor{color:var(--muted);font-size:12px;line-height:1.6}
+#reviews .seg{display:flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;flex-wrap:wrap}
+#reviews button{cursor:pointer}
+#reviews .seg button{border:0;background:none;color:var(--muted);font-weight:750;border-radius:10px;padding:10px 16px}
+#reviews .seg button[aria-pressed=true]{color:white;background:var(--brand-blue)}
+#reviews .pin{display:inline-block;width:9px;height:9px;border-radius:100%;margin-right:7px;background:var(--dot)}
+#reviews .geo{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:18px 0}
+#reviews .geo select{margin-left:auto;max-width:100%}
+#reviews .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}
+#reviews .stat{padding:14px 18px;border-radius:15px;background:var(--surface);box-shadow:var(--shadow);border:1px solid var(--line)}
+#reviews .stat strong{display:block;color:var(--ink);font-size:26px;letter-spacing:-.5px;margin:2px 0}
+#reviews .stat:first-child{background:var(--brand-blue);color:white}
+#reviews .stat:first-child strong{color:white}
+#reviews .stat:first-child .minor{color:#e2ebff}
+#reviews .box{margin-top:15px}
+#reviews .place{border:none;background:none;color:var(--ink);padding:0;font-weight:750;text-align:left}
+#reviews .place:hover{text-decoration:underline}
+#reviews tr.clickrow td{padding:12px}
+#reviews .star{color:var(--ink);font-size:15px;font-weight:800}
+#reviews .bar{display:inline-block;width:84px;height:7px;background:var(--line);border-radius:12px;overflow:hidden;margin-right:8px}
+#reviews .bar i{display:block;height:100%;background:var(--brand-red)}
+#reviews .notes{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin:14px 0}
+#reviews .notes>div{background:var(--surface-2);border-radius:12px;padding:14px;line-height:1.65}
+#reviews .notes b{display:block;margin-bottom:5px;color:var(--ink)}
+#reviews .tbl-wrap{margin:12px 0}
+#reviews .wrap{white-space:normal;min-width:170px}
+#reviews .back{border:none;background:none;color:var(--ink);font-weight:bold;padding:0 0 12px}
+#reviews td,#reviews th{font-size:13px}
+@media(max-width:850px){#reviews .stats{grid-template-columns:1fr 1fr}#reviews .notes{grid-template-columns:1fr}#reviews .geo select{margin:0}#reviews .seg button{padding:8px}#reviews .stat{padding:12px}#reviews .stat strong{font-size:21px}.seg-top{max-width:100%}.seg-top button{padding:6px 8px}#reviews .card{padding:13px}}
+</style>
+<style>
+#reviews .rvperiod{margin:21px 0 11px}
+.rvpair{display:grid;grid-template-columns:1.04fr 1fr;gap:14px}
+#reviews .rvpair .card{min-width:0;padding:16px}
+#reviews .rvpair p{margin:5px 0}
+#reviews .compare td,#reviews .compare th{font-size:12px;padding:8px 9px}
+.compare .place{font-size:12px}
+.ratingRow{display:flex;align-items:center;gap:7px;min-width:74px}
+.ratingRow div{height:6px;border-radius:8px;flex:1;background:var(--line)}
+.ratingRow i,.stack i{display:block;border-radius:8px;height:100%}
+.stack{background:#e25b51;height:12px;border-radius:8px;overflow:hidden;margin:12px 0}
+.stack i{background:#399a73;border-radius:0}
+.compare .stack{height:6px;margin:2px 0;min-width:85px}
+.greenkey{color:var(--ok)}.redkey{color:var(--bad)}
+.leg{display:flex;gap:16px;font-size:12px;margin:17px 0;color:var(--muted)}
+.rvplot{height:175px;position:relative;display:flex;flex-direction:column;justify-content:space-between;margin:22px 10px 0 23px}
+.gridline{border-top:1px dashed var(--line);height:1px}
+.gridline span{position:relative;top:-10px;left:-20px;color:var(--muted);font-size:11px}
+.blankchart{text-align:center;background:var(--surface-2);border-radius:14px;max-width:320px;width:90%;padding:14px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:var(--heading)}
+.axis,.bars{display:flex;justify-content:space-around;font-size:11px;color:var(--muted);gap:3px}
+.axis{margin:12px 5px 16px 21px}
+.bars{align-items:flex-end;min-height:122px}
+.bars div{display:grid;justify-items:center;flex:1;gap:5px}
+.bars i{width:62%;max-width:56px;background:var(--brand-blue);border-radius:6px 6px 0 0}
+.bars b{color:var(--heading);font-size:13px}
+@media(max-width:1100px){.rvpair{grid-template-columns:1fr}}
+@media(max-width:550px){.axis,.bars{font-size:9px;gap:0}.axis span,.bars span{writing-mode:vertical-rl;transform:rotate(180deg)}.leg{gap:7px;font-size:11px}}
+</style>
+<style>.blog{display:grid;gap:14px;min-width:0;grid-template-columns:100%}.blog a{color:var(--heading)}.blog .card{padding:16px;min-width:0}.blog summary{cursor:pointer}.btiles,.bcharts{display:grid;gap:12px;grid-template-columns:repeat(6,minmax(0,1fr))}.btiles .card{font-weight:650;font-size:12px}.btiles .minor{font-weight:400}.btiles strong{display:block;color:var(--heading);font-size:clamp(18px,1.8vw,27px);margin:7px 0}.btiles .card:first-child{background:var(--brand-blue);color:white}.btiles .card:first-child :is(strong,.minor){color:white!important}.bcharts{grid-template-columns:repeat(2,minmax(0,1fr))}.bplot{display:flex;height:126px;overflow:auto;gap:2px}.bplot button{border:0;min-width:36px;flex:1;background:none;color:var(--muted);display:flex;flex-direction:column;justify-content:end;align-items:center;font-size:12px;gap:5px;padding:4px 0;border-radius:8px}.bplot i{background:var(--brand-blue);width:60%;border-radius:5px 5px 1px 1px}.bcharts .card:nth-child(even) i{background:#339787}.bplot button:hover,.bplot button[aria-pressed=true]{background:var(--accent-soft);color:var(--heading)}.bplot button[aria-pressed=true] i{background:#ed784d}.blog td,.blog th{white-space:nowrap}@media(max-width:1150px){.btiles{grid-template-columns:repeat(3,1fr)}.bcharts{grid-template-columns:100%}}@media(max-width:650px){.btiles{grid-template-columns:repeat(2,1fr)}}</style><style>.bpgoal{background:var(--accent-soft);color:var(--heading);border-radius:20px;padding:7px 13px;font-weight:700}.bpgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}.bpitem{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 13px;text-align:left;color:var(--heading);font-family:inherit;--tone:var(--brand-blue)}.bpitem.met{--tone:var(--ok)}.bpitem:hover,.bpitem[aria-pressed=true]{border-color:var(--heading);background:var(--accent-soft)}.bpitem span{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.bpitem b{display:block;font-size:21px;line-height:26px;margin-top:3px;color:var(--tone)}.bpitem.empty b{font-size:15px;color:var(--muted)}.bpitem i,.bpitem em{display:block;height:5px;border-radius:4px}.bpitem i{background:var(--line);margin:7px 0}.bpitem em{background:var(--tone)}.bpitem strong{color:var(--tone)}@media(max-width:1050px){.bpgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:580px){.bpgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.bpitem{padding:9px}}</style><style>.sc .scrow{display:grid;grid-template-columns:75px 1fr 65px;align-items:center;width:100%;border:0;background:transparent;color:var(--text);font:inherit;text-align:left;padding:7px;border-radius:7px}.sc .scrow:hover,.sc .scrow[aria-pressed=true]{background:var(--accent-soft)}.scrow b{text-align:right;font-variant-numeric:tabular-nums}.sctrack{display:flex;height:12px;background:var(--surface-2);border-radius:4px;overflow:hidden}.sc .sc0{background:#365b9e!important}.sc .sc1{background:#23967f!important}.scdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}.sc .card h2{margin-bottom:10px!important}.sc table{width:100%}.sc :is(td,th):nth-child(n+3){text-align:right}.sc .btiles .card{padding:14px}.sc .btiles .minor{font-size:12px}.sc .minor{color:var(--text)}</style></head>
 <body>
 
 <!-- TOP BRAND HEADER -->
@@ -255,6 +332,7 @@ td.tl-none{background:var(--surface-2);color:var(--soft);font-weight:600}
       <div class="chips" id="dirChips">
         <button class="chip on" data-dir="all">Все направления</button>
         <button class="chip" data-dir="content">Контент и соцсети</button>
+<button class="chip" data-dir="ads">Таргетированная реклама</button>
         <button class="chip" data-dir="maps">Карты и отзывы</button>
         <button class="chip" data-dir="bloggers">Блогеры и бартер</button>
         <button class="chip" data-dir="promos">Акции и доставка</button>
@@ -297,6 +375,7 @@ td.tl-none{background:var(--surface-2);color:var(--soft);font-weight:600}
 <main class="content">
   <!-- ==================== VIEW 1: МЕТРИКИ ==================== -->
   <section class="view on" id="view-dashboard">
+<div class="hint">Срез на 22 декабря 2026 года · выбери показатель для детализации.</div>
     <div class="point-notice" id="pointNotice"></div>
 
     <!-- 6 KPI TILES (Бизнес-метрики маркетинга; меняются под Франшизу / Точку / Направление / Сегодня) -->
@@ -374,8 +453,8 @@ td.tl-none{background:var(--surface-2);color:var(--soft);font-weight:600}
     <div class="split-grid">
       <div class="card">
         <div class="card-head">
-          <h2>Светофор по людям</h2>
-          <button class="improve-mini" onclick="openImproveModal('Светофор по людям')">✎</button>
+          <h2>Задачи по сотрудникам</h2>
+          <button class="improve-mini" onclick="openImproveModal('Задачи по сотрудникам')">✎</button>
         </div>
         <div class="tbl-wrap" id="tlTableWrap"></div>
         <div style="font-size:11.5px;color:var(--soft);margin-top:8px">
@@ -401,7 +480,12 @@ td.tl-none{background:var(--surface-2);color:var(--soft);font-weight:600}
       </div>
       <div class="tbl-wrap" id="tasksTable"></div>
     </div>
-  </section>
+<div class="card" style="margin-top:18px"><div class="card-head"><h2>Гипотезы</h2><span class="pill neutral">Идеи ИИ · к обсуждению</span></div>
+<div class="ideaRow">
+<div class="insight"><b>Дизайн · меньше переносов</b><p>Передавать Марии тексты, фото и размеры одним заданием до начала недели.</p>Сравнить долю переносов за две недели.</div>
+<div class="insight"><b>Север · локальные партнёры</b><p>Проверить, приводят ли рекомендации прокатов в Кировске новых гостей.</p>Считать обращения по метке каждого партнёра.</div>
+<div class="insight"><b>Карты · низкие оценки</b><p>При снижении рейтинга разобрать жалобы с управляющим и обсудить сбор отзывов.</p>Проверить динамику по площадкам через месяц.</div>
+</div></div></section>
 
   <!-- ==================== VIEW: КАЛЕНДАРЬ ==================== -->
   <section class="view" id="view-calendar">
@@ -563,17 +647,139 @@ const LOCATIONS = {
   }
 };
 
-// 100% РЕАЛЬНАЯ ИСТОРИЯ за 8 недель из Google Таблицы «Дайджест задач» (дедуплицировано СС + ФР)
+const records=[["05.10","Разработать новый макет меню на сеть","Мария","","","Перенесли"],["05.10","Выложить пост за понедельник","Арина","05.10.2026","05.10.2026","Готово"],["05.10","Сформировать список блогеров на октябрь","Арина","12.10.2026","12.10.2026","Готово"],["05.10","Выложить пост за среду","Арина","07.10.2026","07.10.2026","Готово"],["05.10","Выложить пост за пятницу","Арина","09.10.2026","09.10.2026","Готово"],["05.10","Разработать макет для осеннего меню Краснодар","Мария","07.10.2026","07.10.2026","Готово"],["12.10","Разработать новый макет меню на сеть","Мария","","","В работе"],["12.10","Создать посты на неделю","Арина","12.10.2026","12.10.2026","Готово"],["12.10","Выложить пост за понедельник","Арина","12.10.2026","12.10.2026","Готово"],["12.10","Создать промоматериалы для акции \"Вафельная вечеринка\"","Мария","14.10.2026","14.10.2026","Готово"],["19.10","Разработать новый макет меню на сеть","Мария","","","В работе"],["19.10","Сделать посты на неделю","Арина","19.10.2026","19.10.2026","Готово"],["19.10","Выложить пост за понедельник","Арина","19.10.2026","19.10.2026","Готово"],["19.10","Выложить пост для гостей о том, что точка в Кировске временно закрыта","Арина","19.10.2026","19.10.2026","Готово"],["19.10","Выложить пост за среду","Арина","21.10.2026","21.10.2026","Готово"],["19.10","Выложить пост за пятницу","Арина","23.10.2026","23.10.2026","Готово"],["26.10","Написать посты на неделю","Арина","26.10.2026","26.10.2026","Готово"],["26.10","Выложить пост за понедельник","Арина","26.10.2026","26.10.2026","Готово"],["26.10","Выложить пост за среду","Арина","28.10.2026","28.10.2026","Готово"],["26.10","Выложить пост за пятницу","Арина","30.10.2026","","Готово"],["26.10","Поставить задачу по добавлению акции \"Вафельная вечеринка\" на сайт","Арина","26.10.2026","26.10.2026","Готово"],["02.11","Написать посты на неделю","Арина","02.11.2026","02.11.2026","Готово"],["02.11","Выложить пост за понедельник","Арина","02.11.2026","02.11.2026","Готово"],["02.11","Выложить пост за четверг","Арина","05.11.2026","05.11.2026","Готово"],["02.11","Выложить пост за пятницу","Арина","06.11.2026","06.11.2026","Готово"],["09.11","Написать посты на неделю","Арина","09.11.2026","09.11.2026","Готово"],["09.11","Выложить пост за понедельник","Арина","09.11.2026","09.11.2026","Готово"],["09.11","Выложить пост за среду","Арина","11.11.2026","11.11.2026","Готово"],["09.11","Выложить пост за пятницу","Арина","13.11.2026","13.11.2026","Готово"],["09.11","Создать макеты для акции ко Дню матери","Мария","13.11.2026","13.11.2026","Готово"],["09.11","Новые плакаты для Севера","Мария","20.11.2026","","Перенесли"],["16.11","Новые плакаты для Севера","Мария","27.11.2026","","Перенесли"],["16.11","Написать посты на неделю","Арина","16.11.2026","16.11.2026","Готово"],["16.11","Выложить пост за понедельник","Арина","16.11.2026","16.11.2026","Готово"],["16.11","Выложить пост за среду","Арина","18.11.2026","18.11.2026","Готово"],["16.11","Выложить пост за пятницу","Арина","20.11.2026","20.11.2026","Готово"],["23.11","Новые плакаты для Севера + режим на праздники","Мария","04.12.2026","","Перенесли"],["23.11","Создать макеты для акции \"Сладкий подарок к празднику\"","Мария","30.11.2026","","Перенесли"],["23.11","Создать макеты для акции \"Новогодняя почта\"","Мария","02.12.2026","","Перенесли"],["23.11","Создать макеты для акции \"Вафля в подарок\"","Мария","02.12.2026","","Перенесли"],["23.11","Написать посты на неделю","Арина","23.11.2026","20.11.2026","Готово"],["23.11","Выложить пост за понедельник","Арина","23.11.2026","23.11.2026","Готово"],["23.11","Выложить пост за среду","Арина","25.11.2026","25.11.2026","Готово"],["23.11","Выложить пост за пятницу","Арина","27.11.2026","27.11.2026","Готово"],["30.11","Новые плакаты для Севера + режим на праздники","Мария","09.12.2026","","Перенесли"],["30.11","Создать макеты для единого оформления соц.сетей","Мария","09.12.2026","","Перенесли"],["30.11","Создать макеты для акции \"Сладкий подарок к празднику\"","Мария","30.11.2026","30.11.2026","Готово"],["30.11","Создать макеты для акции \"Новогодняя почта\"","Мария","02.12.2026","30.11.2026","Готово"],["30.11","Создать макеты для акции \"Вафля в подарок\"","Мария","02.12.2026","02.12.2026","Готово"],["30.11","Написать посты на неделю","Арина","30.11.2026","30.11.2026","Готово"],["30.11","Выложить пост за понедельник","Арина","30.11.2026","30.11.2026","Готово"],["07.12","Новые плакаты для Севера + режим на праздники","Мария","10.12.2026","10.12.2026","Готово"],["07.12","Новые макеты для лайтиксов СПб + поменять размер купона","Мария","10.12.2026","10.12.2026","Готово"],["07.12","Создать макеты для единого оформления соц.сетей","Мария","09.12.2026","08.12.2026","Готово"],["07.12","Написать посты на неделю","Арина","07.12.2026","07.12.2026","Готово"],["07.12","Составить список блогеров на декабрь","Арина","11.12.2026","11.12.2026","Готово"],["07.12","Выложить пост за понедельник","Арина","07.12.2026","07.12.2026","Готово"],["07.12","Выложить пост за среду","Арина","09.12.2026","09.12.2026","Готово"],["07.12","Выложить пост за пятницу","Арина","11.12.2026","11.12.2026","Готово"],["07.12","Написать пост + сторис об открытии точки (Кировск)","Арина","09.12.2026","09.12.2026","Готово"],["07.12","Макеты режима работы для Кировска","Мария","08.12.2026","08.12.2026","Готово"],["14.12","Создать макет для акции \"Каникулы вкуснее вместе\"","Мария","21.12.2026","","Перенесли"],["14.12","Создать макет листовки для яндекс.еды","Мария","21.12.2026","","Перенесли"],["14.12","Создать макет для акции \"Время согреваться\"","Мария","21.12.2026","","Перенесли"],["14.12","Сделать картинки для сайта с одинаковым фоном и под  одним углом","Мария","16.12.2026","16.12.2026","Готово"],["14.12","Создать макет для акции \"Сладкая парочка\"","Мария","21.12.2026","","Перенесли"],["14.12","Написать посты на неделю","Арина","14.12.2026","14.12.2026","Готово"],["14.12","Выложить пост за понедельник","Арина","14.12.2026","14.12.2026","Готово"],["14.12","Выложить пост за среду","Арина","16.12.2026","16.12.2026","Готово"],["14.12","Выложить пост за пятницу","Арина","18.12.2026","18.12.2026","Готово"],["14.12","Написать посты на следующую неделю неделю","Арина","18.12.2026","18.12.2026","Готово"],["21.12","Создать макет листовки для яндекс.еды","Мария","23.12.2026","","В работе"],["21.12","Создать макет для акции \"Время согреваться\"","Мария","23.12.2026","","В работе"],["21.12","Создать макет для акции \"Сладкая парочка\"","Мария","23.12.2026","","В работе"],["21.12","Выложить пост за понедельник","Арина","21.12.2026","21.12.2026","Готово"],["21.12","Выложить пост за среду","Арина","23.12.2026","","Не начато"],["21.12","Выложить пост за пятницу","Арина","25.12.2026","","Не начато"],["12.10","Разработать новый макет меню на сеть","Мария","","","Перенесли"],["19.10","Разработать новый макет меню на сеть","Мария","","","Перенесли"],["26.10","Разработать новый макет меню на сеть","Мария","","27.10.2026","Готово"],["07.12","Создать макет для акции \"Вдвоем теплее\"","Мария","10.12.2026","10.12.2026","Готово"]];
+const months=['Октябрь','Ноябрь','Декабрь'];
+const points=[
+ ['spb','vosstaniya','Санкт-Петербург · Восстания, 55',13,1,0],
+ ['spb','gorohovaya','Санкт-Петербург · Гороховая, 41',10,5,3],
+ ['north','murmansk','Мурманск · Ленина, 65',27,19,3],
+ ['north','kirovsk','Кировск · Ленина, 7',3,1,1],
+ ['north','apatity','Апатиты · Космонавтов, 10',33,17,6],
+ ['krd','krd-1','Краснодар · Дзержинского, 95',2,1,1],
+ ['krd','krd-2','Краснодар · Гондаря, 99',9,4,2],
+ ['krd','krd-3','Краснодар · Колхозная, 5/2',12,5,2]
+].map(([region,id,name,total,text,low])=>({region,id,name,total,text,low,history:[]}));
+for(const p of points) LOCATIONS[p.region].points.find(x=>x.id===p.id).label=p.name;
+const approvedWeeklyGoal=null; // Декабрьская норма не утверждена.
+const el=id=>document.getElementById(id);
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const localPoints=()=>points.filter(p=>(STATE.region==='all'||STATE.region===p.region)&&(STATE.point==='all'||STATE.point===p.id));
+function tile(title,val,txt,sub,kind='',cls='neutral'){return {title,val,delta:{txt,cls},sub,kind,info:sub}}
+function goalTile(done,goal){
+ return goal>0?tile('Выполнение нормы',Math.round(done/goal*100)+'%',done+' из '+goal,'Согласовано на неделю','design',done>=goal?'ok':'neutral'):tile('Норма на неделю',null,'Не согласована','Нужно решение Марии','design');
+}
+function designTiles(w){
+ const tasks=DATA.tasks.filter(t=>t.owner==='Мария'&&t.dir==='design');
+ const count=f=>tasks.filter(f).length;
+ return [tile('Задачи в плане',w.design_plan,w.label,'Дайджест · часть нагрузки','design'),
+ tile('Готово',w.design_done,w.label,'Завершённые задачи','design'),
+ tile('План · январь',pilot.monthly+' задач',pilot.weekly+' задач × '+pilot.weeks+' недели','План на месяц','pilot'),
+ tile('В работе',count(t=>t.status==='in_progress'),'На 22 декабря','Текущая очередь','design'),
+ tile('С переносом',count(t=>t.shifted&&t.status!=='lost'),'В текущем плане','Уточнить сроки','shift'),
+ tile('Вне плана',count(t=>t.status==='lost'),'Нужна проверка','Из прошлой недели','lost','warn')];
+}
+function showQueue(){
+ el('fltOwner').value=STATE.owner='Мария';applyPreset('week');selectDir('design');switchView('tasks');
+ el('digestTitle').scrollIntoView({block:'center'});
+}
+const audit=[{"gis":4.4,"tag":"Проверить статус","good":"Вафли, начинки, лимонады, уют","bad":"Ожидание, невнимательность, чистота","next":"В выдаче Яндекса была отметка о закрытии. Сверить статус с управляющим до любых акций. Датированные примеры относятся к 2025 году.","ya":"https://yandex.com/maps/org/vaffel/188754072677/panorama/","dg":"https://2gis.ru/spb/firm/70000001023691006/tab/reviews","archive":[]},{"gis":null,"tag":"Чистота и подача","good":"Завтраки, вкус, выбор теста","bad":"Чистота, ожидание и температура блюд","next":"Проверить уборку и время подачи. Из 50 отзывов исключены 4 за 2025 год. Карточка 2ГИС не прочитана.","ya":"https://yandex.ru/maps/org/vaffel/3608857468/reviews/","archive":[["Январь","3","Свежие вафли, завтраки, обслуживание","Приторный «Сникерс», авторские чаи"],["Февраль","6","Разнообразие теста, кофе, сытность","Ожидание больше 30 минут, грязь, жёсткие вафли, недостаток начинки"],["Март","9","Завтраки, начинки, расположение, атмосфера","Ожидание до 40–55 минут, несоответствие блюда фотографии"],["Апрель","11","Подача, семейные посещения, работа управляющей, вкус блюд","Чистота санузла, невнимательность персонала, волос в блюде, холодная еда, ошибка оплаты"],["Май","10","Отношение к детям, завтраки, выбор меню, порции","Ошибки в заказах, скорлупа и косточка, отсутствие ингредиентов, цены, приторные десерты"],["Июнь","1","Свежесть, скорость, завтраки весь день","В доступном отзыве жалоб нет"],["Июль","6","Вкус вафель, ассортимент, дружелюбие","Пыль, кондиционер, отсутствие соуса, температура блюд, неудобные столики, музыка, цены"]]},{"gis":4.6,"tag":"Сервис","good":"Семейные завтраки, атмосфера, вафли","bad":"Ожидание, температура блюд и знание меню","next":"Проверить время приготовления и температуру заказов. Повторить замер 2ГИС.","ya":"https://yandex.ru/maps/org/vaffel/11107017288/reviews/","dg":"https://2gis.ru/murmansk/firm/70000001067771743/tab/reviews","archive":[["Январь","2","Атмосфера, помощь с выбором, вкус","Явных жалоб не выявлено"],["Февраль","4","Завтраки, расположение, персонал","Холодный кофе в доставке, претензии к объёму напитка"],["Март","4","Вафли, сливочный суп, бар, ассортимент","Холодно в помещении, замечания к сервисному сбору"],["Апрель","1","Концепция и расположение","Отсутствие блюд, долгое ожидание, остывшая еда"],["Июнь","1","Сытный завтрак, быстрое приготовление","Недостаточно информации от официанта, сложности с оплатой"],["Июль","2","Семейные завтраки, подача, цены","Замечание к крему в сладкой вафле"]]},{"gis":null,"tag":"Найти 2ГИС","good":"Северные ингредиенты, завтраки, быстрая подача","bad":"Доступность завтраков, рыба и сырники","next":"Проверить наличие блюд и найти ссылку на 2ГИС.","ya":"https://yandex.com/maps/org/vaffel/63212566576/","archive":[["Март","2","Мягкие вафли, умеренная сладость, каша с яблоками и брусникой, кофе","Слишком много муки в сырниках, стоимость кофе"],["Май","1","Сладкая вафля с бананом и шоколадом","Недоступность части завтраков, качество лосося"],["Август","2","Быстрое обслуживание, цены, ассортимент, вафли с олениной","В доступных текстах существенных жалоб не выявлено"]]},{"gis":null,"tag":"Сверить 2ГИС","good":"Уют, чистота, кофе и ассортимент","bad":"В трёх датированных отзывах жалоб не выявлено","next":"Проверить отзывы в 2ГИС. Содержимое карточки было недоступно.","ya":"https://yandex.com/maps/org/vaffel/51022406714/","dg":"https://2gis.ru/apatity/firm/70000001110179284","archive":[["Август","2","Уют, чистота, разнообразное меню, мясные и рыбные вафли, коктейли","Не выявлены"],["Сентябрь","1","Кофе, чай, атмосфера, вафли","Не выявлены"]]},{"gis":4.5,"tag":"Уточнить историю","good":"Завтраки, светлый интерьер, детский уголок","bad":"Ожидание и сервис в архиве 2ГИС требуют проверки","next":"Сверить период работы под брендом VAFFEL и рейтинг 2ГИС. Отзыв за 26 октября без года не включён в месяцы.","ya":"https://yandex.com/maps/org/vaffel/49589456737/reviews/","dg":"https://2gis.ru/krasnodar/firm/70000001097351314/tab/reviews","archive":[["Март","Кофе, атмосфера, вафли с креветкой, лимонады, чистота","В доступных датированных отзывах не выявлено"],["Апрель","Вафля с говядиной и брусничным соусом, обслуживание","Не выявлено"],["Май","Светлый интерьер, семейный формат, подача","Не выявлено"],["Июнь","Кофе, завтраки, детский уголок, столики у окна","Не выявлено"],["Июль","Вафли и интерьер","Недостаточно данных"],["Сентябрь","Домашняя атмосфера","Недостаточно данных"]]},{"gis":4.9,"tag":"Отделить старый бренд","good":"Нет подтверждённых данных","bad":"Отзывы предыдущего бренда исключены","next":"Сверить дату смены бренда. Архив 2ГИС относится к Coloboque.","ya":"https://yandex.com/maps/35/krasnodar/house/ulitsa_konstantina_gondarya_99/Z0EYfwdjT0ADQFpvfXx4dHthYg%3D%3D/inside/","dg":"https://2gis.ru/krasnodar/firm/70000001100318472","archive":[]},{"gis":4.8,"tag":"Скорость подачи","good":"Завтраки, вафли с рыбой, интерьер","bad":"В мае 7 из 11 изученных отзывов упоминают ожидание","next":"Проверить время выдачи в зале и на доставке, сверить адрес в 2ГИС. Проверить с Алиной разбор обращений от 23 мая и 11 июня.","ya":"https://yandex.ru/maps/org/vaffel/140547345967/reviews/","dg":"https://2gis.ru/krasnodar/firm/70000001101344085/tab/reviews","archive":[["Февраль","6","Кофе, супы, вафли с рыбой, доставка","Не отвечают на звонки, отсутствуют блюда, длительное ожидание"],["Март","11","Завтраки, омлеты, вафли, интерьер","Гостей не замечают, не предоставляют меню, нет части ассортимента"],["Апрель","12","Атмосфера, завтраки весь день, персонал","Недостаток сотрудников по наблюдениям гостей, отсутствующие позиции"],["Май","11","Кофе, ассортимент, уют","Массовые жалобы на скорость, качество отдельных блюд, замечания к гигиене"],["Июнь","10","Подача, интерьер, блюда с рыбой","Ожидание, духота, несоответствие фотографиям, жалоба на самочувствие"]]}];
+points.forEach((p,i)=>Object.assign(p,audit[i]));
+function rating(v){return v==null?'Нет данных':v.toFixed(1).replace('.',',')}
+function priority(p){
+ if(p.history.length>1&&['gis','yandex'].some(k=>{const v=p.history.map(x=>x[k]).filter(Number.isFinite);return v.length>1&&v.at(-1)<v.at(-2)}))return 'bad';
+ if(p.id==='vosstaniya'||p.id==='krd-3')return 'bad';
+ return p.gis!=null&&p.gis<=4.6?'warn':'neutral';
+}
+function mapTiles(){
+ const a=localPoints(),sum=k=>a.length?a.reduce((v,p)=>v+p[k],0):null;
+ if(!a.length)return [];
+ const b=a.filter(p=>p.gis!=null);
+ return [tile('Точки в аудите',a.length,'22 декабря','Собственная сеть','points'),
+ tile('Яндекс Карты','5,0','Снимки · '+a.length+' из '+a.length,'Одинаковая оценка на снимках','yandex'),
+ tile('2ГИС',b.length?b.length===1?rating(b[0].gis):rating(Math.min(...b.map(x=>x.gis)))+'–'+rating(Math.max(...b.map(x=>x.gis))):null,'Снимки · '+b.length+' из '+a.length,'Даты замеров различаются','gis'),
+ tile('2ГИС · 4,6 и ниже',b.length?b.filter(x=>x.gis<=4.6).length:null,'Перепроверить','Архивные оценки','check','warn'),
+ tile('Оценки Starter',sum('total'),'1 сентября – 9 декабря','С текстом · '+sum('text'),'total'),
+ tile('Оценки 1–3',sum('low'),'Starter','1 сентября – 9 декабря','low')];
+}
+function mapsTable(){
+ const a=localPoints();
+ if(!a.length)return '<div class="card">Франшиза пока не входит в аудит. Выбери собственную точку.</div>';
+ return '<div class="card"><div class="card-head"><h2>Карты и отзывы · разбор по точкам</h2><a class="btn" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1EgvSUrsXgdwDz505v70_hSj_-4dJUnwq1N0C5KxESqE/edit">Таблица карточек ↗</a></div>'+
+ '<p class="hint">Анализ от 22 декабря 2026 года. Рейтинги из поисковой выдачи за разные даты. Снижение не подтверждено. Открой точку, чтобы увидеть отзывы по месяцам.</p>'+
+ '<div class="tbl-wrap"><table><thead><tr><th>Точка</th><th>Яндекс</th><th>2ГИС</th><th>Проверить</th><th>Starter · оценок</th><th>С текстом</th><th>1–3 звезды</th></tr></thead><tbody>'+
+ a.map(p=>'<tr class="clickrow" onclick="pointDetail('+points.indexOf(p)+')"><td>'+pointButtons([p])+'</td><td><b>5,0</b></td><td><b>'+rating(p.gis)+'</b></td><td><span class="pill '+priority(p)+'">'+p.tag+'</span></td><td>'+p.total+'</td><td>'+p.text+'</td><td>'+p.low+'</td></tr>').join('')+
+ '</tbody></table></div><p class="hint">Starter · 1 сентября – 9 декабря. Цвет показывает приоритет проверки. Обозначение «Нет данных» не означает нулевой рейтинг.</p>'+
+ '<details class="month"><summary>Когда проверять рейтинг и обсуждать сбор отзывов</summary><p>Предложение из разбора карт. Сравниваем только замеры одной площадки по одной точке. Снижение на 0,1 — прочитать последние 10–20 отзывов. Снижение на 0,2 и более или оценка 4,7–4,8 — разобрать причины с управляющим.</p>При подтверждённых 4,6 и ниже сначала устранить причины и согласовать сбор честных отзывов на 14 дней. Три одинаковые жалобы за 30 дней — повод для отдельного разбора. Автозапуска нет.</details></div>';
+}
+function pointButtons(list){
+ return list.map(p=>'<button class="pointLink" onclick="event.stopPropagation();pointDetail('+points.indexOf(p)+')">'+p.name+' ↗</button>').join('');
+}
+function pointDetail(i){
+ const p=points[i];
+ const rows=p.archive.slice().reverse().map(r=>'<div class="task-item"><b>'+esc(r[0])+(r.length===4?' · изучено '+r[1]:'')+'</b><p>Хвалят · '+esc(r.at(-2))+'</p>Замечания · '+esc(r.at(-1))+'</div>').join('');
+ detail(p.name,'<div class="card-head"><a class="btn" target="_blank" rel="noopener" href="'+p.ya+'">Яндекс · 5,0 ↗</a>'+(p.dg?'<a class="btn" target="_blank" rel="noopener" href="'+p.dg+'">2ГИС · '+rating(p.gis)+' ↗</a>':'<span>2ГИС · нет данных</span>')+'</div>'+
+ '<div class="insight"><b>'+p.tag+'</b><br>'+p.next+'</div><div class="task-item"><b>Что хвалят</b><p>'+p.good+'</p><b>Замечания гостей</b><p>'+p.bad+'</p></div>'+
+ '<b>Октябрь – декабрь 2026</b>Нет подтверждённой помесячной выборки за эти три месяца.'+
+ (rows?'<details open class="month"><summary>Архив Яндекса · 2026</summary>'+rows+'</details>':'')+
+ '<p class="hint">Starter · 1 сентября – 9 декабря. Оценок '+p.total+', с текстом '+p.text+', на 1–3 звезды '+p.low+'.</p>');
+ el('drawerSub').textContent='Разбор от 22 декабря · снимки разных дат';
+}
+function detail(title,body){
+ openDrawer(title,'Октябрь – декабрь 2026 · по 22 декабря',[]);
+ el('drawerBody').innerHTML=body;
+ el('drawerBody').parentElement.scrollTop=0;
+}
+const pilot={weekly:15,weeks:4,get monthly(){return this.weekly*this.weeks}};
+function designPanel(){
+ return `<div class="card"><div class="card-head"><h2>Мария · нагрузка на январь 2027</h2><span class="pill neutral">Пилотный план</span></div>
+ <div class="ideaRow">
+ <div class="insight"><b>План недели</b><h2>${pilot.weekly} задач</h2>Все самостоятельные задачи Марии.</div>
+<div class="insight"><b>Расчётный период</b><h2>${pilot.weeks} недели</h2>Фиксированный период для каждого месяца.</div>
+<div class="insight"><b>План месяца</b><h2 id="monthPlan">${pilot.monthly} задач</h2>${pilot.weekly} задач × ${pilot.weeks} недели</div>
+</div><p class="hint">Все задачи, включая запросы партнёров, учитываем по двум листам одной таблицы. Общие задачи считаем один раз.</p>
+ <div class="tbl-wrap"><table><thead><tr><th>Направление</th><th>Источник задач</th><th>Статус</th></tr></thead><tbody>
+ <tr><td>Собственная сеть</td><td>Дайджест задач СС · лист «Маркетинг СС»</td><td>Есть срез за декабрь</td></tr>
+ <tr><td>Франшиза</td><td>Дайджест задач ФР · лист «Маркетинг ФР»</td><td>Нужна сверка дублей</td></tr>
+ </tbody></table></div>
+ <p class="hint">Полный факт и процент выполнения за январь появятся после сверки источников. Пилотная норма не применяется к декабрю.</p>
+ <details class="month"><summary>Как считать задачи и сложность</summary><p>Одна самостоятельная завершённая задача — одна единица. Общий результат для двух сетей считаем один раз. Перенос засчитываем после сдачи. Правки по тому же заданию не добавляют единиц. Отменённые исключаем. Срочные отмечаем отдельно.</p><p>Мелкая — замена цены или размера. Средняя — листовка или баннер. Крупная — меню или концепция. Сложность и длительные проекты отмечаем отдельно.</p>В конце января сверяем план с фактом, в феврале уточняем норму, в конце марта оцениваем три месяца. При полном учёте выполнение от 100% отмечается зелёным.</details>
+ </div>`;
+}
+function historyFor(t){
+ let k=t.kind||'',label=t.title;
+ let body='<div class="insight"><b>'+esc(t.val??'Нет данных')+'</b> · '+esc(t.delta.txt)+'<br>'+esc(t.sub)+'</div>';
+ if(k==='pilot'){detail('Пилотный план',body+'<p>План месяца фиксированный. Факт собираем из Дайджеста задач СС (собственная сеть) и ФР (франшиза). Общий результат учитываем один раз.</p>');el('drawerSub').textContent='Январь 2027 · план нагрузки';return;}
+ if(['points','total','text','low','yandex','gis','check'].includes(k)||label.startsWith('Репутация')){
+   detail(label,body+'<p class="hint">Выбери точку для разбора трёх месяцев</p>'+pointButtons(localPoints().filter(p=>k!=='check'||p.gis!=null&&p.gis<=4.6)));el('drawerSub').textContent='Архивные снимки · анализ 22 декабря 2026';return;
+ }
+ if(!k&&/Контент-план|Публикации|Посты сегодня/.test(label))k='posts';
+ if(/Интеграции в базе|Блогеры и бартер|Выходы за неделю/.test(label))body+='<p>Даты и авторы доступны во вкладке «Блогеры и бартер».</p><a class="btn" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1RG8igkP5vgtVjNmbs5jaUc_80Z1vvOS7/edit">Открыть реестр интеграций ↗</a>';
+ if(label==='База Севера')body+='<p>21 декабря · Мурманск 17, Кировск 22, Апатиты 18. Включая резерв.</p>';
+ if(/Потерянные/.test(label))k='lost';
+ if(/Переносы/.test(label))k='shift';
+ if(k==='lost'||k==='shift'||label.startsWith('Дедлайны')){
+   const tasks=DATA.tasks.filter(x=>k==='lost'?x.status==='lost':k==='shift'?x.shifted&&x.status!=='lost':x.due===TODAY);
+   body+=tasks.map(x=>'<div class="task-item">'+esc(x.title)+' · '+x.due+'</div>').join('');
+ }
+ if(['design','posts','shift'].includes(k))body+='<p class="hint">Строки Дайджеста по неделям. Переносы показаны в своих неделях. Задача может включать несколько макетов или подготовку постов.</p>';
+ body+=months.map((m,i)=>{
+   let rows=records.filter(r=>Number(r[0].slice(-2))===10+i&&(k==='design'?r[2]==='Мария':k==='posts'?/пост/i.test(r[1])&&r[2]==='Арина':k==='shift'?r[2]==='Мария'&&r[5]==='Перенесли':false)).sort((a,b)=>b[0].localeCompare(a[0]));
+   return '<details class="month" '+(i===2?'open':'')+'><summary>'+m+' · '+(rows.length?rows.length+' записей':'Нет помесячных данных')+'</summary>'+ (rows.map(r=>'<div class="task-item"><b>'+esc(r[1])+'</b><div class="tm">Неделя с '+r[0]+' · '+esc(r[5])+(r[4]?' · факт '+esc(r[4]):'')+'</div></div>').join('')||'<p class="hint">Нет отдельных записей за месяц.</p>')+'</details>';
+ }).reverse().join('');
+ detail(label,body);
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+
 const DATA = {
   weeks: [
-    {id:"2026-W45",start:"2026-11-02",end:"2026-11-08",label:"2–8 ноя",closed:true,tasks_plan:11,tasks_done:8,tasks_shifted:3,posts_plan:4,posts_done:4,design_plan:1,design_done:1,blogger_posts:null,reviews_new:null,reviews_negative_share:null,franchise_adoption_pct:null,promo_sales_rub:null,avg_check_rub:null,cpm_barter:null},
-    {id:"2026-W46",start:"2026-11-09",end:"2026-11-15",label:"9–15 ноя",closed:true,tasks_plan:16,tasks_done:12,tasks_shifted:3,posts_plan:4,posts_done:4,design_plan:3,design_done:2,blogger_posts:null,reviews_new:null,reviews_negative_share:null,franchise_adoption_pct:null,promo_sales_rub:null,avg_check_rub:null,cpm_barter:null},
-    {id:"2026-W47",start:"2026-11-16",end:"2026-11-22",label:"16–22 ноя",closed:true,tasks_plan:17,tasks_done:14,tasks_shifted:3,posts_plan:4,posts_done:4,design_plan:1,design_done:0,blogger_posts:null,reviews_new:null,reviews_negative_share:null,franchise_adoption_pct:null,promo_sales_rub:null,avg_check_rub:null,cpm_barter:null},
-    {id:"2026-W48",start:"2026-11-23",end:"2026-11-29",label:"23–29 ноя",closed:true,tasks_plan:12,tasks_done:7,tasks_shifted:5,posts_plan:4,posts_done:4,design_plan:5,design_done:0,blogger_posts:null,reviews_new:null,reviews_negative_share:null,franchise_adoption_pct:null,promo_sales_rub:null,avg_check_rub:null,cpm_barter:null},
-    {id:"2026-W49",start:"2026-11-30",end:"2026-12-06",label:"30 ноя–6 дек",closed:true,tasks_plan:13,tasks_done:8,tasks_shifted:5,posts_plan:2,posts_done:2,design_plan:5,design_done:3,blogger_posts:null,reviews_new:null,reviews_negative_share:null,franchise_adoption_pct:null,promo_sales_rub:null,avg_check_rub:null,cpm_barter:null},
-    {id:"2026-W50",start:"2026-12-07",end:"2026-12-13",label:"7–13 дек",closed:true,tasks_plan:21,tasks_done:21,tasks_shifted:0,posts_plan:5,posts_done:5,design_plan:6,design_done:6,blogger_posts:null,reviews_new:null,reviews_negative_share:null,franchise_adoption_pct:null,promo_sales_rub:null,avg_check_rub:null,cpm_barter:null},
-    {id:"2026-W51",start:"2026-12-14",end:"2026-12-20",label:"14–20 дек",closed:true,tasks_plan:10,tasks_done:6,tasks_shifted:4,posts_plan:5,posts_done:5,design_plan:5,design_done:1,blogger_posts:null,reviews_new:null,reviews_negative_share:null,franchise_adoption_pct:null,promo_sales_rub:null,avg_check_rub:null,cpm_barter:null},
-    {id:"2026-W52",start:"2026-12-21",end:"2026-12-27",label:"21–27 дек",closed:false,tasks_plan:10,tasks_done:1,tasks_shifted:3,posts_plan:3,posts_done:1,design_plan:3,design_done:0,blogger_posts:null,reviews_new:null,reviews_negative_share:null,franchise_adoption_pct:null,promo_sales_rub:null,avg_check_rub:null,cpm_barter:null}
+    {id:"2026-W45",start:"2026-11-02",end:"2026-11-08",label:"2–8 ноя",closed:true,tasks_plan:11,tasks_done:8,tasks_shifted:3,posts_plan:4,posts_done:4,design_plan:1,design_done:1,blogger_posts:null,reviews_new:null,reviews_negative_share:null,franchise_adoption_pct:null,promo_sales_rub:null,avg_check_rub:null},
+    {id:"2026-W46",start:"2026-11-09",end:"2026-11-15",label:"9–15 ноя",closed:true,tasks_plan:16,tasks_done:12,tasks_shifted:3,posts_plan:4,posts_done:4,design_plan:3,design_done:2,blogger_posts:null,reviews_new:null,reviews_negative_share:null,franchise_adoption_pct:null,promo_sales_rub:null,avg_check_rub:null},
+    {id:"2026-W47",start:"2026-11-16",end:"2026-11-22",label:"16–22 ноя",closed:true,tasks_plan:17,tasks_done:14,tasks_shifted:3,posts_plan:4,posts_done:4,design_plan:1,design_done:0,blogger_posts:null,reviews_new:null,reviews_negative_share:null,franchise_adoption_pct:null,promo_sales_rub:null,avg_check_rub:null},
+    {id:"2026-W48",start:"2026-11-23",end:"2026-11-29",label:"23–29 ноя",closed:true,tasks_plan:12,tasks_done:7,tasks_shifted:5,posts_plan:4,posts_done:4,design_plan:5,design_done:0,blogger_posts:null,reviews_new:null,reviews_negative_share:null,franchise_adoption_pct:null,promo_sales_rub:null,avg_check_rub:null},
+    {id:"2026-W49",start:"2026-11-30",end:"2026-12-06",label:"30 ноя–6 дек",closed:true,tasks_plan:13,tasks_done:8,tasks_shifted:5,posts_plan:2,posts_done:2,design_plan:5,design_done:3,blogger_posts:null,reviews_new:null,reviews_negative_share:null,franchise_adoption_pct:null,promo_sales_rub:null,avg_check_rub:null},
+    {id:"2026-W50",start:"2026-12-07",end:"2026-12-13",label:"7–13 дек",closed:true,tasks_plan:21,tasks_done:21,tasks_shifted:0,posts_plan:5,posts_done:5,design_plan:6,design_done:6,blogger_posts:null,reviews_new:null,reviews_negative_share:null,franchise_adoption_pct:null,promo_sales_rub:null,avg_check_rub:null},
+    {id:"2026-W51",start:"2026-12-14",end:"2026-12-20",label:"14–20 дек",closed:true,tasks_plan:10,tasks_done:6,tasks_shifted:4,posts_plan:5,posts_done:5,design_plan:5,design_done:1,blogger_posts:null,reviews_new:null,reviews_negative_share:null,franchise_adoption_pct:null,promo_sales_rub:null,avg_check_rub:null},
+    {id:"2026-W52",start:"2026-12-21",end:"2026-12-27",label:"21–27 дек",closed:false,tasks_plan:10,tasks_done:1,tasks_shifted:3,posts_plan:3,posts_done:1,design_plan:3,design_done:0,blogger_posts:null,reviews_new:null,reviews_negative_share:null,franchise_adoption_pct:null,promo_sales_rub:null,avg_check_rub:null}
   ],
   tasks: [
     {id:"T-01",title:"Пост за понедельник (зимний контент)",owner:"Арина",region:"all",contour:"Общая",dir:"content",due:"2026-12-21",status:"done",shifted:false,reason:null,note:"Опубликован вовремя по контент-плану"},
@@ -589,8 +795,8 @@ const DATA = {
     {id:"T-11",title:"[ХВОСТ] Макет «Каникулы вкуснее вместе»",owner:"Мария",region:"all",contour:"Общая",dir:"design",due:"2026-12-20",status:"lost",shifted:true,reason:"Потеря статуса при переносе",note:"Перенесён с прошлой недели, выпал из дайджеста. Старт акции 04.01!"}
   ],
   team: [
-    {name:"Арина",role:"Маркетолог",in_work:6,plan_w52:7,done_w52:1,done_w51:5,plan_w51:5,shifted_w52:0,status_note:"На W51 выполнила 5/5 (100%). Узкое место — нет подтверждений партнёров и выгрузок продаж."},
-    {name:"Мария",role:"Дизайнер",in_work:4,plan_w52:3,done_w52:0,done_w51:1,plan_w51:5,shifted_w52:4,status_note:"Главное узкое горлышко: на W51 сдала 1/5 (20%), на W52 — 3 макета сдвинуты, 1 выпал из плана."}
+    {name:"Арина",role:"Маркетолог",in_work:6,plan_w52:7,done_w52:1,done_w51:5,plan_w51:5,shifted_w52:0,status_note:"На 14–20 дек выполнила 5/5 (100%). Узкое место — нет подтверждений партнёров и выгрузок продаж."},
+    {name:"Мария",role:"Дизайнер",in_work:4,plan_w52:3,done_w52:0,done_w51:1,plan_w51:5,shifted_w52:4,status_note:"Главное узкое горлышко: на 14–20 дек сдала 1/5 (20%), на 21–27 дек — 3 макета сдвинуты, 1 выпал из плана."}
   ],
   promos: [
     {period:"10.12–10.01",name:"«Месяц контента» (конкурс сотрудников)",status:"Идёт · нужен контроль",level:"warn",adoption:"Нет данных",sales:"Нет данных"},
@@ -618,9 +824,10 @@ const DATA = {
 
 const DIRECTIONS = {
   all: {label:'Все направления', preset:{qty:'posts_done', conv:'tasks_pct', money:'promo_sales', speed:'tasks_shifted'}},
-  content: {label:'Контент и соцсети', preset:{qty:'posts_done', conv:'posts_pct', money:'cpm_barter', speed:'tasks_shifted'}},
+  content: {label:'Контент и соцсети', preset:{qty:'posts_done', conv:'posts_pct', money:'promo_sales', speed:'tasks_shifted'}},
+ ads:{label:'Таргетированная реклама',preset:{}},
   maps: {label:'Карты и отзывы', preset:{qty:'reviews_new', conv:'reviews_neg', money:'avg_check', speed:'tasks_shifted'}},
-  bloggers: {label:'Блогеры и бартер', preset:{qty:'blogger_posts', conv:'tasks_pct', money:'cpm_barter', speed:'tasks_shifted'}},
+  bloggers: {label:'Блогеры и бартер', preset:{qty:'blogger_posts', conv:'tasks_pct', money:'promo_sales', speed:'tasks_shifted'}},
   promos: {label:'Акции и доставка', preset:{qty:'tasks_done', conv:'tasks_pct', money:'promo_sales', speed:'tasks_shifted'}},
   design: {label:'Дизайн', preset:{qty:'design_done', conv:'design_pct', money:'promo_sales', speed:'tasks_shifted'}}
 };
@@ -646,12 +853,12 @@ const METRICS = {
   qty: [
     {id:'posts_done', label:'Публикации', unit:'шт.', info:'Факт из Google Таблицы «Дайджест задач»', get:w=>w.posts_done, plan:w=>w.posts_plan},
     {id:'tasks_done', label:'Выполненные задачи', unit:'шт.', info:'Уникальные выполненные задачи недели (без дублей СС/ФР)', get:w=>w.tasks_done, plan:w=>w.tasks_plan},
-    {id:'design_done', label:'Готовые макеты', unit:'шт.', info:'Сданные макеты Марии (факт Дайджеста)', get:w=>w.design_done, plan:w=>w.design_plan},
-    {id:'blogger_posts', label:'Выходы блогеров', unit:'шт.', info:'Нужен еженедельный ряд (в базе 88 исторических строк)', get:w=>w.blogger_posts},
+    {id:'design_done', label:'Готовые макеты', unit:'шт.', info:'Сданные макеты Марии (факт Дайджеста)', get:w=>w.design_done, plan:()=>approvedWeeklyGoal},
+    {id:'blogger_posts', label:'Выходы блогеров', unit:'шт.', info:'Нужен еженедельный ряд (в базе 74 выхода за 2026 год)', get:w=>w.blogger_posts},
     {id:'reviews_new', label:'Новые отзывы', unit:'шт.', info:'Starter + Яндекс Карты + 2ГИС (копим еженедельный ряд)', get:w=>w.reviews_new}
   ],
   conv: [
-    {id:'tasks_pct', label:'Выполнение плана', unit:'%', info:'Выполненные уникальные задачи ÷ План × 100%', get:w=>w.tasks_plan?Math.round(w.tasks_done/w.tasks_plan*100):null, plan:()=>90, color:'red'},
+    {id:'tasks_pct', label:'Выполнение плана', unit:'%', info:'Выполненные уникальные задачи ÷ План × 100%', get:w=>w.tasks_plan?Math.round(w.tasks_done/w.tasks_plan*100):null, plan:()=>null, color:'red'},
     {id:'posts_pct', label:'Контент-план', unit:'%', info:'Опубликовано ÷ План постов × 100%', get:w=>w.posts_plan?Math.round(w.posts_done/w.posts_plan*100):null, plan:()=>100, color:'red'},
     {id:'design_pct', label:'Готовность дизайна', unit:'%', info:'Готовые макеты ÷ План × 100%', get:w=>w.design_plan?Math.round(w.design_done/w.design_plan*100):null, plan:()=>90, color:'red'},
     {id:'reviews_neg', label:'Доля негатива 1–3★', unit:'%', invert:true, info:'Оценки 1–3★ ÷ Все оценки (ниже = лучше)', get:w=>w.reviews_negative_share, color:'red'},
@@ -660,7 +867,6 @@ const METRICS = {
   money: [
     {id:'promo_sales', label:'Продажи акций, ₽', unit:'₽', info:'Сумма оплат по акциям минус возвраты (выгрузка iiko/Starter)', get:w=>w.promo_sales_rub},
     {id:'avg_check', label:'Средний чек, ₽', unit:'₽', info:'Выручка ÷ Чеки (выгрузка iiko)', get:w=>w.avg_check_rub},
-    {id:'cpm_barter', label:'Цена 1 000 просм. бартера', unit:'₽', invert:true, info:'Фудкост бартера ÷ Просмотры × 1 000', get:w=>w.cpm_barter}
   ],
   speed: [
     {id:'tasks_shifted', label:'Переносы сроков', unit:'шт.', invert:true, info:'Количество перенесённых задач в неделе (факт Дайджеста; ниже = лучше)', get:w=>w.tasks_shifted, color:'red'}
@@ -730,6 +936,7 @@ function renderKPIs() {
   const reg = LOCATIONS[STATE.region];
   const pt = reg.points.find(p=>p.id===STATE.point) || reg.points[0];
   const notice = document.getElementById('pointNotice');
+ if(['maps','ads','design'].includes(STATE.dir)){notice.classList.remove('on')}else
 
   if (STATE.preset === 'today') {
     const dueToday = DATA.tasks.filter(t => t.due === TODAY || t.status === 'lost' || t.status === 'risk');
@@ -745,10 +952,14 @@ function renderKPIs() {
   let tiles = [];
 
   // 1) Режим СЕГОДНЯ — честный дневной срез
-  if (STATE.preset === 'today') {
+  if(STATE.dir==='ads'){
+ tiles=['Расходы, ₽','Показы','Переходы','Цена перехода, ₽','Заявки','Цена заявки, ₽'].map(x=>tile(x,null,'Нет кампаний','Платное продвижение на паузе'));
+ }else if(STATE.dir==='design'){ tiles=designTiles(DATA.weeks.at(-1));
+ }else if(STATE.dir==='maps'){tiles=[];
+ }else if(STATE.preset==='today'&&STATE.dir==='all'){
     const dueToday = DATA.tasks.filter(t => t.due === TODAY).length;
     const lostCnt = DATA.tasks.filter(t => t.status === 'lost').length;
-    const shiftCnt = DATA.tasks.filter(t => t.shifted).length;
+    const shiftCnt = DATA.tasks.filter(t => t.shifted&&t.status!=='lost').length;
     tiles = [
       {title:'Дедлайны сегодня (22.12)', val:dueToday, delta:{txt:'Голосование до 19:00',cls:'bad'}, sub:'В таблице только примеры', info:'Задачи со сроком сегодня', spark:[], tone:'bad', click:()=>switchView('tasks')},
       {title:'Потерянные хвосты', val:lostCnt, delta:{txt:'Макет «Каникулы»',cls:'bad'}, sub:'Старт акции 04.01', info:'Выпавшие из плана задачи', spark:[], tone:'bad', click:()=>switchView('tasks')},
@@ -766,7 +977,7 @@ function renderKPIs() {
     tiles = [
       {title:'Продажи акций (точка)', val:null, delta:{txt:'Нет выгрузки по точке',cls:'warn'}, sub:'Нужна выгрузка iiko / Starter', info:'Продажи акционных позиций по выбранной точке', spark:[], tone:'neutral'},
       {title:'Средний чек (точка)', val:null, delta:{txt:'Нет выгрузки по точке',cls:'warn'}, sub:'Сравнение до / после акции', info:'Средний чек выбранной точки', spark:[], tone:'neutral'},
-      {title:'Рейтинг Я.Карты / 2ГИС', val:null, delta:{txt:'Нет регулярного ряда',cls:'neutral'}, sub:`${pt.label} · аудит карт`, info:'Рейтинг на картах по точке', spark:[], tone:'neutral'},
+      tile('Яндекс Карты', '5,0','Архивный снимок','Открыть разбор по точкам','yandex'),
       {title:'Негатив Starter (1–3★)', val:null, delta:{txt:'СС всего: 18 из 109',cls:'neutral'}, sub:'Нужна разбивка по точке', info:'Оценки 1–3★ по конкретной точке', spark:[], tone:'neutral'},
       {title:'Блогеры региона', val:blogVal, delta:{txt:'Подтверждено аудитом',cls:'ok'}, sub:blogSub, info:'База блогеров и пабликов региона', spark:[], tone:'ok'},
       {title:'Точечные задачи недели', val:regTasks, delta:{txt:'В Дайджесте',cls:'neutral'}, sub:`+ общесетевые акции`, info:'Задачи с привязкой к этому региону', spark:[], tone:'neutral', click:()=>switchView('tasks')}
@@ -784,72 +995,50 @@ function renderKPIs() {
     ];
   }
   // 4) Направления на общем уровне сети
-  else if (STATE.dir === 'maps') {
-    tiles = [
-      {title:'Негатив Starter (СС)', val:'16,5%', delta:{txt:'18 из 109 оценок (1–3★)',cls:'bad'}, sub:'Выборка 8 собственных точек', info:'Доля негативных оценок 1–3★ в Starter', spark:[], tone:'bad'},
-      {title:'Всего оценок Starter', val:'835', delta:{txt:'41 точка · 01.09–09.12',cls:'ok'}, sub:'Историческая выгрузка', info:'Объём оценок Starter по сети', spark:[], tone:'ok'},
-      {title:'Рейтинг Яндекс Карт', val:null, delta:{txt:'Нет еженед. ряда',cls:'warn'}, sub:'8 точек первого аудита', info:'Средний рейтинг на Яндекс Картах', spark:[], tone:'neutral'},
-      {title:'Рейтинг 2ГИС', val:null, delta:{txt:'Нет еженед. ряда',cls:'warn'}, sub:'Включён в геомаркетинг', info:'Средний рейтинг в 2ГИС', spark:[], tone:'neutral'},
-      {title:'Новые отзывы (нед.)', val:null, delta:{txt:'Не собираются в ряд',cls:'neutral'}, sub:'Нужен сбор с понедельника', info:'Новые отзывы за неделю', spark:[], tone:'neutral'},
-      {title:'% отвеченных отзывов', val:null, delta:{txt:'База: 62 шаблона',cls:'neutral'}, sub:'Норматив ответа не задан', info:'Доля отзывов с ответом', spark:[], tone:'neutral'}
-    ];
-  } else if (STATE.dir === 'content') {
-    const pPct = lastClosed.posts_plan ? Math.round(lastClosed.posts_done/lastClosed.posts_plan*100) : 0;
-    tiles = [
-      {title:'Публикации (закр. W51)', val:`${lastClosed.posts_done} / ${lastClosed.posts_plan}`, delta:{txt:`${pPct}% · W52: ${curWeek.posts_done}/${curWeek.posts_plan}`,cls:'ok'}, sub:'Факт из Дайджеста задач', info:'Выполнение контент-плана', spark:closedWeeks.map(w=>w.posts_done), tone:'ok'},
-      {title:'Охват соцсетей', val:null, delta:{txt:'Нет выгрузки',cls:'neutral'}, sub:'Instagram · Telegram · VK', info:'Суммарный охват публикаций', spark:[], tone:'neutral'},
-      {title:'Вовлечённость', val:null, delta:{txt:'Нет выгрузки',cls:'neutral'}, sub:'Реакции / охват', info:'Вовлечённость аудитории', spark:[], tone:'neutral'},
-      {title:'Прирост подписчиков', val:null, delta:{txt:'Нет выгрузки',cls:'neutral'}, sub:'Чистый прирост за неделю', info:'Подписки минус отписки', spark:[], tone:'neutral'},
-      {title:'Авто-подготовка постов', val:'3 / 3', delta:{txt:'Пт 12:30 · Codex',cls:'ok'}, sub:'Стабильно по расписанию', info:'Автоматизация контент-плана', spark:[3,3,3,3,3,3,3], tone:'ok'},
-      {title:'Конкурс «Месяц контента»', val:'Идёт', delta:{txt:'10.12–10.01',cls:'warn'}, sub:'Нужен контроль UGC точек', info:'Конкурс сотрудников', spark:[], tone:'warn'}
-    ];
-  } else if (STATE.dir === 'bloggers') {
-    tiles = [
-      {title:'Интеграции в базе', val:'88', delta:{txt:'79 с просмотрами',cls:'ok'}, sub:'Историческая база СС', info:'Подтверждённые публикации блогеров в базе', spark:[], tone:'ok'},
-      {title:'Выходы за неделю', val:null, delta:{txt:'Нет еженед. среза',cls:'warn'}, sub:'Нужно фиксировать даты выхода', info:'Фактические публикации за неделю', spark:[], tone:'neutral'},
-      {title:'Цена 1 000 просм. бартера', val:null, delta:{txt:'Нужен фудкост бартера',cls:'warn'}, sub:'Номинал ≠ себестоимость', info:'Себестоимость бартера ÷ Просмотры × 1 000', spark:[], tone:'neutral'},
-      {title:'Применения промокодов', val:null, delta:{txt:'Нет выгрузки Starter',cls:'bad'}, sub:'Окупаемость бартера вслепую', info:'Сколько гостей пришло по промокоду блогера', spark:[], tone:'neutral'},
-      {title:'Подбор (СПб + КРД)', val:'20 / мес', delta:{txt:'25-го числа · Codex',cls:'ok'}, sub:'10 СПб + 10 Краснодар', info:'Ежемесячная автоматизация подбора', spark:[], tone:'ok'},
-      {title:'База Севера', val:'57', delta:{txt:'Мурманск, Кировск, Апатиты',cls:'ok'}, sub:'Ждёт согласования запуска', info:'Кандидаты и паблики Севера', spark:[], tone:'ok'}
-    ];
-  } else if (STATE.dir === 'design') {
-    const dPct = lastClosed.design_plan ? Math.round(lastClosed.design_done/lastClosed.design_plan*100) : 0;
-    tiles = [
-      {title:'Готовность дизайна (W51)', val:`${lastClosed.design_done} / ${lastClosed.design_plan}`, delta:{txt:`${dPct}% плана (провал)`,cls:dPct>=90?'ok':'bad'}, sub:'Факт из Дайджеста задач', info:'Макеты, сданные в закрытой неделе', spark:closedWeeks.map(w=>w.design_done), tone:'bad'},
-      {title:'Текущая неделя (W52)', val:`${curWeek.design_done} / ${curWeek.design_plan}`, delta:{txt:'3 макета сдвинуты на 23.12',cls:'bad'}, sub:'Были на 21.12', info:'Очередь макетов Марии', spark:[], tone:'bad'},
-      {title:'Выпавшие макеты', val:'1', delta:{txt:'«Каникулы вкуснее вместе»',cls:'bad'}, sub:'Старт акции 04.01', info:'Потерянные при переносе макеты', spark:[], tone:'bad'},
-      {title:'Сдано за 7 закрытых нед.', val:'13 / 26', delta:{txt:'50% в срок (среднее)',cls:'bad'}, sub:'Главное узкое горлышко', info:'Сумма по закрытым неделям W45–W51', spark:closedWeeks.map(w=>w.design_plan?Math.round(w.design_done/w.design_plan*100):0), tone:'bad'},
-      {title:'Ср. сдвиг срока', val:null, delta:{txt:'Не фиксируется в днях',cls:'neutral'}, sub:'Нужна дата факта в Дайджесте', info:'Средняя задержка сдачи макета', spark:[], tone:'neutral'},
-      {title:'Согласования на паузе', val:'2', delta:{txt:'Нет SLA согласования',cls:'warn'}, sub:'Фото блюд / концепция сайта', info:'Материалы на согласовании', spark:[], tone:'warn'}
-    ];
-  } else {
+
+
+
+
+
+
+
+
+
+  else if (STATE.dir === 'content') {tiles=[];
+  } else if (STATE.dir === 'bloggers') {tiles=[];
+  } else if(STATE.dir==='promos'){
+ tiles=['Продажи по акциям, ₽','Заказы по акциям','Применения промокодов','Средний чек, ₽','Заказы доставки','Доля внедрения'].map(x=>tile(x,null,'Нет выгрузки','Нужны данные по точкам'));
+ } else {
     // Общий экран «Метрики» — строго про БИЗНЕС И МАРКЕТИНГ (P1.5), без таск-трекера!
     tiles = [
       {title:'Продажи акций и промокоды', val:null, delta:{txt:'Ждём выгрузку iiko',cls:'warn'}, sub:'Главный пробел · бюджет 0 ₽', info:'Сумма оплат по акционным позициям минус возвраты', spark:[], tone:'neutral', click:()=>selectDir('promos')},
       {title:'Средний чек по сети', val:null, delta:{txt:'Ждём выгрузку iiko',cls:'warn'}, sub:'Замер до / после акций', info:'Выручка ÷ Чеки (связка маркетинга с деньгами)', spark:[], tone:'neutral', click:()=>selectDir('promos')},
-      {title:'Репутация и негатив 1–3★', val:'16,5%', delta:{txt:'18 из 109 (Starter СС)',cls:'bad'}, sub:'Я.Карты / 2ГИС — нет ряда', info:'Доля негативных оценок 1–3★', spark:[], tone:'bad', click:()=>selectDir('maps')},
+      {title:'Репутация и негатив 1–3★', val:'16,5%', delta:{txt:'18 из 109 (Starter СС)',cls:'bad'}, sub:'Яндекс · 8 точек, 2ГИС · 5', info:'Доля негативных оценок 1–3★', spark:[], tone:'bad', click:()=>selectDir('maps')},
       {title:'Внедрение акций (ФР)', val:null, delta:{txt:'Голосование 22.12 пусто',cls:'bad'}, sub:'31–34 точки · нет чек-ина', info:'Доля партнёров, реально запустивших акцию', spark:[], tone:'bad', click:()=>{ STATE.region='franchise'; STATE.point='all'; document.getElementById('fltRegion').value='franchise'; populatePoints(); renderKPIs(); renderDirExtra(); renderTasksPage(); }},
-      {title:'Контент-план (закр. W51)', val:`${lastClosed.posts_done} / ${lastClosed.posts_plan}`, delta:{txt:`100% · W52: ${curWeek.posts_done}/${curWeek.posts_plan}`,cls:'ok'}, sub:'Охваты соцсетей не подключены', info:'Вышедшие публикации (факт Дайджеста)', spark:closedWeeks.map(w=>w.posts_done), tone:'ok', click:()=>selectDir('content')},
-      {title:'Блогеры и бартер', val:'79', delta:{txt:'с просмотрами в базе',cls:'ok'}, sub:'Фудкост бартера — нет данных', info:'Исторические публикации (88 всего) · нужна себестоимость бартера', spark:[], tone:'ok', click:()=>selectDir('bloggers')}
+      {title:`Контент-план · ${lastClosed.label}`, val:`${lastClosed.posts_done} / ${lastClosed.posts_plan}`, delta:{txt:`${lastClosed.posts_plan?Math.round(lastClosed.posts_done/lastClosed.posts_plan*100):0}% · ${curWeek.label}: ${curWeek.posts_done}/${curWeek.posts_plan}`,cls:'ok'}, sub:'Охваты соцсетей не подключены', info:'Вышедшие публикации (факт Дайджеста)', spark:closedWeeks.map(w=>w.posts_done), tone:'ok', click:()=>selectDir('content')},
+      {title:'Блогеры и бартер',val:'74',delta:{txt:'67 с просмотрами',cls:'ok'},sub:'Instagram · VK · 2026',info:'Выходы за 2026 год',spark:[],tone:'ok',click:()=>selectDir('bloggers')}
     ];
   }
 
   document.getElementById('kpiGrid').innerHTML = tiles.map((t,i)=>`
-    <div class="kpi-tile" onclick="window._kpiClicks[${i}] && window._kpiClicks[${i}]()">
+<div class="kpi-tile" role="button" tabindex="0" onclick="window._kpiClicks[${i}]()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
       <div class="kpi-top"><span>${t.title}</span><span class="info-i" title="${t.info}">i</span></div>
       ${t.val!==null && t.val!==undefined ? `<div class="kpi-val num">${t.val}</div>` : `<div class="kpi-val nodata">Нет данных</div>`}
       <div class="kpi-delta"><span class="dbadge ${t.delta.cls}">${t.delta.txt}</span></div>
       <div class="kpi-scope" title="${t.sub}">${t.sub}</div>
-      <div class="spark">${buildSparkSVG(t.spark||[], t.tone)}</div>
+      <div class="spark">${buildSparkSVG(t.spark||[], t.tone)}</div><span class="more">${t.kind==='pilot'?'О плане':STATE.dir==='maps'?'По точкам':'За 3 месяца'} ↗</span>
     </div>
   `).join('');
-  window._kpiClicks = tiles.map(t=>t.click||null);
+window._kpiClicks=tiles.map(t=>()=>historyFor(t));
 }
 
 // P1.6 + P2.8 + P2.9: Спец-блоки внутри направлений (Акции, Блогеры, Карты)
 function renderDirExtra() {
   const wrap = document.getElementById('dirExtra');
-  if (STATE.dir === 'promos') {
+ if(STATE.dir==='content'){wrap.innerHTML=socialPanel()}else if(STATE.dir==='design'){
+ wrap.innerHTML='<div class="card" style="margin-bottom:16px"><div class="card-head"><h2>Декабрь · задачи из Дайджеста</h2><button class="btn primary" onclick="showQueue()">Очередь Марии →</button></div><div class="hint">Срез на 22 декабря · общая очередь без разделения по регионам. В одной задаче может быть несколько макетов.</div></div>'+designPanel();
+ }else if(STATE.dir==='ads'){wrap.innerHTML='<div class="card"><h2>Реклама на паузе</h2><p class="hint">Плановый рекламный бюджет — 0 ₽. Органические публикации учитываются отдельно в разделе «Контент и соцсети».</p></div>'}
+ else if(STATE.dir==='promos'){
     wrap.innerHTML = `<div class="dir-extra card">
       <div class="card-head">
         <h2>Календарь акций и ближайшие запуски (зима 2026–2027)</h2>
@@ -866,39 +1055,26 @@ function renderDirExtra() {
         </tr>`).join('')}</tbody>
       </table></div>
     </div>`;
-  } else if (STATE.dir === 'bloggers') {
-    wrap.innerHTML = `<div class="dir-extra card">
-      <div class="card-head">
-        <h2>Воронка блогеров и окупаемость бартера (бюджет 0 ₽)</h2>
-        <button class="improve-mini" onclick="openImproveModal('Воронка блогеров')">✎ Улучшить</button>
-      </div>
-      <div class="funnel-steps">
-        <div class="f-box"><small>1. База кандидатов</small><b class="num">57 + 20/мес</b><span>Север + СПб/КРД (Codex)</span></div>
-        <div class="f-box nodata"><small>2. Отправлено / согласовано</small><b>Нет данных</b><span>Нет учёта конверсии диалогов</span></div>
-        <div class="f-box"><small>3. Вышло публикаций</small><b class="num">88 (79 просм.)</b><span>Историческая база СС</span></div>
-        <div class="f-box nodata"><small>4. Фудкост бартера</small><b>Нет данных</b><span>Отделить от номинала сертификата</span></div>
-        <div class="f-box nodata"><small>5. Промокоды / гости</small><b>Нет данных</b><span>Нет выгрузки применений Starter</span></div>
-      </div>
-    </div>`;
+  } else if (STATE.dir === 'bloggers') {wrap.innerHTML=bloggerPanel();
   } else if (STATE.dir === 'maps') {
-    const rows = DATA.maps_points.filter(r => STATE.region==='all' || r.region===STATE.region);
-    wrap.innerHTML = `<div class="dir-extra card">
-      <div class="card-head">
-        <h2>Репутация и карточки по точкам (Яндекс Карты · 2ГИС · Starter)</h2>
-        <button class="improve-mini" onclick="openImproveModal('Таблица точек карт')">✎ Улучшить</button>
-      </div>
-      <div class="tbl-wrap"><table>
-        <thead><tr><th>Точка</th><th>Яндекс Карты</th><th>2ГИС</th><th>Starter</th><th>Неотвеченный негатив 1–3★</th><th>Отв.</th></tr></thead>
-        <tbody>${rows.map(r=>`<tr>
-          <td><b>${r.point}</b></td>
-          <td class="tl-none">${r.yandex}</td>
-          <td class="tl-none">${r.gis2}</td>
-          <td>${r.starter}</td>
-          <td class="tl-none">${r.neg}</td>
-          <td>${r.owner}</td>
-        </tr>`).join('')}</tbody>
-      </table></div>
-    </div>`;
+wrap.innerHTML=reviewTab.draw();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   } else {
     wrap.innerHTML = '';
   }
@@ -938,7 +1114,7 @@ function renderLineChart(containerId, groupKey) {
     gridSvg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W-padR}" y2="${y.toFixed(1)}" stroke="var(--line)" stroke-width="1"/>`;
     gridSvg += `<text x="${padL-7}" y="${(y+3).toFixed(1)}" text-anchor="end" font-size="10.5" fill="var(--soft)">${lbl}</text>`;
   }
-  const xSvg = weeks.map((w,i)=>`<text x="${xOf(i).toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="10.5" fill="${w.closed?'var(--soft)':'var(--brand-red)'}" font-weight="${w.closed?500:700}">${w.label.split(' ')[0]}${w.closed?'':'*'}</text>`).join('');
+  const xSvg = weeks.map((w,i)=>`<text x="${xOf(i).toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="9" fill="${w.closed?'var(--soft)':'var(--brand-red)'}" font-weight="${w.closed?500:700}">${w.label}${w.closed?'':'*'}</text>`).join('');
 
   const isRed = metric.color === 'red';
   const stroke = isRed ? 'var(--brand-red)' : 'var(--brand-blue)';
@@ -990,6 +1166,8 @@ function renderLineChart(containerId, groupKey) {
 }
 
 function renderAllCharts() {
+ const grid=document.querySelector('.charts-grid');grid.style.display=['design','ads','maps','bloggers','content'].includes(STATE.dir)?'none':'';if(grid.style.display==='none')return;
+ Array.from(grid.children).forEach((c,i)=>c.style.display=STATE.dir==='content'&&i>1?'none':'');
   const closedCnt = getVisibleWeeks().filter(w=>w.closed).length;
   const lbl = `${closedCnt} закр. нед. + *текущая (не в тренде)`;
   ['metaChartQty','metaChartConv','metaChartSpeed'].forEach(id=>document.getElementById(id).textContent = lbl);
@@ -1018,14 +1196,14 @@ function statusPill(st) {
 }
 
 function renderTasksPage() {
-  // Светофор по людям: только Арина и Мария (реальные цифры W51 из Google Таблицы)
+  // Задачи по сотрудникам: только Арина и Мария (реальные цифры W51 из Google Таблицы)
   const rows = DATA.team.filter(r => STATE.owner==='all' || r.name===STATE.owner);
   document.getElementById('tlTableWrap').innerHTML = `<table>
     <thead><tr>
       <th>Сотрудник</th>
       <th class="r">В работе</th>
-      <th class="r">W51 (закр.)</th>
-      <th class="r">W52 (тек.)</th>
+      <th class="r">14–20 дек (закр.)</th>
+      <th class="r">21–27 дек (тек.)</th>
       <th class="r">Сдвиги / хвосты</th>
     </tr></thead>
     <tbody>${rows.map(r=>{
@@ -1033,9 +1211,9 @@ function renderTasksPage() {
       return `<tr class="clickrow" onclick="openDrawerOwner('${r.name}')">
         <td><b>${r.name}</b><div style="font-size:11px;color:var(--soft)">${r.role}</div></td>
         <td class="r num">${r.in_work}</td>
-        <td class="r num ${tlClass(w51Pct,90,75)}">${r.done_w51}/${r.plan_w51} (${w51Pct}%)</td>
+        <td class="r num ">${r.done_w51}/${r.plan_w51} (${w51Pct}%)</td>
         <td class="r num">${r.done_w52}/${r.plan_w52}</td>
-        <td class="r num ${r.shifted_w52>0?'tl-bad':''}">${r.shifted_w52}</td>
+        <td class="r num ">${r.shifted_w52}</td>
       </tr>`;
     }).join('')}</tbody>
   </table>`;
@@ -1051,7 +1229,7 @@ function renderTasksPage() {
 
   document.getElementById('digestTitle').textContent = STATE.preset==='today'
     ? 'Дайджест · Горящие задачи на сегодня (22.12)'
-    : 'Дайджест · Текущие задачи (W52)';
+    : 'Дайджест · Текущие задачи (21–27 дек)';
   document.getElementById('tasksCountPill').textContent = `Показано задач: ${list.length}`;
 
   // P1.7: Причины срывов считаются ДИНАМИЧЕСКИ прямо из массива задач!
@@ -1155,13 +1333,13 @@ function exportBacklog() {
 }
 
 function switchView(v) {
-  STATE.view = v;
+  STATE.view = v;modeChange();
   document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on', el.id==='view-'+v));
   document.querySelectorAll('#topModes button').forEach(b=>b.classList.toggle('on', b.dataset.view===v));
 }
 
 function selectDir(dir) {
-  STATE.dir = dir;
+  STATE.dir = dir;modeChange();
   document.querySelectorAll('#dirChips .chip').forEach(c=>c.classList.toggle('on', c.dataset.dir===dir));
   STATE.activeMetric = Object.assign({}, DIRECTIONS[dir].preset);
   renderKPIs(); renderDirExtra(); renderAllCharts(); renderTasksPage();
@@ -1337,6 +1515,195 @@ document.getElementById("fltCalPlace").addEventListener("change", e => {
   renderCalendarPage();
 });
 
+const reviewLinks=[["https://yandex.ru/maps/-/CXhZbOYG","https://2gis.ru/spb/firm/70000001023691006"],["https://yandex.ru/maps/-/CXhZ68YH","https://2gis.ru/spb/firm/70000001118880897"],["https://yandex.ru/maps/-/CXhZfF1-","https://2gis.ru/murmansk/firm/70000001067771743"],["https://yandex.ru/maps/-/CXhZfO8d"],["https://yandex.ru/maps/-/CXhZf-k5","https://2gis.ru/apatity/firm/70000001110179284"],["https://yandex.ru/maps/-/CXhZnBpY","https://2gis.ru/krasnodar/firm/70000001097351314"],["https://yandex.ru/maps/-/CXhZjXl~","https://2gis.ru/krasnodar/firm/70000001100318472"],["https://yandex.ru/maps/-/CXhZjOZr","https://2gis.ru/krasnodar/firm/70000001101344085"]];
+function reviewModule(){
+const cities=['Санкт-Петербург','Краснодар','Мурманск','Кировск','Апатиты'];
+const channels=['Все','Яндекс Карты','2ГИС','Starter'];
+const rs={span:12,metric:'new',city:-1,point:-1,channel:0,month:'Все месяцы'};
+const pct=(n,d)=>d?(n/d*100).toLocaleString('ru',{maximumFractionDigits:1})+'%':'—';
+const details=[
+['Сверить статус точки','Проверить сервис','В старой выдаче была отметка о закрытии. Проверить карточку с управляющим. Отзывы за 2025 год не включены в помесячную выборку.','Вафли, начинки, интерьер','Ожидание, внимание к заказам и чистота. Даты большинства сообщений скрыты.'],
+['Чистота и подача','Нет данных','Проверить скорость обслуживания и качество уборки. Из 50 отзывов четыре относятся к 2025 году.'],
+['Температура заказов','Сервис и ожидание','Проверить температуру заказов и наличие позиций перед сменой.','Шпинатные вафли и атмосфера','Время выдачи, остывшие блюда и знание меню.'],
+['Наличие завтраков','Нет ссылки','Сверить доступность завтраков с меню в карточке.'],
+['Поддержать качество','Нет данных','В трёх датированных отзывах жалоб не выявлено.'],
+['Уточнить даты','Уточнить историю','Отзыв от 26 октября без подтверждённого года исключён.','Нет подтверждённых данных','Старые отзывы могут относиться к другому бренду. Сначала проверить историю карточки.'],
+['Проверить карточку','Отделить старый бренд','Нет датированной выборки по VAFFEL.','Нет подтверждённых данных','Отзывы Coloboque исключены. Проверить дату смены бренда.'],
+['Скорость подачи','Сверить адрес','В мае 7 из 11 изученных отзывов упоминают ожидание. Проверить время подачи.','Нет данных','В 2ГИС указан другой вариант адреса. Проверить соответствие карточки.']
+];
+points.forEach((p,i)=>{
+ p.idx=i;p.city=cities.indexOf(p.name.split(' · ')[0]);p.street=p.name.split(' · ')[1];
+ p.url=reviewLinks[i];p.yCount=[3294,5478,1283,127,83,135,241,185][i];
+ p.yReviews=[2312,3605,null,108,null,117,null,null][i];
+ p.gCount=['307 отзывов',null,'120 отзывов',null,null,null,'184 оценки',null][i];
+});
+const sum=(a,k)=>a.reduce((n,p)=>n+p[k],0);
+const missing='Нет данных';
+const stat=(l,v,s)=>`<div class="stat"><b>${l}</b><strong>${v}</strong><div class="minor">${s}</div></div>`;
+const fmt=n=>n==null?missing:n.toLocaleString('ru');
+const options=(a,current)=>a.map(([v,n])=>`<option value="${v}" ${current==v?'selected':''}>${n}</option>`).join('');
+const bar=p=>`<span class="bar"><i style="width:${100*p.low/p.total}%"></i></span>${pct(p.low,p.total)}`;
+const link=(p,k)=>p.url[k]?`<a class="btn" target="_blank" rel="noopener" href="${p.url[k]}">${channels[k+1]} ↗</a>`:'Нет ссылки';
+function monthly(p){
+ const rows=p.archive.filter(r=>rs.month==='Все месяцы'||r[0]===rs.month);
+ const names=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+ return `<div class="line"><h2>Яндекс Карты · архив 2026 года</h2><select class="flt" aria-label="Месяц отзывов" onchange="changeReview('month',this.value)">${options(['Все месяцы',...names].map(m=>[m,m]),rs.month)}</select></div>`+
+ (rows.length?`<div class="tbl-wrap"><table><thead><tr><th>Месяц</th><th>Изучено</th><th>Хвалят</th><th>Замечания гостей</th></tr></thead><tbody>${rows.slice().reverse().map(r=>`<tr><td>${r[0]}</td><td>${r.length===4?r[1]:'—'}</td><td class="wrap">${esc(r.at(-2))}</td><td class="wrap">${esc(r.at(-1))}</td></tr>`).join('')}</tbody></table></div>`:'<p class="hint">За выбранный период нет подтверждённых датированных отзывов.</p>')+
+ '<div class="minor">Показаны только изученные отзывы. За октябрь – декабрь нет полной выборки. Прочерк означает, что количество неизвестно.</div>';
+}
+function breakdown(p,k){
+ const d=details[p.idx];
+ const starter=`<div class="insight"><b>Starter · 1 сентября – 9 декабря 2026</b><br>Оценок — ${p.total}, с текстом — ${p.text}, на 1–3 звезды — ${p.low} (${pct(p.low,p.total)}). Оценок на 4–5 звёзд — ${p.total-p.low}.</div>`;
+ return `<div class="card box"><button class="back" onclick="changeReview('point',-1)">← К списку точек</button><div class="line"><h2>${p.name}</h2><div class="chips">${k===0||k===1?link(p,0):''}${k===0||k===2?link(p,1):''}</div></div>
+ ${k===0||k===1?`<div class="notes"><div><b>Яндекс Карты · 5,0</b>Оценок — ${fmt(p.yCount)}. Отзывов — ${fmt(p.yReviews)}.</div><div><b>${d[0]}</b>${d[2]}</div></div>${monthly(p)}`:''}
+ ${k===0||k===2?`<div class="notes"><div><b>2ГИС · ${rating(p.gis)}</b>${p.gCount||''}<br>Хвалят · ${d[3]||'нет данных'}</div><div><b>${d[1]}</b>${d[4]||(p.dg?'Не удалось прочитать карточку.':'Ссылка на точку отсутствует в таблице.')}</div></div><p class="minor">Датированных данных для разбивки 2ГИС по месяцам нет.</p>`:''}
+ ${k===0||k===3?starter+'<p class="minor">В сводке Starter отсутствуют тексты и разбивка по месяцам. Для анализа тем нужна обезличенная выгрузка.</p>':''}</div>`;
+}
+function analytics(a,k){
+ const mn='Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь'.split(' ');
+ const idx=mn.map((_,i)=>i).slice(-rs.span);
+ const colors=['','#ee534b','#36a567','#eb942a'];
+ const active=k?[k]:[1,2,3];
+ const groups=rs.city===-1&&rs.point===-1?cities.map((label,i)=>({label,rows:a.filter(p=>p.city===i),action:`changeReview('city',${i})` })):a.map(p=>({label:p.street,rows:[p],action:`changeReview('point',${p.idx})`}));
+ const legend=active.filter(i=>i!==3||rs.metric==="new").map(i=>`<span><i class="pin" style="--dot:${colors[i]}"></i>${channels[i]}</span>`).join('');
+ const rows=groups.map(({label,rows,action})=>{
+ const g=rows.filter(p=>p.gis!=null),v=g.length?g.reduce((n,p)=>n+p.gis,0)/g.length:null;
+ const score=(n,color)=>n===null?'<span class="minor">—</span>':`<div class="ratingRow"><div><i style="width:${n*20}%;background:${color}"></i></div><b>${n.toLocaleString('ru',{minimumFractionDigits:1,maximumFractionDigits:2})}</b></div>`;
+ const n=sum(rows,'total'),l=sum(rows,'low');
+ return `<tr><td><button class="place" onclick="${action}">${label} ↗</button></td>${active.map(i=>`<td>${i===1?score(5,colors[1]):i===2?score(v,colors[2])+(g.length&&g.length!==rows.length?`<small>${g.length} из ${rows.length} точек</small>`:''):`<div class="stack"><i style="width:${100*(n-l)/n}%"></i></div><span class="minor">${n-l} / ${l}</span>`}</td>`).join('')}</tr>`;
+ }).join('');
+ const current=active.map(i=>`<th>${channels[i]}${i===3?' · 4–5 / 1–3':''}</th>`).join('');
+ const archive=idx.map(i=>a.flatMap(p=>p.archive.filter(r=>r[0]===mn[i]&&r.length===4).map(r=>Number(r[1]))));
+ const counts=archive.map(arr=>arr.length?arr.reduce((x,y)=>x+y,0):null),max=Math.max(...counts,1);
+ const prev=rs.metric==='new';
+ const desc=prev?'Для расчёта нужны даты и баллы отдельных оценок.':'В архиве есть только снимки без подтверждённых дат замера.';
+ const period=idx.length===12?'Январь – декабрь':idx.length===6?'Июль – декабрь':'Октябрь – декабрь';
+ const plot=`<div class="rvplot">${[5,4,3,2,1].map(n=>`<div class="gridline"><span>${n}</span></div>`).join('')}<div class="blankchart"><b>Нет помесячных баллов</b><div class="minor">${desc}</div></div></div><div class="axis">${idx.map(i=>`<span>${mn[i].slice(0,3)}</span>`).join('')}</div>`;
+ const note=k===3?'В Starter доступны две группы оценок. Средний балл неизвестен.':k===2?'Нет сопоставимых ежемесячных выгрузок 2ГИС.':'По Яндексу сохранились темы отзывов и часть объёмов за 2026 год.';
+ const side=`<section class="card"><h2>${groups.length===5?'Сравнение городов':'По выбранным точкам'}</h2><p class="minor">Архивные данные · без привязки к месяцу</p><div class="tbl-wrap"><table class="compare"><thead><tr><th>${groups.length===5?'Город':'Адрес'}</th>${current}</tr></thead><tbody>${rows}</tbody></table></div><div class="minor">${k!==3?'Среднее по доступным карточкам, у каждой точки одинаковый вес. ':''}${k===0||k===3?'Starter · <span class="greenkey">4–5</span> и <span class="redkey">1–3</span> звезды, шт.':''}</div></section>`;
+ const text=counts.reduce((x,y)=>x+(y||0),0);
+ const months=`<section class="card box"><div class="line"><h2>Яндекс Карты · изученные отзывы по месяцам</h2><b class="pill neutral">${text?text+' в выборке':'Нет данных'}</b></div><p class="minor">Только записи с известным количеством. Это объём разбора, не все новые отзывы за месяц. Прочерк — нет данных.</p><div class="bars">${counts.map((n,j)=>`<div title="${mn[idx[j]]} · ${n??'нет данных'}"><b>${n??'—'}</b><i style="height:${n?85*n/max:0}px"></i><span>${mn[idx[j]].slice(0,3)}</span></div>`).join('')}</div></section>`;
+ const share=(n,all)=>`<div class="stack"><i style="width:${n/all*100}%"></i></div>`;
+ const total=sum(a,'total'),low=sum(a,'low');
+ const st=`<section class="card box"><div class="line"><h2>Starter · распределение оценок</h2><span class="minor">1 сентября – 9 декабря 2026</span></div><p class="minor">Один период для всей выгрузки. Разделить по месяцам пока нельзя.</p><div class="line"><b class="greenkey">4–5 звёзд · ${total-low} (${pct(total-low,total)})</b><b class="redkey">1–3 звезды · ${low} (${pct(low,total)})</b></div>${share(total-low,total)}</section>`;
+ const gis=`<section class="card box"><h2>2ГИС · что перепроверить</h2><p>${a.filter(p=>p.gis!==null&&p.gis<=4.6).map(p=>p.name+' — '+rating(p.gis)).join(' • ')||'Нет доступных снимков с рейтингом 4,6 и ниже.'}</p><div class="minor">Это архивные значения. По ним нельзя сделать вывод о снижении рейтинга.</div></section>`;
+ return `<div class="line rvperiod"><div><h2>Динамика оценок</h2><div class="minor">${period} 2026 · по 22 декабря</div></div><div class="seg">${[3,6,12].map(i=>`<button aria-pressed="${rs.span===i}" onclick="changeReview('span',${i})">${i===12?'Год':i+' мес.'}</button>`).join('')}</div></div>
+ <div class="rvpair"><section class="card"><div class="line"><h2>${prev?'Средний балл новых оценок':'Рейтинг карточек'}</h2>${k===3?'':`<select class="flt" aria-label="Вид оценки" onchange="changeReview('metric',this.value)"><option value="new">Новые оценки</option><option value="card" ${prev?'':'selected'}>Рейтинг карточек</option></select>`}</div><div class="leg">${legend}</div>${plot}<p class="minor">${note}</p></section>${side}</div>${k===0||k===1?months:''}${k===3?st:k===2?gis:''}`;
+}
+function draw(){
+ const {city,point,channel:k}=rs;
+ const choices=points.filter(p=>city<0||p.city===city).sort((a,b)=>a.city-b.city);
+ const a=choices.filter(p=>point<0||p.idx===point);
+ const b=a.filter(p=>p.gis!=null), risk=b.filter(p=>p.gis<=4.6).length;
+ const total=sum(a,'total'),low=sum(a,'low'),written=sum(a,'text');
+ const range=b.length?Array.from(new Set([Math.min(...b.map(p=>p.gis)),Math.max(...b.map(p=>p.gis))])).map(rating).join('–'):missing;
+ const summary=[stat('Точки',a.length,'Собственная сеть')+stat('Яндекс Карты','5,0',`Снимков · ${a.length} из ${a.length}`)+stat('2ГИС',range,`Снимков · ${b.length} из ${a.length}`)+stat('Starter',total,`На 1–3 звезды · ${low}`),
+ stat('Яндекс Карты','5,0','На всех выбранных снимках')+stat('Снимки карточек',a.length,'Из '+a.length+' точек')+stat('Оценки',fmt(sum(a,'yCount')),'Всего на снимках')+stat('С разбором по месяцам',a.filter(p=>p.archive.length).length,'Из '+a.length+' точек'),
+ stat('Рейтинг 2ГИС',range,'Архивные снимки')+stat('Есть рейтинг',b.length,'Из '+a.length+' точек')+stat('Оценка 4,6 и ниже',b.length?risk:'—','Требует перепроверки')+stat('Нет рейтинга',a.length-b.length,'В доступных данных'),
+ stat('Оценки Starter',total,'Все оценки за период')+stat('С текстом',written,pct(written,total)+' от всех оценок')+stat('4–5 звёзд',total-low,pct(total-low,total)+' от всех оценок')+stat('1–3 звезды',low,pct(low,total)+' от всех оценок')][k];
+ const head=[['Яндекс','2ГИС','Starter · оценок','1–3 звезды','Что проверить'],['Рейтинг','Оценок','Отзывов','Месяцев в архиве','Что проверить'],['Рейтинг','Данные карточки','Что проверить','Карточка'],['Оценок','С текстом','4–5 звёзд','1–3 звезды','Доля 1–3']][k];
+ function cells(p){
+ const d=details[p.idx],y='<span class="star">5,0</span>',g=p.gis==null?missing:`<span class="pill ${p.gis<=4.6?'warn':'neutral'}">${rating(p.gis)}</span>`;
+ return [[y,g,p.total,p.low,p.tag],[y,fmt(p.yCount),fmt(p.yReviews),p.archive.length||'—',d[0]],[g,p.gCount||missing,d[1],link(p,1)],[p.total,p.text,p.total-p.low,p.low,bar(p)]][k].map(x=>'<td>'+x+'</td>').join('');
+ }
+ const table=`<div class="card box"><div class="line"><h2>${city<0?'Точки по городам':cities[city]} · ${a.length}</h2><span class="minor">Нажми на адрес для разбора отзывов</span></div><div class="tbl-wrap"><table><thead><tr><th>Город</th><th>Адрес</th>${head.map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody>${a.map(p=>`<tr class="clickrow" onclick="if(!event.target.closest('a'))changeReview('point',${p.idx})"><td>${cities[p.city]}</td><td><button class="place">${p.street} ↗</button></td>${cells(p)}</tr>`).join('')}</tbody></table></div></div>`;
+ return `<div id="reviews"><div class="line"><div><h1>Карты и отзывы</h1><div class="minor">Собственная сеть · разбор от 22 декабря 2026</div></div><div class="seg">${channels.map((x,i)=>`<button aria-pressed="${i===k}" onclick="changeReview('channel',${i})">${i?`<i class="pin" style="--dot:${['','#ed4237','#3cad56','#f19b28'][i]}"></i>`:''}${x}</button>`).join('')}</div></div>
+ <div class="geo">${['Все города',...cities].map((x,i)=>`<button class="chip ${city===i-1?'on':''}" aria-pressed="${city===i-1}" onclick="changeReview('city',${i-1})">${x}</button>`).join('')}<select class="flt" aria-label="Точка" onchange="changeReview('point',+this.value)">${options([[-1,'Все точки'],...choices.map(p=>[p.idx,p.name])],point)}</select></div>
+ <div class="stats">${summary}</div><div class="minor">${k===3?'Starter · 1 сентября – 9 декабря 2026. Оценки без текста входят в общее количество.':`Рейтинги из снимков за разные даты. Динамика не подтверждена.${k===0?' Starter · 1 сентября – 9 декабря.':''}`}</div>
+ ${analytics(a,k)}
+ ${point>=0?breakdown(a[0],k):table}
+ ${k===3?'':`<details class="month box"><summary>Когда проверять рейтинг и разбирать жалобы</summary><p>Сравниваем два последовательных замера одной площадки по одной точке. Снижение на 0,1 — проверить последние отзывы. Снижение на 0,2 или больше — разобрать причины с управляющим.</p>При подтверждённых 4,6 и ниже сначала устранить причины и согласовать сбор честных отзывов. Три одинаковые жалобы за 30 дней — повод для отдельной проверки. Автозапуска нет.</details>`}</div>`;
+}
+window.changeReview=(field,value)=>{rs[field]=value;if(rs.channel===3)rs.metric='new';if(field==='city')rs.point=-1;if(field!=='month')rs.month='Все месяцы';el('dirExtra').innerHTML=draw()};
+return {rs,draw};
+}
+const reviewTab=reviewModule();
+function modeChange(){document.body.classList.toggle('mapmode',['maps','bloggers','content'].includes(STATE.dir)&&STATE.view==='dashboard')}
+const blogRows=[{"g":0,"date":"06-01","url":"https://www.instagram.com/reel/DZA547ZttsQ","name":"Ксения","p":"Instagram","format":"Рилс","v":3100,"likes":45,"comments":0,"cert":3000},{"g":0,"date":"07-07","url":"https://www.instagram.com/reel/Dafywm8Aziu","name":"Лаура","p":"Instagram","format":"Рилс","v":663,"likes":20,"comments":6,"cert":3000},{"g":0,"date":"07-13","url":"https://www.instagram.com/reel/DasNFN0NTAh","name":"Анастасия","p":"Instagram","format":"Рилс","v":16700,"likes":1100,"comments":21,"cert":3000},{"g":0,"date":"07-22","url":"https://www.instagram.com/reel/DbErfFaMRav","name":"Катрина","p":"Instagram","format":"Рилс","v":1200,"likes":12,"comments":0,"cert":3000},{"g":0,"date":"07-30","url":"https://www.instagram.com/reel/Dbfav0ptNtq","name":"Ольга Должикова","p":"Instagram","format":"Рилс","v":6300,"likes":208,"comments":37,"cert":7000},{"g":0,"date":"08-08","url":"https://www.instagram.com/reel/Dbwbdg9sbf1","name":"Мария","p":"Instagram","format":"Рилс","v":1200,"likes":19,"comments":0,"cert":2000},{"g":0,"date":"08-29","url":"https://www.instagram.com/reel/DcnjeHetW75","name":"Елизавета Власова","p":"Instagram","format":"Рилс","v":2400,"likes":72,"comments":2,"cert":2000},{"g":0,"date":"08-16","url":"https://www.instagram.com/reel/DcGBV4kqUB3","name":"Юлия Гончар","p":"Instagram","format":"Рилс","v":1700,"likes":63,"comments":13,"cert":3000},{"g":0,"date":"08-14","url":"https://www.instagram.com/reel/Db_qURMt9sm","name":"Ксения","p":"Instagram","format":"Рилс","v":9000,"likes":78,"comments":4,"cert":3000},{"g":0,"date":"08-28","url":"","name":"Мама трех (Алла)","p":"Instagram","format":"Серия сторис","v":null,"likes":null,"comments":null,"cert":5000},{"g":0,"date":"08-12","url":"https://www.instagram.com/reel/Db57ksjMbvm","name":"Денис Брыксин","p":"Instagram","format":"Рилс","v":2200,"likes":64,"comments":10,"cert":0},{"g":0,"date":"09-02","url":"https://www.instagram.com/reel/DdrkNUrsSIJ","name":"Юлия Лосева","p":"Instagram","format":"Рилс","v":4600,"likes":53,"comments":2,"cert":3000},{"g":0,"date":"09-15","url":"https://www.instagram.com/reel/DdTjbBqA7jY","name":"Виктория (фудблог)","p":"Instagram","format":"Рилс","v":1000,"likes":70,"comments":26,"cert":3000},{"g":0,"date":"09-12","url":"https://www.instagram.com/reel/DdMBEyco_dX","name":"Валерия","p":"Instagram","format":"Рилс","v":37400,"likes":105,"comments":7,"cert":6000},{"g":0,"date":"09-16","url":"https://www.instagram.com/reel/DdWfP1yNEDv","name":"Анастасия","p":"Instagram","format":"Рилс","v":16300,"likes":662,"comments":14,"cert":3000},{"g":0,"date":"09-23","url":"https://www.instagram.com/reel/Ddmvlj9to3I","name":"Ксения","p":"Instagram","format":"Рилс","v":7700,"likes":88,"comments":5,"cert":3000},{"g":0,"date":"09-23","url":"https://www.instagram.com/reel/DdpHUR9ISpX","name":"Софа","p":"Instagram","format":"Рилс","v":1000,"likes":34,"comments":4,"cert":2000},{"g":0,"date":"10-07","url":"https://www.instagram.com/reel/DeKORTcCyCa","name":"Анна","p":"Instagram","format":"Рилс","v":8600,"likes":215,"comments":2,"cert":5000},{"g":0,"date":"10-09","url":"https://www.instagram.com/reel/DeSnw1vMkSh","name":"Злата","p":"Instagram","format":"Рилс","v":1400,"likes":18,"comments":6,"cert":2000},{"g":0,"date":"10-17","url":"https://www.instagram.com/reel/Deo6wDToYAo","name":"Мария Белучи","p":"Instagram","format":"Рилс","v":467,"likes":20,"comments":0,"cert":2000},{"g":0,"date":"10-19","url":"https://www.instagram.com/reel/DerqtnetKGh","name":"Ольга Должикова","p":"Instagram","format":"Рилс","v":16400,"likes":576,"comments":15,"cert":7000},{"g":0,"date":"10-17","url":"https://vk.ru/wall-34373242_5774","name":"Ольга Должикова","p":"VK","format":"Пост","v":null,"likes":120,"comments":null,"cert":0},{"g":0,"date":"11-04","url":"https://www.instagram.com/reel/DfRTP16MIK8","name":"Алла","p":"Instagram","format":"Рилс","v":1600,"likes":18,"comments":6,"cert":3000},{"g":0,"date":"10-23","url":"https://www.instagram.com/reel/Dez7gcpxH0P","name":"Анастасия","p":"Instagram","format":"Рилс","v":14800,"likes":556,"comments":16,"cert":3000},{"g":0,"date":"10-28","url":"https://www.instagram.com/reel/DfCJNnrtBY3","name":"Ксения","p":"Instagram","format":"Рилс","v":10400,"likes":87,"comments":8,"cert":3000},{"g":0,"date":"10-31","url":"https://www.instagram.com/reel/DfK5PxYRGEN","name":"Алина","p":"Instagram","format":"Рилс","v":2900,"likes":35,"comments":2,"cert":3000},{"g":0,"date":"11-16","url":"https://www.instagram.com/reel/DfzlCFGvbFH","name":"Марианна","p":"Instagram","format":"Рилс","v":700,"likes":40,"comments":1,"cert":2000},{"g":0,"date":"11-20","url":"https://www.instagram.com/reel/Df9Zhv3oWPZ","name":"Юлия","p":"Instagram","format":"Рилс","v":500,"likes":12,"comments":1,"cert":4000},{"g":0,"date":"12-05","url":"https://vk.ru/wall-34373242_6125","name":"Ольга Должикова","p":"VK","format":"Пост","v":null,"likes":null,"comments":null,"cert":7000},{"g":0,"date":"11-29","url":"https://www.instagram.com/reel/DgSzXFYtbkU","name":"Ольга Должикова","p":"Instagram","format":"Пост","v":22100,"likes":262,"comments":6,"cert":0},{"g":0,"date":"11-24","url":"https://www.instagram.com/reel/DgHzM0nNKyf","name":"Ксения","p":"Instagram","format":"Рилс","v":3500,"likes":92,"comments":11,"cert":3000},{"g":1,"date":"02-20","url":"https://www.instagram.com/yanslavina","name":"Яна","p":"Instagram","format":"Рилс","v":41000,"likes":961,"comments":5,"cert":0},{"g":1,"date":"02-09","url":"https://www.instagram.com/reel/DUiU9PgiEdD","name":"Кристина (Путеводитель по лучшим местам)","p":"Instagram","format":"Рилс","v":35000,"likes":580,"comments":13,"cert":0},{"g":1,"date":"02-09","url":"https://www.instagram.com/reel/DUiltotAl35","name":"Анна (Обзоры кафе и ресторанов)","p":"Instagram","format":"Рилс","v":28900,"likes":919,"comments":20,"cert":0},{"g":1,"date":"05-14","url":"https://www.instagram.com/reel/DYUHPNOMe1H","name":"Алена","p":"Instagram","format":"Рилс","v":19900,"likes":295,"comments":13,"cert":0},{"g":1,"date":"05-26","url":"https://www.instagram.com/reel/DYzQvA9sccS","name":"Радий","p":"Instagram","format":"Рилс","v":5600,"likes":114,"comments":7,"cert":0},{"g":1,"date":"05-16","url":"https://www.instagram.com/reel/DYgn-PeNNTg","name":"Валерия","p":"Instagram","format":"Рилс","v":22200,"likes":519,"comments":26,"cert":0},{"g":1,"date":"05-16","url":"https://www.instagram.com/reel/DYZMA2FoAuz","name":"Татьяна","p":"Instagram","format":"Рилс","v":10000,"likes":446,"comments":20,"cert":5000},{"g":1,"date":"05-17","url":"https://www.instagram.com/reel/DYbk1ZjohWc","name":"Анастасия","p":"Instagram","format":"Рилс","v":730,"likes":16,"comments":6,"cert":3000},{"g":1,"date":"05-11","url":"https://www.instagram.com/reel/DYMtALjsd58","name":"Валерия","p":"Instagram","format":"Рилс","v":2000,"likes":67,"comments":1,"cert":3000},{"g":1,"date":"06-15","url":"https://www.instagram.com/reel/DZnX9QUCG4Y","name":"Виктория","p":"Instagram","format":"Рилс","v":1800,"likes":28,"comments":1,"cert":3000},{"g":1,"date":"06-08","url":"https://www.instagram.com/murleria","name":"Валерия","p":"Instagram","format":"Рилс","v":1000,"likes":48,"comments":0,"cert":3000},{"g":1,"date":"06-08","url":"https://www.instagram.com/reel/DZZc7s6MYVY","name":"Валерия","p":"Instagram","format":"Рилс","v":2000,"likes":56,"comments":0,"cert":0},{"g":1,"date":"06-11","url":"https://www.instagram.com/reel/DZcFF29osR0","name":"Татьяна","p":"Instagram","format":"Рилс","v":12000,"likes":404,"comments":19,"cert":5000},{"g":1,"date":"06-15","url":"https://www.instagram.com/reel/DZm5kDGoWkN","name":"Виктория","p":"Instagram","format":"Рилс","v":1800,"likes":28,"comments":1,"cert":3000},{"g":1,"date":"06-30","url":"https://www.instagram.com/reel/DaSvt27MBvi","name":"Мари Сальвадор","p":"Instagram","format":"Рилс","v":1800,"likes":120,"comments":23,"cert":3000},{"g":1,"date":"06-30","url":"https://www.instagram.com/p/DadBNG9DJLh","name":"Мари Сальвадор","p":"Instagram","format":"Пост-карусель","v":1900,"likes":148,"comments":17,"cert":0},{"g":1,"date":"07-30","url":"https://www.instagram.com/reel/DbaJN-6u-6i","name":"Яна","p":"Instagram","format":"Рилс","v":1400,"likes":49,"comments":12,"cert":3000},{"g":1,"date":"07-16","url":"https://www.instagram.com/reel/Da220YxCnqH","name":"Мария","p":"Instagram","format":"Рилс","v":755,"likes":37,"comments":2,"cert":3000},{"g":1,"date":"07-20","url":"https://www.instagram.com/reel/DbArtUpMWEB","name":"Валерия","p":"Instagram","format":"Рилс","v":1000,"likes":49,"comments":6,"cert":3000},{"g":1,"date":"07-30","url":"https://www.instagram.com/reel/DbaXYrds_Xx","name":"Валерия","p":"Instagram","format":"Рилс","v":1100,"likes":56,"comments":4,"cert":0},{"g":1,"date":"09-04","url":"https://www.instagram.com/reel/Dc2yomCsAhG","name":"Валерия","p":"Instagram","format":"Рилс","v":2600,"likes":76,"comments":18,"cert":3000},{"g":1,"date":"09-03","url":"https://www.instagram.com/reel/Dc1BujyoJZq","name":"Виктория Золочевская","p":"Instagram","format":"Рилс","v":null,"likes":null,"comments":null,"cert":3000},{"g":1,"date":"09-05","url":"https://www.instagram.com/arakelyan_ang","name":"Ангелина","p":"Instagram","format":"Серия сторис","v":null,"likes":null,"comments":null,"cert":5000},{"g":1,"date":"09-21","url":"https://www.instagram.com/reel/DdjX3MLIivK","name":"Татьяна","p":"Instagram","format":"Рилс","v":9000,"likes":369,"comments":14,"cert":5000},{"g":1,"date":"09-21","url":"https://www.instagram.com/catmami19","name":"Ирина","p":"Instagram","format":"Серия сторис","v":null,"likes":null,"comments":null,"cert":4000},{"g":1,"date":"09-25","url":"https://www.instagram.com/reel/Ddtg2aHqwrQ","name":"Мария","p":"Instagram","format":"Рилс","v":1000,"likes":48,"comments":7,"cert":3000},{"g":1,"date":"10-05","url":"https://www.instagram.com/reel/DeGloFcIJ4h","name":"Валерия","p":"Instagram","format":"Рилс","v":1000,"likes":43,"comments":0,"cert":3000},{"g":1,"date":"10-02","url":"https://www.instagram.com/reel/DfQEEiazWdQ","name":"Мари Сальвадор","p":"Instagram","format":"Рилс","v":3700,"likes":199,"comments":14,"cert":3000},{"g":1,"date":"09-30","url":"https://www.instagram.com/reel/Dd3i0_zu7Mi","name":"Настя","p":"Instagram","format":"Рилс","v":1400,"likes":33,"comments":3,"cert":0},{"g":1,"date":"10-17","url":"https://www.instagram.com/reel/DewLU6gu0wc","name":"Виктория","p":"Instagram","format":"Рилс","v":2200,"likes":73,"comments":11,"cert":3000},{"g":1,"date":"10-31","url":"https://www.instagram.com/reel/De-GUovN63t","name":"Анжелика","p":"Instagram","format":"Рилс","v":19400,"likes":260,"comments":15,"cert":4000},{"g":1,"date":"10-07","url":"https://www.instagram.com/reel/DfbxVf6omaG","name":"Татьяна","p":"Instagram","format":"Рилс","v":7700,"likes":387,"comments":26,"cert":5000},{"g":1,"date":"10-22","url":"https://www.instagram.com/reel/DezKPh2OVMJ","name":"Мария","p":"Instagram","format":"Рилс","v":2000,"likes":70,"comments":2,"cert":3000},{"g":1,"date":"10-25","url":"https://www.instagram.com/reel/De6qe0Ivg4I","name":"Анастасия","p":"Instagram","format":"Рилс","v":691,"likes":22,"comments":10,"cert":2000},{"g":1,"date":"11-18","url":"https://www.instagram.com/reel/Df44oGuIU8Q","name":"Анастасия","p":"Instagram","format":"Рилс","v":500,"likes":20,"comments":1,"cert":2000},{"g":1,"date":"12-03","url":"https://www.instagram.com/reel/DgerfEqBIIp","name":"Татьяна","p":"Instagram","format":"Рилс","v":6400,"likes":357,"comments":27,"cert":5000},{"g":1,"date":"11-26","url":"https://www.instagram.com/reel/DgM74Epumpj","name":"Виктория","p":"Instagram","format":"Рилс","v":1000,"likes":29,"comments":2,"cert":3000},{"g":1,"date":"12-04","url":"https://www.instagram.com/reel/DgfwSf9BeKC","name":"Кристина","p":"Instagram","format":"Рилс","v":5200,"likes":1000,"comments":4,"cert":3000},{"g":1,"date":"11-27","url":"https://www.instagram.com/alina.influenceeee","name":"Алина","p":"Instagram","format":"Серия сторис","v":null,"likes":null,"comments":null,"cert":3000},{"g":1,"date":"11-25","url":"https://www.instagram.com/reel/DgNIN-fCIur","name":"Мария","p":"Instagram","format":"Рилс","v":1200,"likes":48,"comments":3,"cert":3000},{"g":1,"date":"11-28","url":"https://www.instagram.com/reel/DgSaOd2IZwK","name":"Алина","p":"Instagram","format":"Рилс","v":800,"likes":38,"comments":12,"cert":3000},{"g":2,"date":"06-18","url":"https://www.instagram.com/reel/DZu692kMSDU","name":"Татьяна","p":"Instagram","format":"Рилс","v":1700,"likes":44,"comments":2,"cert":3000},{"g":2,"date":"08-24","url":"https://www.instagram.com/reel/DcaWcsFOezl","name":"Дарья","p":"Instagram","format":"Рилс","v":652,"likes":38,"comments":17,"cert":3000}],blogFilter={area:'',platform:'',month:''};
+function setBlog(k,v){blogFilter[k]=v;renderDirExtra()}
+function bloggerPanel(){
+ const regions=['Санкт-Петербург','Краснодар','Север'],months='янв фев мар апр май июн июл авг сен окт ноя дек'.split(' '),f=blogFilter;
+ const fmt=n=>n==null?'—':n.toLocaleString('ru-RU',{maximumFractionDigits:2}),sum=(a,key)=>a.reduce((s,x)=>s+x[key],0);
+ const base=blogRows.filter(x=>(!f.platform||x.p===f.platform)&&(!f.area||regions[x.g]===f.area));
+ const group=m=>base.filter(x=>+x.date.slice(0,2)===m), rows=f.month?group(+f.month):base.slice();
+ function stats(a){
+ const v=a.filter(x=>x.v!=null),c=a.filter(x=>x.cert),both=v.filter(x=>x.cert),views=sum(v,'v');
+ return [a.length, v.length?views:null,v.length?Math.round(views/v.length):null,c.length?sum(c,'cert'):null,both.length?Math.round(sum(both,'cert')*1000/sum(both,'v')):null,v.length?(sum(v,'likes')+sum(v,'comments'))*100/views:null,v.length,c.length,both.length]
+ }
+ const n=stats(rows),labels=['Выходы','Просмотры','Среднее за выход','Номинал сертификатов','Номинал за 1 000 просм.','Вовлечённость'],units=['','','',' ₽',' ₽','%'];
+ const notes=['По датам публикаций',`${n[6]} из ${n[0]} выходов`,'По известным просмотрам',`${n[7]} с номиналом`,`${n[8]} с обеими цифрами`,'Лайки и комментарии / просмотры'];
+ const seg=(key,opts)=>`<div class="seg">${opts.map((t,i)=>`<button aria-pressed="${f[key]===(i?t:'')}" onclick="setBlog('${key}','${i?t:''}')">${t}</button>`).join('')}</div>`;
+function blogPlan(){
+ const goal=50000;
+ const names='Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь'.split(' ');
+ const cells=names.map((name,i)=>{
+ const items=blogRows.filter(x=>+x.date.slice(0,2)===i+1),known=items.filter(x=>x.v!=null);
+ const fact=known.length?sum(known,'v'):null, rate=fact/goal*100;
+ return `<button class="bpitem ${fact==null?'empty':fact>=goal?'met':'below'}" aria-pressed="${+f.month===i+1}" onclick="setBlog('month',this.getAttribute('aria-pressed')==='true'?'':'${i+1}')"><span>${name}${i===11?' · по 24.12':''}</span><b>${fact==null?'Нет данных':fmt(fact)+(items.length>known.length?'*':'')}</b><i><em style="width:${Math.min(100,rate)}%"></em></i><span>из 50 000 <strong>${fact==null?'—':fmt(Math.round(rate*10)/10)+'%'}</strong></span></button>`
+ }).join('');
+ return `<section class="card bp"><div class="line"><h2>План и факт по просмотрам · 2026</h2><div class="bpgoal">План на месяц · ${fmt(goal)} просмотров</div></div><div class="minor">Санкт-Петербург, Краснодар и Север вместе · Instagram и VK · общий план и факт сохраняются при фильтрации</div><div class="bpgrid">${cells}</div><div class="minor">* Просмотры известны не по всем выходам. Декабрь ещё идёт. Выбери месяц, чтобы посмотреть публикации с учётом фильтров.</div></section>`
+}
+ function graph(j){
+ const values=months.map((m,i)=>stats(group(i+1))[j]),max=Math.max(...values,1);
+ return `<div class="card"><h2>${labels[j]}${units[j]?', '+units[j].trim():''}</h2><div class="bplot">${values.map((v,i)=>{
+ const label=v==null||!v?'—':v>=1000?fmt(Math.round(v/100)/10)+'к':fmt(v);
+ return `<button aria-pressed="${+f.month===i+1}" onclick="setBlog('month',this.getAttribute('aria-pressed')==='true'?'':'${i+1}')" title="${months[i]} · ${v?fmt(v)+units[j]:'нет данных'}"><small>${label}</small><i style="height:${v?Math.max(3,78*v/max):0}px"></i>${months[i]}</button>`
+ }).join('')}</div></div>`
+ }
+ return `<div id="reviews" class="blog"><div class="line"><div><h1>Блогеры и бартер</h1><div class="minor">Собственная сеть · 2026 · <a href="https://docs.google.com/spreadsheets/d/1RG8igkP5vgtVjNmbs5jaUc_80Z1vvOS7/edit?gid=1066757978" target="_blank" rel="noopener">Таблица интеграций ↗</a></div></div>${seg('platform',['Обе площадки','Instagram','VK'])}</div>
+ <div class="line">${seg('area',['Все регионы',...regions])}<select class="btn" aria-label="Месяц выхода" onchange="setBlog('month',this.value)"><option value="">Весь 2026 год</option>${months.map((m,i)=>`<option value="${i+1}" ${+f.month===i+1?'selected':''}>${m} 2026</option>`).join('')}</select></div>
+ <div class="btiles">${labels.map((t,i)=>`<div class="card">${t}<strong>${n[i]==null?'Нет данных':fmt(n[i])+units[i]}</strong><div class="minor">${notes[i]}</div></div>`).join('')}</div>
+ ${blogPlan()}
+ <div class="line"><h2>Динамика по месяцам</h2><span class="minor">Выбери месяц на графике для разбора выходов · «—» нет данных</span></div>
+ <div class="bcharts">${[0,1,3,5].map(graph).join('')}</div>
+ <details class="card minor"><summary>Как считаем · 6 спорных строк Краснодара исключены из годовой базы</summary>Из 82 записей Instagram и VK две без даты выхода. Ещё три пары ссылок ведут на одни и те же публикации с разными показателями. В итогах 74 выхода. Для четырёх серий сторис, двух постов VK и одного недоступного ролика нет единого числа просмотров. Значения в тысячах округлены в источнике. Номиналы суммируются по строкам с указанной суммой сертификата. На 1 000 просмотров учитываем только строки с обеими цифрами. Вовлечённость равна сумме лайков и комментариев, делённой на сумму просмотров, в процентах. Данные аккаунтов VAFFEL считаются отдельно.</details>
+ <div class="card"><div class="line"><h2>Публикации · ${rows.length}</h2><span class="minor">По убыванию просмотров</span></div><div style="overflow:auto;max-height:460px"><table><thead><tr>${['Автор','Дата','Регион','Площадка','Формат','Просмотры','Лайки','Комментарии','Номинал, ₽'].map(t=>`<th>${t}</th>`).join('')}</tr></thead><tbody>${rows.sort((a,b)=>b.v-a.v).map(x=>`<tr><td>${x.url?`<a href="${x.url}" target="_blank" rel="noopener">${x.name} ↗</a>`:x.name}</td><td>${x.date.split('-').reverse().join('.')}</td><td>${regions[x.g]}</td><td>${x.p}</td><td>${x.format}</td><td>${fmt(x.v)}</td><td>${fmt(x.likes)}</td><td>${fmt(x.comments)}</td><td>${fmt(x.cert||null)}</td></tr>`).join('')}</tbody></table>${rows.length?'':'Нет данных за выбранный период'}</div></div></div>`
+}
+const socialData=[[[13,1,14025,8,222,104,87,1,0,6,5,40],[11,3,30137,45,530,385,306,8,0,56,27,46],[11,1,37760,37,759,513,306,10,1,69,100,81],[12,3,53289,134,1200,4946,1050,3500,1,239,203,68],[14,1,16288,29,533,189,128,4,0,10,12,35]],[[13,1,813,5,97,39,28,1,0,0,0,10],[13,0,581,20,81,43,37,5,0,0,1,6],[11,1,4101,17,480,154,95,16,0,14,17,74],[10,1,2241,12,236,69,52,6,0,2,5,30],[14,1,3672,13,286,123,95,3,1,4,9,34]]],socialFilter={city:0,month:0,platform:0};
+function setSocial(key,n){socialFilter[key]=n;renderDirExtra()}
+function socialPanel(){
+ const {city,month,platform}=socialFilter;
+ const cities=['Оба аккаунта','Санкт-Петербург','Краснодар'],names=['Июль','Август','Сентябрь','Октябрь','Ноябрь'],titles=['Посты','Reels','Просмотры профиля','Прирост подписчиков','Посещения профиля','Взаимодействия','Лайки','Комментарии','Репосты','Поделились','Сохранения','Переходы на сайт'];
+ const fmt=n=>n.toLocaleString('ru-RU'), seg=(key,opts)=>`<div class="seg">${opts.map((t,i)=>`<button aria-pressed="${socialFilter[key]===i}" onclick="setSocial('${key}',${i})">${t}</button>`).join('')}</div>`;
+ const start=`<div id="reviews" class="blog sc"><div class="line"><div><h1>Контент и соцсети</h1><div class="minor">Собственная сеть · <a target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/13jTjH_wl-IbdRW8O2U6bUC4ekkwNX5A8LLA5QOxXQDY/edit?gid=0">Наши соцсети ↗</a> · июль — ноябрь 2026</div></div>${seg('platform',['Instagram','VK'])}</div>`;
+ if(platform)return start+'<div class="card"><h2>VK · нет данных</h2><p>В таблице есть только два аккаунта Instagram.</p></div></div>';
+ const ids=city?[city-1]:[0,1],pick=month?[month-1]:[0,1,2,3,4],sum=(j,ms=pick,cs=ids)=>cs.reduce((s,c)=>s+ms.reduce((a,m)=>a+socialData[c][m][j],0),0);
+ const total=j=>sum(j),pretty=(j,n)=>(j===3&&n>0?'+':'')+fmt(n);
+ function note(j){
+ if(j===0)return `${total(1)} Reels отдельно`;
+ if(!month)return 'За 5 месяцев';
+ if(month===1)return 'Июнь · нет данных';
+ const prev=sum(j,[month-2]),d=total(j)-prev;
+ return `${d>0?'+':''}${fmt(d)} за месяц`;
+ }
+function socialPlan(){
+ const goal=30000,year='Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь'.split(' ');
+ const cells=year.map(name=>{
+ const m=names.indexOf(name),ready=m>=0&&socialData.every(a=>Number.isFinite(a[m]?.[2]));
+ const fact=ready?sum(2,[m],[0,1]):null,pct=100*fact/goal;
+ return `<button class="bpitem ${!ready?'empty':fact>=goal?'met':'below'}" ${ready?`aria-pressed="${month===m+1}" onclick="setSocial('month',${month===m+1?0:m+1})"`:'disabled style="cursor:default"'}><span>${name}</span><b>${ready?fmt(fact):'Нет данных'}</b><i><em style="width:${Math.min(100,pct)}%"></em></i><span>из 30 000 <strong>${ready?fmt(Math.round(pct*10)/10)+'%':'—'}</strong></span></button>`
+ }).join('');
+ return `<section class="card bp"><div class="line"><h2>План и факт по просмотрам профилей · 2026</h2><div class="bpgoal">План на месяц · ${fmt(goal)} просмотров</div></div><div class="minor">Instagram · Санкт-Петербург и Краснодар вместе. Фильтр города не меняет общий итог.</div><div class="bpgrid">${cells}</div><div class="minor">Зелёным отмечены месяцы, когда план выполнен. Выбери месяц с данными, чтобы посмотреть детали.</div></section>`
+}
+ function graph(j){
+ const max=Math.max(1,...names.map((_,m)=>sum(j,[m])));
+ return `<div class="card"><h2>${titles[j]}</h2>${names.map((name,m)=>{
+ const value=sum(j,[m]);
+ return `<button class="scrow" aria-pressed="${month===m+1}" onclick="setSocial('month',${month===m+1?0:m+1})"><span>${name}</span><span class="sctrack">${ids.map(c=>`<i class="sc${c}" title="${cities[c+1]} · ${fmt(socialData[c][m][j])}" style="width:${100*socialData[c][m][j]/max}%"></i>`).join('')}</span><b>${pretty(j,value)}</b></button>`
+ }).join('')}</div>`
+ }
+ const records=pick.flatMap(m=>ids.map(c=>({m,c,r:socialData[c][m]}))),diff=r=>r[5]-r.slice(6,11).reduce((s,n)=>s+n,0),bad=records.filter(x=>diff(x.r)).length;
+ const detail=(cols)=>`<div style="overflow:auto"><table><thead><tr><th>Месяц</th><th>Аккаунт</th>${cols.map(j=>`<th>${titles[j]}</th>`).join('')}</tr></thead><tbody>${records.map(({m,c,r})=>`<tr><td>${names[m]}</td><td><i class="scdot sc${c}"></i>${cities[c+1]}</td>${cols.map(j=>`<td>${pretty(j,r[j])}${j===5&&diff(r)?'*':''}</td>`).join('')}</tr>`).join('')}<tr><th colspan="2">Итого</th>${cols.map(j=>`<th>${pretty(j,total(j))}</th>`).join('')}</tr></tbody></table></div>`;
+ return start+`<div class="line">${seg('city',cities)}${seg('month',['Весь период',...names])}</div>
+ <div class="btiles">${[0,2,3,4,5,11].map(j=>`<div class="card">${titles[j]}${j===5&&bad?'*':''}<strong>${pretty(j,total(j))}</strong><div class="minor">${note(j)}</div></div>`).join('')}</div>
+ ${socialPlan()}
+ <div class="line"><h2>Динамика по месяцам</h2><div class="minor">${ids.map(c=>`<i class="scdot sc${c}"></i>${cities[c+1]}`).join('　')}　·　Выбери месяц на графике</div></div>
+ <div class="bcharts">${[2,3,4,11].map(graph).join('')}</div>
+ <div class="card"><h2>Публикации и аудитория</h2>${detail([0,1,2,3,4,11])}</div>
+ <div class="card"><h2>Взаимодействия и реакции</h2><p class="minor">${bad?`* В ${bad} из ${records.length} строк итог взаимодействий отличается от суммы реакций. Оба показателя приведены по таблице.`:'Итог совпадает с суммой реакций.'}</p>${detail([5,6,7,8,9,10])}</div>
+ <div class="card minor">По Северу, VK и охвату данных нет. Просмотры профиля и посещения показаны отдельно. Данные за декабрь в таблице отсутствуют.</div>
+ <details class="card"><summary>Контент-план · Дайджест задач на 22 декабря · все аккаунты</summary>${DATA.weeks.map(w=>`<p>${w.label} · план ${w.posts_plan} · факт ${w.posts_done}</p>`).join('')}</details></div>`
+}
 function renderAll() {
   populatePoints();
   renderKPIs();
@@ -1346,6 +1713,19 @@ function renderAll() {
   renderBacklog();
 }
 renderAll();
+function jump(){
+ const [section,channel,city,point]=location.hash.slice(1).split('/');
+ if(section==='design'){switchView('dashboard');selectDir('design');return}
+ if(section==='content'||!section){switchView('dashboard');selectDir('content');return}
+ if(section==='bloggers'){switchView('dashboard');selectDir('bloggers');return}
+ if(section==='maps'){
+ const m=reviewTab.rs;
+ m.channel=Math.max(0,['all','yandex','gis','starter'].indexOf(channel));
+ m.city=['spb','krd','murmansk','kirovsk','apatity'].indexOf(city);
+ m.point=points.findIndex(p=>p.id===point&&(m.city<0||m.city===p.city));
+ switchView('dashboard');selectDir('maps');
+ }}
+window.addEventListener('hashchange',jump);jump();
 </script>
 </body>
 </html>
