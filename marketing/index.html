@@ -298,7 +298,45 @@ body.mapmode .filter-row+.filter-row,body.mapmode #view-dashboard>:not(#dirExtra
 @media(max-width:1100px){.rvpair{grid-template-columns:1fr}}
 @media(max-width:550px){.axis,.bars{font-size:9px;gap:0}.axis span,.bars span{writing-mode:vertical-rl;transform:rotate(180deg)}.leg{gap:7px;font-size:11px}}
 </style>
-<style>.blog{display:grid;gap:14px;min-width:0;grid-template-columns:100%}.blog a{color:var(--heading)}.blog .card{padding:16px;min-width:0}.blog summary{cursor:pointer}.btiles,.bcharts{display:grid;gap:12px;grid-template-columns:repeat(6,minmax(0,1fr))}.btiles .card{font-weight:650;font-size:12px}.btiles .minor{font-weight:400}.btiles strong{display:block;color:var(--heading);font-size:clamp(18px,1.8vw,27px);margin:7px 0}.btiles .card:first-child{background:var(--brand-blue);color:white}.btiles .card:first-child :is(strong,.minor){color:white!important}.bcharts{grid-template-columns:repeat(2,minmax(0,1fr))}.bplot{display:flex;height:126px;overflow:auto;gap:2px}.bplot button{border:0;min-width:36px;flex:1;background:none;color:var(--muted);display:flex;flex-direction:column;justify-content:end;align-items:center;font-size:12px;gap:5px;padding:4px 0;border-radius:8px}.bplot i{background:var(--brand-blue);width:60%;border-radius:5px 5px 1px 1px}.bcharts .card:nth-child(even) i{background:#339787}.bplot button:hover,.bplot button[aria-pressed=true]{background:var(--accent-soft);color:var(--heading)}.bplot button[aria-pressed=true] i{background:#ed784d}.blog td,.blog th{white-space:nowrap}@media(max-width:1150px){.btiles{grid-template-columns:repeat(3,1fr)}.bcharts{grid-template-columns:100%}}@media(max-width:650px){.btiles{grid-template-columns:repeat(2,1fr)}}</style><style>.bpgoal{background:var(--accent-soft);color:var(--heading);border-radius:20px;padding:7px 13px;font-weight:700}.bpgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}.bpitem{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 13px;text-align:left;color:var(--heading);font-family:inherit;--tone:var(--brand-blue)}.bpitem.met{--tone:var(--ok)}.bpitem:hover,.bpitem[aria-pressed=true]{border-color:var(--heading);background:var(--accent-soft)}.bpitem span{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.bpitem b{display:block;font-size:21px;line-height:26px;margin-top:3px;color:var(--tone)}.bpitem.empty b{font-size:15px;color:var(--muted)}.bpitem i,.bpitem em{display:block;height:5px;border-radius:4px}.bpitem i{background:var(--line);margin:7px 0}.bpitem em{background:var(--tone)}.bpitem strong{color:var(--tone)}@media(max-width:1050px){.bpgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:580px){.bpgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.bpitem{padding:9px}}</style><style>.sc .scrow{display:grid;grid-template-columns:75px 1fr 65px;align-items:center;width:100%;border:0;background:transparent;color:var(--text);font:inherit;text-align:left;padding:7px;border-radius:7px}.sc .scrow:hover,.sc .scrow[aria-pressed=true]{background:var(--accent-soft)}.scrow b{text-align:right;font-variant-numeric:tabular-nums}.sctrack{display:flex;height:12px;background:var(--surface-2);border-radius:4px;overflow:hidden}.sc .sc0{background:#365b9e!important}.sc .sc1{background:#23967f!important}.scdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}.sc .card h2{margin-bottom:10px!important}.sc table{width:100%}.sc :is(td,th):nth-child(n+3){text-align:right}.sc .btiles .card{padding:14px}.sc .btiles .minor{font-size:12px}.sc .minor{color:var(--text)}</style><style>.starter select{max-width:100%}.starter .tbl-wrap{margin:8px 0 12px}.starter .tbl-wrap td:not(:first-child),.starter .tbl-wrap th:not(:first-child){text-align:right}.starter .btiles strong{font-size:clamp(17px,1.55vw,24px)}.starter .scrow{grid-template-columns:84px 1fr 68px}.starter .card summary{cursor:pointer}</style><style>#overview h1{font-size:26px;color:var(--heading);margin:7px 0 21px}.ovgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.ovitem.card{display:flex;flex-direction:column;align-items:stretch;cursor:pointer;text-align:left;padding:22px;font:inherit;color:var(--text);transition:transform .15s,border-color .15s}.ovitem:hover{transform:translateY(-2px);border-color:var(--heading)}.ovhead{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:750;color:var(--heading)}.ovhead svg{height:36px;width:36px;flex-shrink:0;box-sizing:border-box;padding:8px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;border-radius:11px;background:var(--accent-soft)}.maps .ovhead svg,.design .ovhead svg{color:var(--ok);background:var(--ok-soft)}.ovhead span{margin-left:auto;font-size:20px}.ovlabel{font-size:14px;margin:23px 0 4px}.ovval{font-weight:800;font-size:clamp(34px,3vw,48px);letter-spacing:-1px;display:flex;align-items:center;gap:10px;color:var(--heading);min-height:54px}.ovitem.ads .ovval{font-size:26px;color:var(--muted)}.ovval small{font-size:22px;font-weight:500}.ovval b{font-size:17px;background:var(--accent-soft);padding:5px 10px;border-radius:9px;letter-spacing:0}.ovfoot{border-top:1px solid var(--line);margin-top:17px;padding-top:12px;font-size:13px;line-height:1.65;color:var(--muted)}@media(max-width:1100px){.ovgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:690px){.ovgrid{grid-template-columns:100%;gap:12px}.ovitem.card{padding:16px}.ovlabel{margin-top:14px}}</style><style>.feedback .rvnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.rvfilters{display:flex;flex-wrap:wrap;gap:8px}.feedback .rvnums .card{padding:18px 22px;font-weight:650}.rvnums strong{display:block;font-size:30px;margin-top:6px;color:var(--heading)}.feedback .rvnums .card:first-child{background:var(--brand-blue);color:white}.feedback .rvnums .card:first-child strong{color:white}.rvnums .card:nth-child(2) strong{color:var(--ok)}.feedback summary,.rvhead{display:grid;grid-template-columns:2fr repeat(3,1fr);align-items:center;text-align:center;padding:11px 8px;gap:5px}.feedback summary{border-top:1px solid var(--line);font-size:15px;cursor:pointer}.feedback summary:hover,.feedback details[open] summary{background:var(--accent-soft)}.feedback summary span,.rvhead span:first-child{text-align:left;padding-left:22px;position:relative}.feedback summary span:before{content:'›';position:absolute;left:2px;top:3px;color:var(--heading);font-size:22px}.feedback details[open] summary span:before{transform:rotate(90deg)}.feedback summary small{display:block;color:var(--muted);margin-top:3px;font-size:12px}.rvhead{margin-top:12px;font-size:12px;background:var(--surface-2);color:var(--muted);font-weight:700}.rvbody{padding:14px}.feedback .rvbody td.rvtext{white-space:normal;min-width:220px}.feedback select{max-width:100%}@media(max-width:620px){.feedback .rvnums .card{padding:10px;font-size:12px}.feedback .rvnums{gap:5px}.feedback .rvnums strong{font-size:23px}.feedback summary,.rvhead{font-size:12px;grid-template-columns:1.55fr repeat(3,1fr);padding:10px 0;overflow-wrap:anywhere}.feedback .rvhead{font-size:11px}.feedback summary span,.rvhead span:first-child{padding-left:14px}.feedback .rvbody{padding:8px 0}}</style><style>.sc .bpgrid{grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr))}.sc .bpitem b{font-size:18px}</style></head>
+<style>.blog{display:grid;gap:14px;min-width:0;grid-template-columns:100%}.blog a{color:var(--heading)}.blog .card{padding:16px;min-width:0}.blog summary{cursor:pointer}.btiles,.bcharts{display:grid;gap:12px;grid-template-columns:repeat(6,minmax(0,1fr))}.btiles .card{font-weight:650;font-size:12px}.btiles .minor{font-weight:400}.btiles strong{display:block;color:var(--heading);font-size:clamp(18px,1.8vw,27px);margin:7px 0}.btiles .card:first-child{background:var(--brand-blue);color:white}.btiles .card:first-child :is(strong,.minor){color:white!important}.bcharts{grid-template-columns:repeat(2,minmax(0,1fr))}.bplot{display:flex;height:126px;overflow:auto;gap:2px}.bplot button{border:0;min-width:36px;flex:1;background:none;color:var(--muted);display:flex;flex-direction:column;justify-content:end;align-items:center;font-size:12px;gap:5px;padding:4px 0;border-radius:8px}.bplot i{background:var(--brand-blue);width:60%;border-radius:5px 5px 1px 1px}.bcharts .card:nth-child(even) i{background:#339787}.bplot button:hover,.bplot button[aria-pressed=true]{background:var(--accent-soft);color:var(--heading)}.bplot button[aria-pressed=true] i{background:#ed784d}.blog td,.blog th{white-space:nowrap}@media(max-width:1150px){.btiles{grid-template-columns:repeat(3,1fr)}.bcharts{grid-template-columns:100%}}@media(max-width:650px){.btiles{grid-template-columns:repeat(2,1fr)}}</style><style>.bpgoal{background:var(--accent-soft);color:var(--heading);border-radius:20px;padding:7px 13px;font-weight:700}.bpgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:12px 0}.bpitem{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 13px;text-align:left;color:var(--heading);font-family:inherit;--tone:var(--brand-blue)}.bpitem.met{--tone:var(--ok)}.bpitem:hover,.bpitem[aria-pressed=true]{border-color:var(--heading);background:var(--accent-soft)}.bpitem span{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.bpitem b{display:block;font-size:21px;line-height:26px;margin-top:3px;color:var(--tone)}.bpitem.empty b{font-size:15px;color:var(--muted)}.bpitem i,.bpitem em{display:block;height:5px;border-radius:4px}.bpitem i{background:var(--line);margin:7px 0}.bpitem em{background:var(--tone)}.bpitem strong{color:var(--tone)}@media(max-width:1050px){.bpgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:580px){.bpgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.bpitem{padding:9px}}</style><style>.sc .scrow{display:grid;grid-template-columns:75px 1fr 65px;align-items:center;width:100%;border:0;background:transparent;color:var(--text);font:inherit;text-align:left;padding:7px;border-radius:7px}.sc .scrow:hover,.sc .scrow[aria-pressed=true]{background:var(--accent-soft)}.scrow b{text-align:right;font-variant-numeric:tabular-nums}.sctrack{display:flex;height:12px;background:var(--surface-2);border-radius:4px;overflow:hidden}.sc .sc0{background:#365b9e!important}.sc .sc1{background:#23967f!important}.scdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}.sc .card h2{margin-bottom:10px!important}.sc table{width:100%}.sc :is(td,th):nth-child(n+3){text-align:right}.sc .btiles .card{padding:14px}.sc .btiles .minor{font-size:12px}.sc .minor{color:var(--text)}</style><style>.starter select{max-width:100%}.starter .tbl-wrap{margin:8px 0 12px}.starter .tbl-wrap td:not(:first-child),.starter .tbl-wrap th:not(:first-child){text-align:right}.starter .btiles strong{font-size:clamp(17px,1.55vw,24px)}.starter .scrow{grid-template-columns:84px 1fr 68px}.starter .card summary{cursor:pointer}</style><style>#overview h1{font-size:26px;color:var(--heading);margin:7px 0 21px}.ovgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.ovitem.card{display:flex;flex-direction:column;align-items:stretch;cursor:pointer;text-align:left;padding:22px;font:inherit;color:var(--text);transition:transform .15s,border-color .15s}.ovitem:hover{transform:translateY(-2px);border-color:var(--heading)}.ovhead{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:750;color:var(--heading)}.ovhead svg{height:36px;width:36px;flex-shrink:0;box-sizing:border-box;padding:8px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;border-radius:11px;background:var(--accent-soft)}.maps .ovhead svg,.design .ovhead svg{color:var(--ok);background:var(--ok-soft)}.ovhead span{margin-left:auto;font-size:20px}.ovlabel{font-size:14px;margin:23px 0 4px}.ovval{font-weight:800;font-size:clamp(34px,3vw,48px);letter-spacing:-1px;display:flex;align-items:center;gap:10px;color:var(--heading);min-height:54px}.ovitem.ads .ovval{font-size:26px;color:var(--muted)}.ovval small{font-size:22px;font-weight:500}.ovval b{font-size:17px;background:var(--accent-soft);padding:5px 10px;border-radius:9px;letter-spacing:0}.ovfoot{border-top:1px solid var(--line);margin-top:17px;padding-top:12px;font-size:13px;line-height:1.65;color:var(--muted)}@media(max-width:1100px){.ovgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:690px){.ovgrid{grid-template-columns:100%;gap:12px}.ovitem.card{padding:16px}.ovlabel{margin-top:14px}}</style><style>.feedback .rvnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.rvfilters{display:flex;flex-wrap:wrap;gap:8px}.feedback .rvnums .card{padding:18px 22px;font-weight:650}.rvnums strong{display:block;font-size:30px;margin-top:6px;color:var(--heading)}.feedback .rvnums .card:first-child{background:var(--brand-blue);color:white}.feedback .rvnums .card:first-child strong{color:white}.rvnums .card:nth-child(2) strong{color:var(--ok)}.feedback summary,.rvhead{display:grid;grid-template-columns:2fr repeat(3,1fr);align-items:center;text-align:center;padding:11px 8px;gap:5px}.feedback summary{border-top:1px solid var(--line);font-size:15px;cursor:pointer}.feedback summary:hover,.feedback details[open] summary{background:var(--accent-soft)}.feedback summary span,.rvhead span:first-child{text-align:left;padding-left:22px;position:relative}.feedback summary span:before{content:'›';position:absolute;left:2px;top:3px;color:var(--heading);font-size:22px}.feedback details[open] summary span:before{transform:rotate(90deg)}.feedback summary small{display:block;color:var(--muted);margin-top:3px;font-size:12px}.rvhead{margin-top:12px;font-size:12px;background:var(--surface-2);color:var(--muted);font-weight:700}.rvbody{padding:14px}.feedback .rvbody td.rvtext{white-space:normal;min-width:220px}.feedback select{max-width:100%}@media(max-width:620px){.feedback .rvnums .card{padding:10px;font-size:12px}.feedback .rvnums{gap:5px}.feedback .rvnums strong{font-size:23px}.feedback summary,.rvhead{font-size:12px;grid-template-columns:1.55fr repeat(3,1fr);padding:10px 0;overflow-wrap:anywhere}.feedback .rvhead{font-size:11px}.feedback summary span,.rvhead span:first-child{padding-left:14px}.feedback .rvbody{padding:8px 0}}</style><style>.sc .bpgrid{grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr))}.sc .bpitem b{font-size:18px}</style><style>
+body:has(#view-calendar.on) .filter-bar,#winter[open]+iframe{display:none}
+#view-calendar iframe{width:100%;height:72vh;border:1px solid var(--line);border-radius:12px}
+#winter summary{cursor:pointer;padding:12px 0;font-weight:700}
+#winter .tbl-wrap{max-height:70vh}
+#winter td,#winter th,.ya td,.ya th{white-space:normal;vertical-align:top}
+#winter td{min-width:145px;white-space:pre-line}
+#winter td:nth-child(3){min-width:340px}
+#winter th,#winter tr:first-child th,.ya thead th{background:var(--surface-2);color:var(--heading)}
+#winter tr:first-child th{position:sticky;top:0}
+.ya .mark{display:inline-block;padding:5px 9px;border-radius:8px;font-weight:750;min-width:36px;text-align:center;white-space:nowrap}
+.ya .hot{background:#ffdfdf;color:#922529}.ya .warm{background:#ffebc1;color:#784000}.ya .cool{background:#dcecff;color:#194982}.ya .high{background:#d5f3e5;color:#145539}
+.ya .tbl-wrap{overflow:auto;max-height:64vh}
+.ya .cats td:first-child,.ya .cats th:first-child{position:sticky;left:0;background:var(--surface);min-width:135px}
+.ya .cats td:not(:first-child){text-align:center}
+.ya .cats th:not(:first-child){min-width:96px;text-align:center}
+.ya .rvtext{min-width:245px}
+.ya .minor{line-height:1.55;margin:9px 0}
+.ya .rvfilters select{max-width:100%}
+.ya .rvline summary{grid-template-columns:1.6fr repeat(3,1fr)}
+.ya .card{overflow:hidden}
+</style><style>
+.ovmulti{display:grid;grid-template-columns:1.13fr 1fr;gap:8px;flex:1}
+.maps .ovmulti{grid-template-columns:repeat(3,1fr)}
+.ovmulti>span{display:flex;flex-direction:column;min-width:0}
+.ovmulti .ovlabel{display:flex;align-items:end;line-height:1.3;min-height:2.6em;margin-top:12px;overflow-wrap:anywhere}
+.ovmulti .ovval{font-size:clamp(23px,2.4vw,36px);white-space:nowrap;letter-spacing:-.6px}
+.ovitem.card{container-type:inline-size}
+.ovmulti .ovval{font-size:clamp(20px,8.7cqw,38px)}
+.ovitem .ovfoot{margin-top:auto;padding-top:12px}
+.ovitem .ovval{padding-bottom:10px}
+.starGrid .tbl-wrap{overflow:auto}
+.starGrid table{min-width:650px}
+.starGrid :is(th,td):not(:first-child){text-align:center}
+.starGrid :is(th,td):first-child{position:sticky;left:0;background:var(--surface);font-weight:700}
+.starGrid span[class^=star]{display:inline-block;min-width:44px;padding:5px;border-radius:8px;font-weight:750}
+.star1{background:#ffdbdd;color:#90162e}.star2{background:#ffdfbf;color:#90390a}.star3{background:#fff0ac;color:#745000}.star4{background:#dbf0c1;color:#396102}.star5{background:#b6eadb;color:#075b45}.star0{color:var(--muted)}
+.starGrid tfoot{font-weight:800;border-top:2px solid var(--line)}
+</style></head>
 <body>
 
 <!-- TOP BRAND HEADER -->
@@ -316,6 +354,7 @@ body.mapmode .filter-row+.filter-row,body.mapmode #view-dashboard>:not(#dirExtra
       <div class="seg-top" id="topModes">
         <button class="on" data-view="dashboard">Метрики</button>
         <button data-view="tasks">Дайджест</button>
+        <button data-view="calendar">Маркетинговый календарь</button>
         <button data-view="backlog">Бэклог <span id="topBlCnt" style="opacity:.8">(4)</span></button>
       </div>
       <button class="theme-btn" id="themeBtn" title="Светлая / тёмная тема">🌓</button>
@@ -436,7 +475,107 @@ body.mapmode .filter-row+.filter-row,body.mapmode #view-dashboard>:not(#dirExtra
   </section>
 
   <!-- ==================== VIEW 2: ДАЙДЖЕСТ (ТЕКУЩИЕ ЗАДАЧИ) ==================== -->
-  <section class="view" id="view-tasks">
+  <section class="view card" id="view-calendar">
+<div class="card-head"><h2>Маркетинговый календарь</h2><a class="btn" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1P_NbpPGkh67l1mKqkqwSrOFGBnhFp4_ZyQOxaPyC7rk/edit#gid=469469237">Открыть в Google Таблицах ↗</a></div>
+<p class="hint">Если Google просит войти или таблица не загружается, открой сохранённую копию ниже.</p>
+<details id="winter"><summary>Зима 2026–2027 · копия на 30.12.2026</summary><div class="tbl-wrap"><table><tr><th>Период проведения</th><th>Название</th><th>Механика</th><th>Старт работы</th><th>Длительность (дни)</th><th>Завершение</th><th>Площадка (ресторан/сайт)</th><th>Цель</th><th>Анонсы</th><th>Материалы</th><th>Комментарий</th><th>Кнопка в iiko / сайт</th></tr>
+<tr><th colspan="12">ПРАЗДНИЧНЫЕ ОФФЕРЫ</th></tr>
+<tr><td>31 декабря-1 января 
+(Новый год)</td><td>Сладкий подарок к празднику</td><td>При заказе от 790 р. вафля "шоколадный банан" в подарок.
+
+*вафля маленькая.
+*при заказе в зале.</td><td>25.12</td><td>7</td><td>31.12</td><td>ресторан</td><td>Привлечение / эмоциональная лояльность / стимулирование заказов</td><td>Листовки, соц.сети</td><td>https://docs.google.com/document/d/1oeNRVaQ4_F7fpzIlcvhvp0mmkNFSitpe/edit?usp=sharing&amp;ouid=108639546343884593515&amp;rtpof=true&amp;sd=true </td><td></td><td>Добавлено в iiko</td></tr>
+<tr><td>31 декабря-1 января 
+(Новый год)</td><td>Новогодняя почта</td><td>При заказе от 1000 р. гость получает новогоднюю открытку в подарок.</td><td>21.12</td><td>14</td><td>03.01</td><td>ресторан</td><td>Возвратность / повышение среднего чека / эмоциональная лояльность</td><td>Открытки</td><td>https://docs.google.com/document/d/1wbPAqPzKWMorDW-bvLbreA9dLn0q0_BV/edit?usp=sharing&amp;ouid=108639546343884593515&amp;rtpof=true&amp;sd=true </td><td></td><td>-</td></tr>
+<tr><td>14 февраля 
+(День влюбленных)</td><td>Вафельная валентинка</td><td>Вафли в виде сердец в подарок при заказе от 590 р. 
+
+*вафли на выбор: "медовая брусника" или "ореховый бум".
+*при заказе в зале.</td><td>12.02</td><td>3</td><td>14.02</td><td>ресторан</td><td>Привлечение / эмоциональная лояльность / стимулирование заказов</td><td>Листовки, соц.сети</td><td></td><td></td><td>Не добавлено в iiko</td></tr>
+<tr><td>23 февраля 
+(День защитника отечества)</td><td>День защитника отечества</td><td>При заказе от 790 р. вафля "мечта викинга" в подарок.
+
+*вафля маленькая.
+*при заказе в зале.</td><td>22.02</td><td>3</td><td>24.02</td><td>ресторан</td><td>Привлечение / эмоциональная лояльность / стимулирование заказов</td><td>Листовки, соц.сети</td><td></td><td></td><td>Не добавлено в iiko</td></tr>
+<tr><th colspan="12">СЕЗОННЫЕ ОФФЕРЫ </th></tr>
+<tr><td>Зима, доставка (листовки для Яндекс.еды)</td><td>Доставка </td><td>Листовка для Яндекс.еды. 
+
+1 сторона: Скидка на онлайн заказ -15% на сайте/приложение по промокоду "ВОЛШЕБСТВО".
+
+2 сторона: Вафля "Северная" (мини) в подарок по промокоду "ЗИМА2027" при заказе на сайте/приложение от 1200 рублей. 
+
+*акции не суммируются с другими предложениями.</td><td>01.12</td><td>90</td><td>28.02</td><td>сайт / приложение</td><td>Привлечение / эмоциональная лояльность</td><td>Листовки, соц.сети</td><td>https://disk.yandex.ru/d/3stKsnqdftd9sA</td><td></td><td>Не работает на сайте</td></tr>
+<tr><td>Зима, акции в зале + соц.сети</td><td>Вдвоём теплее</td><td>Скидка 25% при покупке двух напитков. 
+
+*в акции участвуют кофе американо (200 мл), латте (360 мл), капучино (220 мл), чай (300 мл).
+* при заказе в зале.</td><td>01.12</td><td>90</td><td>28.02</td><td>ресторан</td><td>Привлечение / эмоциональная лояльность</td><td>Тейбл-тенты, соц.сети</td><td></td><td></td><td>Не добавлено в iiko</td></tr>
+<tr><td>Зима, акции в зале + соц.сети</td><td>Вафля в подарок (промоутер) </td><td>Вафля "Штрудель" в подарок при заказе от 690 р.
+
+*вафля маленькая.
+* при заказе в зале.</td><td>01.12</td><td>90</td><td>28.02</td><td>ресторан</td><td>Привлечение / эмоциональная лояльность</td><td>Листовки, соц.сети</td><td>https://docs.google.com/document/d/10dIIfAlBQNL34_0ygx7aS6F5ieIW0tdy/edit?usp=sharing&amp;ouid=108639546343884593515&amp;rtpof=true&amp;sd=true </td><td></td><td>Добавлено в iiko</td></tr>
+<tr><td>Зима, акции в зале + соц.сети</td><td>Время согреваться (промоутер)</td><td>В будни с 17:00 до 20:00 скидка на безалкогольный глинтвейн - 50% 
+
+*объем 360 мл.
+* при заказе в зале.</td><td>01.12</td><td>90</td><td>28.02</td><td>ресторан</td><td>Привлечение / эмоциональная лояльность</td><td>Листовки, соц.сети</td><td>https://docs.google.com/document/d/1wQU1wsFZlZX9IDnwqyNPLqT2QtCbbqTn/edit?rtpof=true&amp;sd=true&amp;tab=t.0 </td><td></td><td>Не добавлено в iiko</td></tr>
+<tr><td>Зима, акции в зале + соц.сети</td><td>Сладкая парочка </td><td>Комбо какао + вафля "шоколадный банан" за 490 р.
+
+*какао 220 мл.
+*вафля маленькая.
+*при заказе в зале.</td><td>01.12</td><td>90</td><td>28.02</td><td>ресторан</td><td>Привлечение / эмоциональная лояльность</td><td>Листовки, соц.сети</td><td>https://docs.google.com/document/d/1FCuD-kD-3OommM-V1ZnFm4C-terdHNbr/edit?usp=sharing&amp;ouid=108639546343884593515&amp;rtpof=true&amp;sd=true</td><td></td><td>Не добавлено в iiko</td></tr>
+<tr><td>Зима, акции в зале</td><td>Купон на кофе</td><td>При заказе гостю выдется купон. При следующем визите, сделав заказ от 500 р. он получает кофе в подарок. </td><td>01.12</td><td>90</td><td>28.02</td><td>ресторан</td><td>Привлечение / эмоциональная лояльность</td><td>Купон</td><td>https://disk.yandex.ru/d/UZfKJM82ia8eEQ </td><td>Поменять адрес: ставим задачу через битрикс, исполнитель - дизайнер сети Мария Александрова. </td><td>-</td></tr>
+<tr><td>Зима, акции в зале</td><td>Купон с подарком</td><td>При заказе от 1000 р. гость получает купон с подарком </td><td>-</td><td>-</td><td>-</td><td>ресторан</td><td>Привлечение / эмоциональная лояльность</td><td>Купон</td><td>https://disk.yandex.ru/d/hCB6Oj8a5oXfmw </td><td>Поменять адрес: ставим задачу через битрикс, исполнитель - дизайнер сети Мария Александрова. </td><td>-</td></tr>
+<tr><th colspan="12">АКТИВНОСТИ ДЛЯ СОЦ.СЕТЕЙ, КАФЕ И ОФОРМЛЕНИЕ</th></tr>
+<tr><td>Зима, соц.сети</td><td>Именинник месяца</td><td>Суть: Ежемесячно разыгрываем сертификат в кафе среди гостей, у которых день рождения в этом месяце.
+
+Механика:
+- Гость подписывается на аккаунт кафе.
+- Ставит лайк конкурсному посту.
+- Оставляет комментарий с датой своего рождения.
+- В конце месяца победитель выбирается случайным образом с помощью рандомайзера.</td><td>01.12</td><td>90</td><td>28.02</td><td>соц.сети</td><td>Рост кол-ва подписчиков и вовлечённости в соц. сетях / повышение узнаваемости бренда / привлечение новых гостей</td><td>Пост, сторис</td><td>-</td><td></td><td>-</td></tr>
+<tr><td>Зима, кафе, соц.сети</td><td>Стаканчик с секретом внутри</td><td>Суть: Запускаем ограниченную партию специальных стаканчиков, которые дают гостю возможность получить бесплатный кофе.
+
+Механика:
+- На определённом количестве стаканчиков (например, 10 из 100) ставим специальную отметку или штамп.
+- Гость, обнаруживший отметку на своём стаканчике, получает кофе в подарок.
+- Информацию об акции размещаем в социальных сетях.</td><td>01.12</td><td>90</td><td>28.02</td><td>кафе, соц.сети</td><td>Элемент неожиданности и положительных эмоций от покупки / повышение интереса к посещению / стимулирование повторных покупок / инфоповод для соц. сетей</td><td>Пост, сторис</td><td>-</td><td></td><td>-</td></tr>
+<tr><td>Зима, кафе, соц.сети</td><td>Фигурки топперы на кофе</td><td>К новому году можно запустить тематические фигурки топперы на кофе. 
+
+А также можно запустить коллекционную механику: собери 5 топперов и обменяй их на кофе / вафлю в подарок.</td><td>01.12</td><td>90</td><td>28.02</td><td>кафе, соц.сети</td><td>Повышение привлекательности сезонного меню / стимулирование повторных покупок / создание продукта, которым гости захотят делиться в соц. сетях</td><td>Пост, сторис</td><td>-</td><td></td><td>-</td></tr>
+<tr><td>Зима, кафе, соц.сети</td><td>Коллаборация с местным бизнесом</td><td>Суть: Объединяемся с локальными компаниями для проведения совместных акций и взаимного привлечения клиентов.
+
+Механика:
+- Выбираем партнёров: салоны красоты, цветочные магазины, экскурсионные агентства и т.д.
+- Договариваемся о взаимных бонусах для клиентов.
+- Каждый участник самостоятельно реализует свою часть акции на своей площадке.
+- Анонсируем сотрудничество в социальных сетях обеих компаний.</td><td>01.12</td><td>90</td><td>28.02</td><td>кафе, соц.сети</td><td>Привлечение новой аудитории / повышение узнаваемости кафе среди жителей города </td><td>Пост, сторис</td><td>-</td><td></td><td>-</td></tr>
+<tr><td>Зима, оформление соц.сетей</td><td>Единое оформление соц.сетей франшизы</td><td>Макеты для оформления соц.сетей франшизы в одном стиле</td><td>01.12</td><td>90</td><td>28.02</td><td>соц.сети</td><td>Поддержание единого стиля сети</td><td>Соц.сети</td><td></td><td></td><td>-</td></tr>
+<tr><td>Зима, оформление зала</td><td>Новогоднее оформление точек</td><td>Примеры оформления зала и фасада к Новому году</td><td>01.12</td><td>90</td><td>28.02</td><td>ресторан</td><td>Привлечение / эмоциональная лояльность / создание праздничного настроения</td><td>Соц.сети</td><td>https://drive.google.com/drive/folders/1KHM08nvaHIoqbGgKYsm8ZQErFNjuhmCw?usp=sharing </td><td></td><td>-</td></tr>
+<tr><th colspan="12">ПОСТОЯННЫЕ АКЦИИ НА ВСЮ СЕТЬ</th></tr>
+<tr><td>Бессрочно</td><td>Кофе в подарок - возвращаемость гостей</td><td>Купон на кофе в подарок при следующем заказе *от 500 р. (капучино 0.25 стандарт)</td><td>-</td><td>-</td><td>-</td><td>ресторан</td><td>Привлечение / эмоциональная лояльность / возвратность</td><td>Купон, соц.сети</td><td>https://docs.google.com/document/d/1XfpSs8i2jVx_JyOiQGISfBO9Y7NKxJRl/edit?usp=sharing&amp;ouid=108639546343884593515&amp;rtpof=true&amp;sd=true</td><td></td><td>Добавлено в iiko</td></tr>
+<tr><td>Бессрочно</td><td>Напиток за отзыв</td><td>Кофе (из классической линейки) стандартного размера за отзыв (2 гис / яндекс карты) </td><td>-</td><td>-</td><td>-</td><td>ресторан</td><td>Лояльность, повышение рейтинга на площадках</td><td>Стафф, оффлайн</td><td>https://disk.yandex.ru/d/QqCyUTGGH3DQBA</td><td></td><td>Добавлено в iiko</td></tr>
+<tr><td>Бессрочно</td><td>7-ой кофе в подарок</td><td>Купон: 6 покупок → 7-й кофе в подарок</td><td>-</td><td>-</td><td>-</td><td>ресторан</td><td>Эмоциональная лояльность / возвратность</td><td>Стафф, оффлайн, соц.сети</td><td>https://disk.yandex.ru/d/d13033dErmn5CA</td><td></td><td>Добавлено в iiko</td></tr>
+<tr><td>Бессрочно</td><td>7-ая вафля в подарок</td><td>Купон: 6 покупок → 7-ая вафля в подарок</td><td>-</td><td>-</td><td>-</td><td>ресторан</td><td>Эмоциональная лояльность / возвратность</td><td>Стафф, оффлайн, соц.сети</td><td>https://disk.yandex.ru/d/nM-xmbW0o3pBxQ</td><td></td><td>Добавлено в iiko</td></tr>
+<tr><td>Бессрочно</td><td>Дни рождения точек</td><td>Анонсы за 2 недели до мероприятия, формат мероприятия под открытие (с подарками и розыгрышами для гостей). 
+
+*Рекомендация всем проводить в ноябре</td><td>-</td><td>-</td><td>-</td><td>ресторан</td><td>Привлечение / эмоциональная лояльность</td><td>Соц.сети, оффлайн, таргет, пуш, промоматериалы</td><td></td><td></td><td></td></tr>
+<tr><td>Бессрочно</td><td>"Легенда Норвегии"</td><td>Вафля "Легенда Норвегии" в подарок к первому заказу от 1000 р. на сайте / в приложение по промокоду "ЛЕГЕНДА"</td><td>-</td><td>-</td><td>-</td><td>сайт / приложение</td><td>Привлечение / лояльность</td><td>Соцсети, карты, таргет</td><td>Тейбл тент с информацией о доставке и бонусах: https://disk.yandex.ru/i/qrPS72iBwliY1A
+
+Листовка Легенда Норвегии + самовывоз: https://disk.yandex.ru/i/u_mOIfmTZKDjlQ</td><td></td><td>Работает на сайте</td></tr>
+<tr><td>Бессрочно</td><td>День рождения гостя</td><td>Скидка -15% на все меню + вафля "Джокер" (мини) в подарок + начисление бонусов в личном кабинете</td><td>-</td><td>-</td><td>-</td><td>ресторан / сайт </td><td>Привлечение / лояльность</td><td>Соцсети, оффлайн, сайт</td><td></td><td></td><td></td></tr>
+<tr><td>Бессрочно</td><td>Студенческая скидка</td><td>При предъявлении студенческого билета скидка -15% на весь чек. 
+
+*Актуально для партнеров, у которых в близком радиусе есть учебные заведения.</td><td>-</td><td>-</td><td>-</td><td>ресторан</td><td>Привлечение / лояльность</td><td>Оффлайн, листовки рядом с учебными заведениями, соц.сети</td><td>https://disk.yandex.ru/d/8Zvgzu3Rl8DjCQ</td><td></td><td>Добавлено в iiko</td></tr>
+<tr><td>Бессрочно</td><td>Скидка за самовывоз</td><td>Скидка -10% за самовывоз 
+
+*Действует на все заказы через сайт или приложение</td><td>-</td><td>-</td><td>-</td><td>сайт, приложение</td><td>Привлечение / лояльность</td><td>Сайт, приложение</td><td>Тейбл тент с информацией о доставке и бонусах: https://disk.yandex.ru/i/qrPS72iBwliY1A
+
+Листовка Легенда Норвегии + самовывоз: https://disk.yandex.ru/i/u_mOIfmTZKDjlQ</td><td></td><td>Работает на сайте</td></tr>
+
+
+<tr><th colspan="12">ВАЖНО! ЮНИТ ЭКОНОМИКА РАССЧИТЫВАЕТСЯ  ПЕРСОНАЛЬНО С МЕНЕДЖЕРОМ ОТДЕЛА РАЗВИТИЯ И ОТДЕЛОМ МАРКЕТИНГА</th></tr></table></div></details>
+<iframe title="Маркетинговый календарь VAFFEL" data-url="https://docs.google.com/spreadsheets/d/1P_NbpPGkh67l1mKqkqwSrOFGBnhFp4_ZyQOxaPyC7rk/preview?gid=469469237#gid=469469237"></iframe>
+</section>
+<section class="view" id="view-tasks">
     <div class="toolbar">
       <h2 style="margin:0;font-size:19px;font-weight:800;color:var(--heading)" id="digestTitle">Дайджест · Текущие задачи</h2>
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
@@ -550,6 +689,34 @@ body.mapmode .filter-row+.filter-row,body.mapmode #view-dashboard>:not(#dirExtra
 </div>
 
 <script>
+const yaData={"points":[{"total":2312,"ratings":3294,"score":"5,0","rows":[["05.2023",1,1,0,5,"Явных жалоб в видимом тексте нет"],["01.2024",1,1,0,5,"Явных жалоб в видимом тексте нет"],["02.2024",1,1,0,3,"Мало начинки в «Ред Чикэн»"],["04.2024",1,1,0,5,"Явных жалоб в видимом тексте нет"],["05.2024",1,1,0,5,"Явных жалоб в видимом тексте нет"],["06.2024",1,1,0,5,"Явных жалоб в видимом тексте нет"],["07.2024",3,3,0,15,"Явных жалоб в видимом тексте нет"],["08.2024",4,4,0,20,"Явных жалоб в видимом тексте нет"],["09.2024",6,3,3,30,"Явных жалоб в видимом тексте нет"],["10.2024",2,2,0,10,"Явных жалоб в видимом тексте нет"],["11.2024",3,3,0,13,"Текст сокращён, причина оценки неясна"],["12.2024",4,4,0,19,"Текст сокращён, причина оценки неясна"],["01.2025",14,14,0,70,"Явных жалоб в видимом тексте нет"],["02.2025",18,18,0,86,"Слабый вкус сыра, мало ветчины"],["03.2025",26,26,0,116,"Качество блюд, слишком сладкий кофе, цены"],["04.2025",39,39,0,190,"Выпадает начинка при заказе навынос, тесно, нет Wi-Fi"],["05.2025",21,21,0,102,"Цена относительно качества блюд"],["06.2025",75,75,0,351,"Грязные столы и липкий пол, невнимательное обслуживание"],["07.2025",114,114,0,548,"Текстура вафель, горький лимонад, теснота"],["08.2025",26,26,0,102,"Грязь в зале, цены. 30.08 гость сообщил о таракане на стене"],["09.2025",11,11,0,46,"В зале сложно найти сотрудника, невнимательное обслуживание"],["10.2025",17,17,0,79,"Долгая подача до 40 минут, вкус блюд"],["11.2025",6,6,0,22,"Холодные блюда и кофе в доставке, нет салфеток, неприветливость"],["12.2025",29,29,0,142,"Ожидание вафли 45 минут, чая 15 минут"],["01.2026",41,41,0,194,"Качество блюд, запах в зале, теснота"],["02.2026",22,22,0,108,"Не принесли воду после нескольких просьб"],["03.2026",11,11,0,40,"Невнимательность официантов"],["04.2026",6,6,0,25,"Задержка доставки, нехватка официантов при полной посадке"],["05.2026",5,5,0,20,"Водянистый мак-энд-чиз, опоздание заказа на час, не отвечали на звонки"],["06.2026",6,6,0,17,"Нет ряда блюд и льда, неприветливое обслуживание"],["07.2026",10,9,1,36,"Грубость официанта, долгое ожидание, нет части меню"],["08.2026",11,10,1,34,"Грубость и медленное обслуживание, грязные столы, холод в зале"],["09.2026",9,9,0,31,"Долго готовили лимонады, холодная вафля. 21.09 гость сообщил о волосках на омлете"],["10.2026",3,2,1,7,"Слишком горячий капучино, списание бонусов"],["11.2026",2,0,2,10,"Явных жалоб в видимом тексте нет"]],"cats":[9,6,10,2,4,4,4,2,3]},{"total":3708,"ratings":5496,"score":"5,0","rows":[["03.2025",4,4,0,19,"Темы жалоб не проверены"],["04.2025",1,1,0,5,"Темы жалоб не проверены"],["05.2025",1,1,0,5,"Темы жалоб не проверены"],["06.2025",6,6,0,30,"Темы жалоб не проверены"],["07.2025",39,39,0,179,"Темы жалоб не проверены"],["08.2025",63,63,0,308,"Темы жалоб не проверены"],["09.2025",37,37,0,182,"Темы жалоб не проверены"],["10.2025",33,33,0,163,"13 октября гость сообщил о таракане на диване. Остальные темы не проверены."],["11.2025",23,23,0,113,"Темы жалоб не проверены"],["12.2025",17,17,0,84,"Темы жалоб не проверены"],["01.2026",21,21,0,96,"Темы жалоб не проверены"],["02.2026",13,12,1,52,"Темы жалоб не проверены"],["03.2026",19,18,1,87,"Темы жалоб не проверены"],["04.2026",24,24,0,116,"Темы жалоб не проверены"],["05.2026",22,22,0,91,"Темы жалоб не проверены"],["06.2026",14,14,0,63,"Темы жалоб не проверены"],["07.2026",46,46,0,203,"Темы жалоб не проверены"],["08.2026",41,41,0,174,"15 августа гость сообщил о плесени на вафле. Остальные темы не проверены."],["09.2026",22,22,0,89,"Темы жалоб не проверены"],["10.2026",25,25,0,108,"Темы жалоб не проверены"],["11.2026",18,18,0,80,"Темы жалоб не проверены"],["12.2026",11,7,4,44,"Темы жалоб не проверены"]],"cats":[null,null,null,null,null,null,2,null,null]},{"total":765,"ratings":1297,"score":"5,0","rows":[["01.2022",1,1,0,5,"Явных жалоб в видимом тексте нет"],["03.2022",1,1,0,5,"Явных жалоб в видимом тексте нет"],["09.2022",2,2,0,9,"Нет кокосового молока"],["10.2022",4,4,0,17,"Слабое освещение, выбор кофе"],["11.2022",1,1,0,5,"Явных жалоб в видимом тексте нет"],["02.2023",16,16,0,64,"Холодные напитки, долго готовили вафли"],["03.2023",10,10,0,43,"Ждали 50 минут, наледь у входа"],["04.2023",13,13,0,54,"Обслуживание при неполной посадке"],["05.2023",16,16,0,73,"В выходные персонал не успевает обслуживать зал"],["06.2023",8,8,0,34,"Холодный кофе, ожидание вафель, отношение персонала"],["07.2023",6,6,0,27,"Высокие цены на вафли навынос"],["08.2023",6,5,1,29,"Тема жалобы не уточнена"],["09.2023",11,11,0,39,"Обслуживание гостей"],["10.2023",22,22,0,109,"Тема жалобы не уточнена"],["11.2023",28,26,2,133,"Тема жалобы не уточнена"],["12.2023",16,16,0,80,"Явных жалоб в видимом тексте нет"],["01.2024",19,19,0,93,"Неравномерная прожарка котлет"],["02.2024",16,16,0,72,"Замечания к доставке"],["03.2024",20,20,0,94,"Вкус и резиновая текстура вафель"],["04.2024",3,3,0,13,"Вкус сладких вафель"],["05.2024",6,6,0,27,"Завтрак с лососем"],["06.2024",4,4,0,20,"Явных жалоб в видимом тексте нет"],["07.2024",15,14,1,69,"Мало начинки, свежесть овощей"],["08.2024",36,34,2,167,"Сухие вафли, цена и размер порции"],["09.2024",14,14,0,59,"Перепутали заказы, завтрак ждали 40 минут"],["10.2024",14,14,0,63,"Проблемы с доставкой из приложения"],["11.2024",9,9,0,44,"Тема жалобы не уточнена"],["12.2024",9,9,0,44,"Тема жалобы не уточнена"],["01.2025",15,15,0,71,"Многих блюд нет в наличии"],["02.2025",8,8,0,40,"Явных жалоб в видимом тексте нет"],["03.2025",11,11,0,50,"Вкус рамена, не уточнили размер вафли"],["04.2025",3,3,0,14,"Тема жалобы не уточнена"],["05.2025",3,3,0,15,"Явных жалоб в видимом тексте нет"],["06.2025",11,11,0,49,"Чай принесли за 15 минут до вафель"],["07.2025",42,42,0,193,"Принесли чужой заказ"],["08.2025",33,33,0,151,"Медленное обслуживание после ремонта"],["09.2025",26,26,0,114,"Порядок подачи и ожидание заказа"],["10.2025",11,11,0,52,"Долго ждали блюда и кофе"],["11.2025",13,13,0,60,"Вкус вафель"],["12.2025",5,5,0,24,"Долгая подача блюд"],["01.2026",9,9,0,45,"Явных жалоб в видимом тексте нет"],["02.2026",6,6,0,26,"Вкус кофе"],["03.2026",13,13,0,62,"Интерьер"],["04.2026",3,3,0,10,"Нет части меню, маленькие столы, темно"],["05.2026",4,4,0,20,"Явных жалоб в видимом тексте нет"],["06.2026",10,10,0,41,"Гостья сообщила о падении на лестнице. Замечания к блюдам в доставке"],["07.2026",16,16,0,70,"Вкус вафель"],["08.2026",11,11,0,52,"Парковка и фруктовая начинка"],["09.2026",8,7,1,27,"Долго ждали официанта, остывшие вафли, вкус бульонов"],["10.2026",4,4,0,9,"Обслуживание, водянистые напитки, мало шоколада"],["11.2026",8,8,0,31,"Холод в зале, часы работы отличаются от указанных"],["12.2026",1,0,1,2,"Долгое ожидание заказа"]],"cats":[16,12,6,5,2,5,2,4,3]},{"total":108,"ratings":127,"score":"5,0","rows":[["12.2025",3,3,0,15,"Явных жалоб в видимом тексте нет"],["01.2026",17,17,0,78,"Тесно, мало столиков, медленное обслуживание"],["02.2026",8,8,0,28,"Долгая выдача, холодная начинка, не учли просьбу по соусу"],["03.2026",46,46,0,223,"Ожидание заказа до 40 минут"],["04.2026",5,5,0,23,"Сухие вафли"],["05.2026",3,3,0,13,"Часть завтраков недоступна"],["06.2026",3,3,0,5,"Недовес, грязная посуда на столах, проблемы с оплатой"],["07.2026",2,2,0,2,"Ожидание 50 минут, маленькие порции"],["08.2026",19,19,0,85,"Холодные вафли, нет блюд из меню. 7 августа сообщили о недомогании после салата"],["09.2026",0,0,0,0,"Нет отзывов"],["10.2026",1,1,0,1,"Закрытая дверь без объявления"],["11.2026",0,0,0,0,"Нет отзывов"],["12.2026",1,0,1,4,"Замечание не видно в доступной части отзыва"]],"cats":[3,4,0,3,1,2,2,2,0]},{"total":68,"ratings":84,"score":"5,0","rows":[["12.2025",3,3,0,15,"Явных жалоб в видимом тексте нет"],["01.2026",6,6,0,29,"Холод от входной двери"],["02.2026",7,7,0,33,"Сквозняк, перепутали размер вафли"],["03.2026",16,16,0,80,"Меньше вариантов объёма начинки, чем в Петербурге"],["04.2026",6,6,0,30,"Явных жалоб в видимом тексте нет"],["05.2026",0,0,0,0,"Нет отзывов"],["06.2026",2,2,0,10,"Явных жалоб в видимом тексте нет"],["07.2026",1,1,0,5,"Явных жалоб в видимом тексте нет"],["08.2026",20,20,0,96,"Грубость, поздно предупредили об ограничениях оплаты"],["09.2026",4,4,0,16,"По словам гостя, списали больше суммы в чеке"],["10.2026",1,1,0,5,"Явных жалоб в видимом тексте нет"],["11.2026",1,1,0,5,"Явных жалоб в видимом тексте нет"],["12.2026",1,0,1,5,"Явных жалоб в видимом тексте нет"]],"cats":[0,0,1,1,2,2,0,1,0]},{"total":119,"ratings":137,"score":"5,0","rows":[["01.2026",2,2,0,6,"Отношение официантов"],["02.2026",9,8,1,28,"Ожидание от 45 минут, грубость"],["03.2026",18,18,0,85,"Долгое приготовление, ценники, мало десертов"],["04.2026",12,12,0,60,"Явных жалоб в видимом тексте нет"],["05.2026",9,0,9,37,"Ожидание до 40 минут при пустом зале"],["06.2026",11,8,3,55,"Явных жалоб в видимом тексте нет"],["07.2026",15,0,15,69,"Нет сдачи, не встретили на входе"],["08.2026",7,0,7,33,"Один сотрудник совмещает работу бариста и официанта"],["09.2026",13,0,13,65,"Явных жалоб в видимом тексте нет"],["10.2026",8,0,8,24,"Кофе, духота, вид блюд отличается от фото, конфликт с курьером"],["11.2026",10,0,10,44,"Недопечённые вафли, качество брокколи и яйца пашот"],["12.2026",5,0,5,25,"Явных жалоб в видимом тексте нет"]],"cats":[2,3,5,1,2,1,0,1,1]},{"total":231,"ratings":244,"score":"5,0","rows":[["02.2026",17,17,0,77,"Ожидание 50 минут вместо 20, доплата за начинку"],["03.2026",27,27,0,135,"Явных жалоб в видимом тексте нет"],["04.2026",40,40,0,188,"Сухие вафли, ожидание кофе до получаса"],["05.2026",25,0,25,108,"Долгая подача, суп ждали 40 минут"],["06.2026",23,0,23,94,"Завтрак ждали до часа, части блюд нет"],["07.2026",24,0,24,115,"Доставка около двух часов, вафли прилипают к упаковке"],["08.2026",22,0,22,103,"Кофе ждали 40 минут, ошибки с молоком"],["09.2026",8,0,8,35,"Холодные вафли, ожидание дольше обещанного"],["10.2026",13,0,13,57,"Высокая цена, вкус рыбы, ожидание заказа"],["11.2026",16,1,15,74,"Вкус вафли в доставке, условия студенческой скидки"],["12.2026",16,0,16,74,"Порядок приёма заказа у стойки"]],"cats":[4,7,1,1,3,0,0,1,2]},{"total":208,"ratings":219,"score":"5,0","rows":[["02.2026",12,12,0,40,"Не дозвониться, нет блюд, жёсткое авокадо"],["03.2026",25,25,0,103,"Ожидание до 1,5 часа, замена ингредиентов. 5 и 23 марта сообщили о волосах в еде"],["04.2026",25,25,0,118,"Вкус вафли и котлеты"],["05.2026",20,0,20,59,"Долгое ожидание, нехватка персонала, чистота"],["06.2026",15,12,3,59,"Подача отличается от фото, замечания к доставке"],["07.2026",12,0,12,58,"Состав блюда отличается от заявленного"],["08.2026",28,0,28,125,"Ожидание завтрака. 4 августа сообщили о недомогании двух гостей после вафли с креветками"],["09.2026",29,0,29,130,"Грубость, холодный суп, приготовление яйца пашот"],["10.2026",15,0,15,64,"Горькие огурцы, качество куриной котлеты"],["11.2026",14,0,14,70,"Явных жалоб в видимом тексте нет"],["12.2026",13,0,13,59,"Срок доставки с сайта"]],"cats":[4,3,3,3,0,0,3,1,2]}],"labels":["Кухня и напитки","Ожидание и порядок подачи","Работа персонала","Порции, ошибки и соответствие меню","Цены, оплата и бонусы","Комфорт и доступность","Чистота и безопасность","Наличие и выбор","Доставка и упаковка"]};
+function yaHistory(list,select,choices,cities,rs){
+ const active=list.map(p=>({...p,...yaData.points[p.idx]}));
+ const months=[...new Set(yaData.points.flatMap(p=>p.rows.map(r=>r[0])))].sort((a,b)=>b.slice(3).localeCompare(a.slice(3))||b.localeCompare(a));
+ const selected=months[rs.month],rows=p=>p.rows.filter(r=>!selected||r[0]===selected);
+ const sum=(a,i)=>a.reduce((s,r)=>s+r[i],0),all=active.flatMap(rows);
+ const mark=(n,c)=>'<span class="mark '+c+'">'+n+'</span>';
+ function avg(a){if(!sum(a,1))return '—';const v=Math.round(100*sum(a,4)/sum(a,1))/100;return mark(v.toFixed(2).replace('.',','),v>=4.5?'high':v>=4?'warm':'hot')}
+ const table=(headers,body,cls='')=>'<div class="tbl-wrap"><table class="'+cls+'"><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>';
+ const cats=yaData.labels.map((name,i)=>({name,i,total:active.reduce((s,p)=>s+(p.cats[i]||0),0)})).sort((a,b)=>b.total-a.total);
+ const matrix=table(['Тема','Всего',...active.map(p=>p.street.split(',')[0])],cats.map(({i,name,total})=>'<tr><td>'+name+'</td><td><b>'+(active.every(p=>p.cats[i]==null)?'н/д':total)+'</b></td>'+active.map(p=>{
+ const n=p.cats[i];return '<td>'+(n==null?'н/д':mark(n,!n?'':i===6||n>=2&&n===Math.max(...p.cats)?'hot':n>=2?'warm':'cool'))+'</td>'
+ }).join('')+'</tr>').join(''),'cats');
+ return `<div class="line"><div class="rvfilters">${select('city','Все города',cities.map((x,i)=>[i,x]))}${select('point','Все точки',choices.map(p=>[p.idx,p.street]))}${select('month','Вся история',months.map((x,i)=>[i,x]))}</div><a target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1EgvSUrsXgdwDz505v70_hSj_-4dJUnwq1N0C5KxESqE/edit#gid=182030126">История в Google Таблицах ↗</a></div>
+ <div class="rvnums">${['В выборке','С ответом','Без ответа'].map((x,i)=>'<div class="card">'+x+'<strong>'+(all.length?sum(all,i+1):'—')+'</strong></div>').join('')}</div>
+ <section class="card"><div class="line"><h2>Оценки гостей · ${selected||'вся история'}</h2><b>Средняя из 5 · ${avg(all)}</b></div>
+ <div class="minor">${mark('ниже 4','hot')} ${mark('4,00–4,49','warm')} ${mark('4,50–5,00','high')} Средняя по отзывам в выборке. Рейтинг карточки Яндекса указан отдельно. Прочерк означает, что данных нет.</div>
+ <div class="rvhead"><span>Точка</span><span>Отзывов</span><span>Средняя</span><span>Без ответа</span></div>
+ ${active.map(p=>{const a=rows(p);return `<details class="rvline" ${rs.point===p.idx?'open':''}><summary><span><b>${p.street}</b><small>${cities[p.city]}</small></span><b>${a.length?sum(a,1):'—'}</b><b>${avg(a)}</b><b>${a.length?sum(a,3):'—'}</b></summary>
+ <div class="rvbody"><a target="_blank" rel="noopener" href="${reviewLinks[p.idx][0]}">Карточка Яндекса ↗</a> · рейтинг ${p.score} · оценок ${p.ratings} · изучено ${sum(p.rows,1)} из ${p.total} отзывов за всю историю.
+ ${p.idx===0?'По данным команды, точка временно закрыта на ремонт.':''}
+ ${a.length?table(['Месяц','Отзывов','Средняя','С ответом','Без ответа','Замечания гостей'],a.reverse().map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+avg([r])+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td class="rvtext">'+esc(r[5]||'—')+'</td></tr>').join('')):'<p>За месяц нет данных.</p>'}</div></details>`}).join('')}
+ <p class="minor">Открой адрес для разбора по месяцам. В выборке учтены все отзывы пяти точек и часть отзывов Санкт-Петербурга и Мурманска. Периоды по точкам различаются.</p></section>
+ <section class="card"><div class="line"><h2>Категории отзывов · жалобы за всю историю</h2><a target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1EgvSUrsXgdwDz505v70_hSj_-4dJUnwq1N0C5KxESqE/edit#gid=137705028">Источник ↗</a></div>
+ <p class="minor">Каждая тема считается один раз за месяц на каждой точке. Итог складывается по адресам. Фильтр месяца здесь не применяется.</p>
+ <p class="minor">${mark('Приоритет','hot')} самая частая повторная тема точки или любое замечание по чистоте и безопасности · ${mark('Повтор','warm')} от двух месяцев · ${mark('Разово','cool')} один месяц</p>
+ ${matrix}<p class="minor">0 — нет упоминаний в сводке. н/д — тема не проверена. На Гороховой учтены только два сообщения о санитарии. На Восстания 167 текстов сокращены Яндексом.</p></section>`
+}
 const TODAY = '2026-12-22';
 
 // Иерархия точек VAFFEL + реальные факты, подтверждённые аудитом по каждой точке
@@ -982,21 +1149,41 @@ window._kpiClicks=tiles.map(t=>()=>historyFor(t));
 }
 
 // P1.6 + P2.8 + P2.9: Спец-блоки внутри направлений (Акции, Блогеры, Карты)
+const starterStars=[[[0,0,0,0,5],[0,0,0,0,5],[0,0,0,0,2]],[[1,1,0,0,2],[0,0,0,0,0],[1,0,0,0,5]],[[0,0,0,0,9],[0,0,0,0,2],[1,0,2,2,5]],[[1,0,0,0,2],[0,0,0,0,0],[0,0,0,0,0]],[[0,1,0,1,8],[2,1,1,1,8],[0,0,1,1,5]],[[0,0,0,0,0],[1,0,0,0,0],[0,0,0,0,1]],[[0,0,0,0,1],[2,0,0,1,2],[0,0,0,0,1]],[[0,0,0,1,5],[0,0,0,1,3],[1,0,0,0,0]]];
+const addStars=rows=>rows.reduce((a,r)=>a.map((v,i)=>v+r[i]),[0,0,0,0,0]);
+const starCount=a=>a.reduce((s,n)=>s+n,0);
+const asScore=n=>Number.isFinite(n)?n.toFixed(2).replace('.',','):'—';
+const starMean=a=>asScore(a.reduce((s,n,i)=>s+n*(i+1),0)/starCount(a));
+function starGrid(list,source,caption){
+ const rows=list.map(p=>[p.street,source(p)]),total=addStars(rows.map(x=>x[1]).filter(Boolean));
+ const row=([name,a])=>'<tr><td>'+name+'</td>'+[0,1,2,3,4].map(i=>'<td><span class="star'+(a&&a[i]?i+1:0)+'">'+(a?a[i]:'—')+'</span></td>').join('')+'<td>'+(a?starCount(a):'—')+'</td><td><b>'+(a?starMean(a):'—')+'</b></td></tr>';
+ return '<section class="card starGrid"><div class="line"><h2>Оценки по звёздам</h2><span class="minor">'+caption+'</span></div><div class="tbl-wrap"><table><thead><tr><th>Точка</th>'+[1,2,3,4,5].map(i=>'<th><span class="star'+i+'">'+i+' ★</span></th>').join('')+'<th>Всего</th><th>Средняя</th></tr></thead><tbody>'+rows.map(row).join('')+'</tbody><tfoot>'+row(['Итого',total])+'</tfoot></table></div></section>'
+}
 function overview(){
  const jobs=DATA.tasks.filter(x=>x.owner==='Мария'&&x.dir==='design'&&x.due>='2026-12-28'&&x.due<='2027-01-03'),done=jobs.filter(x=>x.status==='done').length;
  const sum=(arr,key)=>arr.reduce((v,r)=>v+(r[key]??0),0),fmt=x=>x.toLocaleString('ru-RU');
+ const archive=yaData.points.flatMap(p=>p.rows);
+ const values={
+ content:[['Просмотры профиля',fmt(sum(socialData.flat(),2))],['Прирост подписчиков',fmt(sum(socialData.flat(),3))]],
+ bloggers:[['Просмотры',fmt(sum(blogRows,'v'))],['Выходы',fmt(blogRows.length)]],
+ maps:[['Яндекс',asScore(sum(archive,4)/sum(archive,1))],['2ГИС','—'],['Starter',starMean(addStars(starterStars.flat()))]]
+ };
+ function metrics(id,label,n){
+ if(!values[id])return `<span class="ovlabel">${label}</span><span class="ovval">${n===null?'Нет данных':fmt(n)}${id==='design'&&jobs.length?`<small>из ${jobs.length}</small><b>${Math.round(done*100/jobs.length)}%</b>`:''}</span>`;
+ return '<span class="ovmulti">'+values[id].map(([title,value])=>'<span><span class="ovlabel">'+title+'</span><span class="ovval">'+value+'</span></span>').join('')+'</span>'
+ }
  const cards=[
  ['content','Просмотры профиля',sum(socialData.flat(),2),'Июль — ноябрь 2026','Санкт-Петербург и Краснодар','M2 12Q12 -3 22 12Q12 27 2 12Z M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0'],
  ['ads','Показы',null,'Нет отчётного периода','Реклама на паузе','M3 9h5l12-5v16L8 15H3Z M8 9v6 M5 15l2 6h4l-2-5'],
- ['maps','Оценки в Starter',sum(feedback.flatMap(x=>x.vals),0),'1 сентября — 30 ноября 2026','Собственная сеть · 8 точек','M12 2l3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1Z'],
- ['bloggers','Просмотры',sum(blogRows,'v'),'Февраль — декабрь 2026','Instagram и VK · по доступным данным','M3 21V10h4v11ZM10 21V3h4v18ZM17 21V7h4v14Z'],
+ ['maps','Средние оценки',null,'Средняя из 5 · Яндекс на 30.12.2026','Starter · сентябрь — ноябрь 2026','M12 2l3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1Z'],
+ ['bloggers','Просмотры',sum(blogRows,'v'),'Февраль — декабрь 2026',`Просмотры известны для ${blogRows.filter(x=>x.v!=null).length} из ${blogRows.length} выходов`,'M3 21V10h4v11ZM10 21V3h4v18ZM17 21V7h4v14Z'],
  ['promos','Заказы с акциями',sum(starterData.flatMap(x=>x.a),1),'1 сентября — 30 ноября 2026','Starter · 8 точек','M4 8h16l1 13H3Z M9 10V6a3 3 0 0 1 6 0v4'],
  ['design','Готово за неделю',done,'28 декабря 2026 — 3 января 2027','Мария · по данным Дайджеста','M3 12l6 6L21 5']
  ];
- return `<section id="overview"><h1>Все направления</h1><div class="ovgrid">${cards.map(([id,label,n,date,scope,path])=>`<button class="card ovitem ${id}" onclick="openArea('${id}')"><span class="ovhead"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg>${DIRECTIONS[id].label}<span aria-hidden="true">↗</span></span><span class="ovlabel">${label}</span><span class="ovval">${n===null?'Нет данных':fmt(n)}${id==='design'&&jobs.length?`<small>из ${jobs.length}</small><b>${Math.round(done*100/jobs.length)}%</b>`:''}</span><span class="ovfoot">${date}<br>${scope}</span></button>`).join('')}</div></section>`
+ return `<section id="overview"><h1>Все направления</h1><div class="ovgrid">${cards.map(([id,label,n,date,scope,path])=>`<button class="card ovitem ${id}" onclick="openArea('${id}')"><span class="ovhead"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg>${DIRECTIONS[id].label}<span aria-hidden="true">↗</span></span>${metrics(id,label,n)}<span class="ovfoot">${date}<br>${scope}</span></button>`).join('')}</div></section>`
 }
 function openArea(id){
- if(id==='maps')Object.assign(reviewTab.rs,{city:-1,point:-1,month:-1,channel:3});
+ if(id==='maps')Object.assign(reviewTab.rs,{city:-1,point:-1,month:-1,channel:1,short:0});
  if(id==='content')Object.assign(socialFilter,{month:0,city:0,platform:0});
  if(id==='bloggers')Object.assign(blogFilter,{area:'',platform:'',month:''});
  if(id==='promos')Object.assign(starterFilter,{city:'',addr:'',action:''});
@@ -1287,6 +1474,7 @@ function exportBacklog() {
 
 function switchView(v) {
   STATE.view = v;modeChange();
+  if(v==='calendar'){const frame=document.querySelector('#view-calendar iframe');if(!frame.hasAttribute('src'))frame.src=frame.dataset.url;}
   document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on', el.id==='view-'+v));
   document.querySelectorAll('#topModes button').forEach(b=>b.classList.toggle('on', b.dataset.view===v));
 }
@@ -1376,7 +1564,7 @@ function reviewModule(){
  const cities=['Санкт-Петербург','Краснодар','Мурманск','Кировск','Апатиты'],rs={channel:1,city:-1,point:-1,month:-1};
  const sum=(rows,k)=>rows.reduce((s,x)=>s+x[k],0);
  points.forEach((p,i)=>{p.city=cities.indexOf(p.name.split(' · ')[0]);p.idx=i;p.street=p.name.split(' · ')[1];if(p.street!==feedback[i].name.split(' · ')[1])throw Error('Адрес');});
- window.changeReview=(field,v)=>{rs[field]=+v;if(field==='city')rs.point=-1;if(field==='channel')rs.month=-1;el('dirExtra').innerHTML=draw()};
+ window.changeReview=(field,v)=>{rs[field]=+v;if(field==='city')rs.point=-1;if(field==='channel'||field==='short')rs.month=-1;el('dirExtra').innerHTML=draw()};
  function draw(){
  const {channel:k,point,city,month}=rs,st=k===3,gis=k===2,platform=st?'Starter':gis?'2ГИС':'Яндекс Карты',period=st?'1 сентября — 30 ноября 2026':'28 сентября — 28 декабря 2026',months=st?['Сентябрь','Октябрь','Ноябрь']:['28–30 сентября','Октябрь','Ноябрь','1–28 декабря'];
  const choices=points.filter(p=>city<0||p.city===city),list=choices.filter(p=>point<0||p.idx===point);
@@ -1384,6 +1572,8 @@ function reviewModule(){
  const stats=a=>gis?['—','—','—']:st?[sum(a,0),sum(a,0)-sum(a,1),sum(a,1)]:[sum(a,0),sum(a,1),sum(a,2)];
  const names=st?['Оценки заказов','3–5 звёзд','1–2 звезды']:['Получено отзывов','С ответом','Без ответа'],vals=stats(list.flatMap(p=>source(p.idx)));
  const select=(key,label,opts)=>`<select class="btn" aria-label="${label}" onchange="changeReview('${key}',this.value)"><option value="-1">${label}</option>${opts.map(([i,x])=>`<option value="${i}" ${rs[key]===i?'selected':''}>${x}</option>`).join('')}</select>`;
+ const toggle=`<div class="seg"><button aria-pressed="${!rs.short}" onclick="changeReview('short',0)">Вся история</button><button aria-pressed="${!!rs.short}" onclick="changeReview('short',1)">28 сентября — 28 декабря 2026</button></div>`;
+ if(k===1&&!rs.short){ return `<div id="reviews" class="blog feedback ya"><div class="line"><div><h1>Карты и отзывы</h1><div class="minor">Собственная сеть · история на 30.12.2026</div></div><div class="seg">${[[1,'Яндекс Карты'],[3,'Starter'],[2,'2ГИС']].map(([i,v])=>`<button aria-pressed="${i===k}" onclick="changeReview('channel',${i})">${v}</button>`).join('')}</div></div>${toggle}${yaHistory(list,select,choices,cities,rs)}</div>`}
  const rows=list.map(p=>{
  const i=p.idx,entries=source(i),nums=stats(entries),url=st?null:reviewLinks[i][gis?1:0];
  return `<details class="rvline" ${point===i?'open':''}><summary><span><b>${p.street}</b><small>${cities[p.city]}</small></span>${nums.map(x=>`<b>${x}</b>`).join('')}</summary><div class="rvbody">
@@ -1393,8 +1583,9 @@ function reviewModule(){
  ${st?`<p><b>Позиции с оценкой до 2 звёзд за все три месяца</b> · ${feedback[i].dishes.map(esc).join(' · ')||'—'}</p>`:''}</div></details>`
  }).join('');
  return `<div id="reviews" class="blog feedback"><div class="line"><div><h1>Карты и отзывы</h1><div class="minor">Собственная сеть · ${period}</div></div><div class="seg">${[[1,'Яндекс Карты'],[3,'Starter'],[2,'2ГИС']].map(([i,v])=>`<button aria-pressed="${i===k}" onclick="changeReview('channel',${i})">${v}</button>`).join('')}</div></div>
- <div class="line"><div class="rvfilters">${select('city','Все города',cities.map((x,i)=>[i,x]))}${select('point','Все точки',choices.map(p=>[p.idx,p.street]))}${select('month','Весь период',months.map((x,i)=>[i,x]))}</div>${st?'':`<a href="https://docs.google.com/spreadsheets/d/1EgvSUrsXgdwDz505v70_hSj_-4dJUnwq1N0C5KxESqE/edit#gid=${gis?525879324:1978806378}" target="_blank" rel="noopener">Таблица отзывов ↗</a>`}</div>
+ ${k===1?toggle:''}<div class="line"><div class="rvfilters">${select('city','Все города',cities.map((x,i)=>[i,x]))}${select('point','Все точки',choices.map(p=>[p.idx,p.street]))}${select('month','Весь период',months.map((x,i)=>[i,x]))}</div>${st?'':`<a href="https://docs.google.com/spreadsheets/d/1EgvSUrsXgdwDz505v70_hSj_-4dJUnwq1N0C5KxESqE/edit#gid=${gis?525879324:1978806378}" target="_blank" rel="noopener">Таблица отзывов ↗</a>`}</div>
  <div class="rvnums">${names.map((n,i)=>`<div class="card">${n}<strong>${vals[i]}</strong></div>`).join('')}</div>
+ ${st?starGrid(list,p=>addStars(starterStars[p.idx].filter((r,j)=>month<0||j===month)),month<0?'Заказы · сентябрь — ноябрь 2026':months[month]+' 2026'):''}
  <section class="card"><div class="line"><h2>${platform} · по точкам</h2><span class="minor">${gis?'Сбор не завершён · прочерк означает отсутствие данных':st?'Выбери адрес, чтобы увидеть оценки по месяцам и блюда':'Выбери адрес, чтобы увидеть жалобы и ответы по месяцам'}</span></div>
  <div class="rvhead"><span>Точка</span>${names.map(n=>`<span>${n}</span>`).join('')}</div>${rows}</section>
  ${st?'<div class="minor">Starter передаёт оценки заказов и блюд. Текстов отзывов и статусов ответов в выгрузке нет. Один заказ может включать несколько блюд.</div>':''}</div>`
@@ -1500,12 +1691,13 @@ renderAll();
 function jump(){
  const [section,channel,city,point]=location.hash.slice(1).split('/');
  if(!section||section==='all'){switchView('dashboard');selectDir('all');return}
+ if(section==='calendar'){switchView('calendar');return}
  if(section==='promos'){switchView('dashboard');selectDir('promos');return}
  if(section==='design'){switchView('dashboard');selectDir('design');return}
  if(section==='content'){switchView('dashboard');selectDir('content');return}
  if(section==='bloggers'){switchView('dashboard');selectDir('bloggers');return}
  if(section==='maps'){
- const m=reviewTab.rs;
+ const m=reviewTab.rs;m.month=-1;m.short=0;
  m.channel=Math.max(1,['all','yandex','gis','starter'].indexOf(channel));
  m.city=['spb','krd','murmansk','kirovsk','apatity'].indexOf(city);
  m.point=points.findIndex(p=>p.id===point&&(m.city<0||m.city===p.city));
